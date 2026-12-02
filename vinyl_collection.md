@@ -1,8 +1,8 @@
 # Моя вінілова колекція
 
-> Зібрано з авторизованої колекції Discogs акаунта `skatt931` 7 вересня 2026 року. У каталозі 58 позицій. Метадані релізу стосуються саме вашого пресингу; “дата створення” — дата оригінального запису/альбому, якщо її вдалося відокремити від року перевидання.
+> Звірено з експортом Discogs від 2 грудня 2026 року. У каталозі 68 видань. Рік запису або виходу оригінального матеріалу вказано окремо від дати конкретного пресингу.
 
-> Це не лише дискографічний список, а розширений путівник для прослуховування: кожна картка відділяє факти про конкретне видання від історії оригінального матеріалу, а для компіляцій і синглів пояснює їхній культурний маршрут.
+> У картках є історії записів, нотатки про виконавців і жанри, треклисти та джерела. Кожне видання має одну полицю за настроєм.
 
 ## Як читати каталог
 
@@ -57,7 +57,7 @@
 | 39 | Chuck Berry | [Rockin' With Chuck Berry](https://www.discogs.com/release/3142912-Chuck-Berry-Rockin-With-Chuck-Berry) | 1980 / Yugoslavia | Vinyl, LP, Compilation | — / 5 | Very Good Plus (VG+) / Very Good Plus (VG+) |
 | 40 | Billie Holiday | [In Memoriam Billie Holiday](https://www.discogs.com/release/1880076-Billie-Holiday-In-Memoriam-Billie-Holiday) | 1977 / Czechoslovakia | Vinyl, LP, Mono | — / 5 | Very Good Plus (VG+) / Very Good Plus (VG+) |
 | 41 | Johnny Cash | [Koncert V Praze = In Prague Live](https://www.discogs.com/release/2137428-Johnny-Cash-Koncert-V-Praze-In-Prague-Live) | 1983 / Czechoslovakia | Vinyl, LP, Album, Stereo | — / 5 | Very Good Plus (VG+) / Very Good Plus (VG+) |
-| 42 | Martvyj Piven'* | [Radio Afrodita](https://www.discogs.com/release/33448796-Martvyj-Piven-Radio-Afrodita) | Feb 1, 2025 / Ukraine | Vinyl, LP, Album, Limited Edition, Numbered, Stereo | 5 / 5 | Mint (M) / Mint (M) |
+| 42 | Martvyj Piven'* | [Radio Afrodita](https://www.discogs.com/release/33448796-Martvyj-Piven-Radio-Afrodita) | Feb 26, 2025 / Ukraine | Vinyl, LP, Album, Limited Edition, Numbered, Stereo | 5 / 5 | Mint (M) / Mint (M) |
 | 43 | Corey Hart | [Young Man Running](https://www.discogs.com/release/2227128-Corey-Hart-Young-Man-Running) | Aug 24, 1988 / US | Vinyl, LP, Album | 4 / 5 | Very Good (VG) / Very Good (VG) |
 | 44 | Дип Пёрпл* | [Дым Над Водой = Smoke On The Water](https://www.discogs.com/release/6236802-%D0%94%D0%B8%D0%BF-%D0%9F%D1%91%D1%80%D0%BF%D0%BB-%D0%94%D1%8B%D0%BC-%D0%9D%D0%B0%D0%B4-%D0%92%D0%BE%D0%B4%D0%BE%D0%B9-Smoke-On-The-Water) | 1990 / USSR | Vinyl, LP, Compilation, Repress, Unofficial Release, Red Labels | 4 / 5 | Very Good (VG) / Good Plus (G+) |
 | 45 | Pink Floyd | [Delicate Sound Of Thunder](https://www.discogs.com/release/380174-Pink-Floyd-Delicate-Sound-Of-Thunder) | 1990 / USSR | 2 x Vinyl, LP, Album, Reissue, Repress, Stereo, АЗГ, Gatefold Sleeve, White Labels | 5 / 5 | Very Good (VG) / Good Plus (G+) |
@@ -74,6 +74,16 @@
 | 56 | Eva Olmerová, JOČR* řídí Michael Kocáb | [Zahraj I Pro Mne](https://www.discogs.com/release/3397212-Eva-Olmerov%C3%A1-JO%C4%8CR-%C5%99%C3%ADd%C3%AD-Michael-Koc%C3%A1b-Zahraj-I-Pro-Mne) | 1981 / Czechoslovakia | Vinyl, LP, Album, Club Edition | 5 / 5 | Very Good Plus (VG+) / Very Good (VG) |
 | 57 | Johann Sebastian Bach - Leopold Stokowski, Česká Filharmonie* | [Transkripce Skladeb J. S. Bacha](https://www.discogs.com/release/5041027-Johann-Sebastian-Bach-Leopold-Stokowski-%C4%8Cesk%C3%A1-Filharmonie-Transkripce-Skladeb-J-S-Bacha) | 1977 / Czechoslovakia | Vinyl, LP, Club Edition, Stereo | 5 / 5 | Very Good Plus (VG+) / Very Good Plus (VG+) |
 | 58 | Karel Kryl | [Plzeň '90](https://www.discogs.com/release/27035835-Karel-Kryl-Plze%C5%88-90) | 2023 / Czech Republic | Vinyl, LP, Stereo, Gatefold | 5 / 5 | Mint (M) / Mint (M) |
+| 59 | Nirvana | [MTV Unplugged In New York](https://www.discogs.com/release/32903040) | 2024 / US | Vinyl, LP, Album, Reissue, Opaque Purple, Obi | 5 / 5 | Mint (M) / Mint (M) |
+| 60 | Michael Bublé | [Christmas](https://www.discogs.com/release/6290873) | Oct 21, 2014 / USA & Europe | Vinyl, LP, Album, Limited Edition, Reissue, Red, 180 Gram | 5 / 5 | Mint (M) / Mint (M) |
+| 61 | Віктор Морозов | [Скриня](https://www.discogs.com/release/2397207) | 1989 / USSR | Vinyl, LP, Album | — / 5 | — / — |
+| 62 | Altın Gün | [Aşk](https://www.discogs.com/release/26595347) | Mar 31, 2023 / Europe | Vinyl, LP, Album | — / 5 | — / — |
+| 63 | Various | [Staropražské Písničky](https://www.discogs.com/release/7460489) | 1983 / Czechoslovakia | Vinyl, LP, Stereo | — / 5 | — / — |
+| 64 | Marta Kubišová A Bratři Ebenové | [Adventní Písně A Koledy](https://www.discogs.com/release/6766666) | 1990 / Czechoslovakia | Vinyl, LP, Album | — / 5 | — / — |
+| 65 | Count Basie | [Count Basie](https://www.discogs.com/release/2754465) | 1978 / Czechoslovakia | Vinyl, LP, Compilation, Repress | 5 / 5 | — / — |
+| 66 | Jakub Jan Ryba · Czech Philharmonic Chorus and Orchestra, Lubomír Mátl | [Česká Mše Vánoční = Czech Christmas Mass](https://www.discogs.com/release/11019307) | 1983 / Czechoslovakia | Vinyl, LP, Reissue | — / 5 | — / — |
+| 67 | The Shorts | [Comment Ça Va](https://www.discogs.com/release/13289122) | 1984 / Bulgaria | Vinyl, LP, Album, Stereo | — / 5 | — / — |
+| 68 | Pete Lamm, The New York Rhythm Ensemble | [A Tribute To Nat King Cole](https://www.discogs.com/release/9020930) | 1965 / UK | Vinyl, LP, Compilation, Mono | — / 5 | — / — |
 
 ## Детальні картки релізів
 
@@ -97,10 +107,15 @@
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 5 / 5 (3 оцінок)
+- **Полиця за настроєм:** close-voices
 
 #### Коли створено оригінальний матеріал: 2026
 
 KARNA переосмислила відомі пісні в акустичнішому, камерному й атмосферному форматі — це радше нова глава гурту, ніж просто unplugged-збірка. Видання Carpathian Mist має 99 примірників, що робить саме цей варіант особливо колекційним.
+
+#### Виконавець і його сцена
+
+KARNA називає свою електричну мову гуцул-металом. У цій програмі ті самі пісні тримаються на карпатській мелодиці навіть тоді, коли гітара поступається місцем голосу.
 
 #### Розширена історія
 
@@ -109,6 +124,10 @@ KARNA переосмислила відомі пісні в акустичніш
 #### Як створювали запис і що було складним
 
 У такого релізу інша драматургія, ніж у метал-альбому. Важкість створюється не стіною гітар, а контрастом між камерними куплетами й моментами, де ансамбль знову розкривається. Особливо цікаво слухати, як змінюються паузи та артикуляція: акустичне аранжування змушує вокаліста не ховатися за дисторшном. TT Records позиціонує видання як обмежене — 99 примірників, тому конкретний вініл є ще й малим фізичним архівом сучасної української сцени.
+
+#### Як звучить жанр
+
+Порівняйте «Чорну Скрипку» в електричному й акустичному виконанні. Фольклорну спорідненість тут можна почути в контурах фрази й акцентах ще до того, як упізнаєш тембр інструмента.
 
 #### Ключові треки / на що звернути увагу
 
@@ -154,6 +173,18 @@ B5		Добрий Вечір
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+KARNA reimagines familiar songs through acoustic textures and Carpathian melodies. Rather than a conventional unplugged collection, it opens a quieter chapter in the band's musical world. This numbered Carpathian Mist pressing is a 99-copy edition.
+
+#### English — artist
+
+KARNA calls its electric idiom hutsul metal. In this programme the songs still hang on their Carpathian melodic shapes when the guitar yields to the voice.
+
+#### English — genre
+
+Compare electric and acoustic performances of “Чорна Скрипка”. The folk inflection comes through in the curve and stresses of the phrase before you identify an instrument.
+
 #### Джерела та подальше читання
 
 - [https://tt-records.com.ua/karna-persa-karpatska-simfoniia](https://tt-records.com.ua/karna-persa-karpatska-simfoniia)
@@ -180,10 +211,15 @@ B5		Добрий Вечір
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 5 / 5 (20 оцінок)
+- **Полиця за настроєм:** close-voices
 
 #### Коли створено оригінальний матеріал: 2025
 
 Альбом поєднує інді-рок, речитатив і дуже локальну львівську образність. Важлива особливість — участь Христини Соловій і звернення до поезії Максима Кривцова у «На Дорогах», що надає платівці виразного воєнного й особистого контексту.
+
+#### Виконавець і його сцена
+
+У Паліндрома репова увага до ритму мови переходить в інді-рокове аранжування. У «На Дорогах» поезія Максима Кривцова й голос Христини Соловій розширюють інтимну оптику платівки.
 
 #### Розширена історія
 
@@ -192,6 +228,10 @@ B5		Добрий Вечір
 #### Як створювали запис і що було складним
 
 Важлива не “студійна легенда”, а спосіб складання матеріалу: речитатив існує поруч із пісенним приспівом, а продакшн не полірує кожну нерівність до універсального поп-звуку. У «На Дорогах» присутність Христини Соловій створює інший масштаб — її чистий вокал не прикрашає трек, а сперечається з його нервом. Звернення до поезії Максима Кривцова перетворює платівку на документ конкретного часу, де музика є не втечею від реальності, а способом її втримати.
+
+#### Як звучить жанр
+
+Зверніть увагу, де голос промовляє рядок, а де мелодія перехоплює його. Саме переходи між розмовною фразою, співом і шумом створюють відчуття сну, яке обіцяє назва.
 
 #### Ключові треки / на що звернути увагу
 
@@ -247,6 +287,18 @@ D3		Лінч Мій Дідо	3:34
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+An intimate blend of indie rock, spoken rhythm and distinctly Lviv imagery. Khrystyna Soloviy's appearance and the poetry of Maksym Kryvtsov in “На Дорогах” give the album a deeply personal, wartime context.
+
+#### English — artist
+
+Palindrom carries a rapper’s ear for the cadence of speech into an indie-rock arrangement. Maksym Kryvtsov’s poetry and Khrystyna Soloviy’s voice widen the album’s intimate frame on “На Дорогах”.
+
+#### English — genre
+
+Listen for the points where a line is spoken and where the melody takes it over. The turns between speech, singing and noise create the dreamlike quality promised by the title.
+
 #### Джерела та подальше читання
 
 - [https://music.apple.com/us/album/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0-%D0%B4%D0%BB%D1%8F-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BB%D1%8F%D1%86%D1%96%D1%97-%D1%81%D0%BD%D1%96%D0%B2/1811384210](https://music.apple.com/us/album/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B0-%D0%B4%D0%BB%D1%8F-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BB%D1%8F%D1%86%D1%96%D1%97-%D1%81%D0%BD%D1%96%D0%B2/1811384210)
@@ -273,10 +325,15 @@ D3		Лінч Мій Дідо	3:34
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 5 / 5 (9 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 2026
 
 Свіжий український поп-панк-реліз, який варто слухати як авторський коментар до сьогодення, а не як буквальну “збірку хітів”. У назвах треків уже закладено сильний портрет епохи — від «Атеїстки Богуслави» до «Краще, що сталось за цю війну».
+
+#### Виконавець і його сцена
+
+Сценічне ім’я Уляни Дель Рей відсилає до попкультурного образу, який слухач уже знає. Українська розмовна інтонація одразу наділяє цю маску власним голосом.
 
 #### Розширена історія
 
@@ -285,6 +342,10 @@ D3		Лінч Мій Дідо	3:34
 #### Як створювали запис і що було складним
 
 Для новітнього українського поп-панку важлива швидкість реакції: пісня може фіксувати подію або емоцію майже одразу, не чекаючи десятиліть на “правильну” інтерпретацію. Тому тут варто розрізняти підтверджені дані про конкретний пресинг і ширший контекст сцени — публічних нотаток про студійні дублі значно менше, ніж у великих міжнародних альбомів. Саме ця відсутність глянцю є частиною історії релізу.
+
+#### Як звучить жанр
+
+Поппанковий приспів має пережити перше прослуховування й легко повернутися в пам’яті. Тут цей механізм працює разом із жартом: спробуйте простежити, в якій точці інтонація стає важливішою за буквальне значення рядка.
 
 #### Ключові треки / на що звернути увагу
 
@@ -330,6 +391,18 @@ B5		Сервант
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Ulyana Del Rey brings Ukrainian humour, internet culture and alternative pop into the physical world of vinyl. The limited Milky Purple Splash pressing is part of this release's visual character.
+
+#### English — artist
+
+Ulyana Del Rey’s stage name invokes a pop persona the listener already knows. The rhythms of colloquial Ukrainian immediately give that mask a voice of its own.
+
+#### English — genre
+
+A pop-punk chorus has to survive one play and come back easily. Here that mechanism works with the joke: listen for the point where inflection starts carrying more of it than the literal line.
+
 #### Джерела та подальше читання
 
 - [https://music.apple.com/us/artist/%D1%83%D0%BB%D1%8F%D0%BD%D0%B0-%D0%B4%D0%B5%D0%BB%D1%8C-%D1%80%D0%B5%D0%B9/1609434365](https://music.apple.com/us/artist/%D1%83%D0%BB%D1%8F%D0%BD%D0%B0-%D0%B4%D0%B5%D0%BB%D1%8C-%D1%80%D0%B5%D0%B9/1609434365)
@@ -356,10 +429,15 @@ B5		Сервант
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.89 / 5 (766 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1979
 
 Четвертий студійний альбом The Alan Parsons Project. Його концептуальне ядро — напруження між чоловічим і жіночим поглядом; продюсерсько-інженерна педантичність Алана Парсонса тут поєднана з великою кількістю запрошених вокалістів. Паралельно з ним записували експериментальний, довго невиданий матеріал The Sicilian Defence.
+
+#### Виконавець і його сцена
+
+Парсонс і Вулфсон зустрілися на Abbey Road 1974 року. На Eve роль оповідача переходить від одного запрошеного голосу до іншого, тому стежити за вокальними кредитами цікаво так само, як за назвами пісень.
 
 #### Розширена історія
 
@@ -368,6 +446,10 @@ Eve вийшла в період, коли The Alan Parsons Project уже ма�
 #### Як створювали запис і що було складним
 
 У німецьких оркестрових сесіях у Arco Studio, Munich, музика отримала ширший спектр кольорів. Офіційні нотатки альбому згадують, що «If I Could Change Your Mind» спочатку була пов’язана з Joan of Arc і могла мати зовсім інший текст — хороший приклад того, як сенс пісні змінюється вже в студії. Паралельно APP записували експериментальний The Sicilian Defence; його існування показує, що група могла перетворювати дедлайни й студійний час на окрему лабораторію, навіть якщо матеріал не планувався до негайного релізу.
+
+#### Як звучить жанр
+
+«Lucifer» спершу встановлює ритм і атмосферу, а пісні після нього змінюють перспективу. На цій межі між інструментальною сценою і короткою поппіснею тримається прогресивна форма альбому.
 
 #### Ключові треки / на що звернути увагу
 
@@ -426,6 +508,18 @@ Lead Vocals – Lesley Duncan
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Eve explores relationships through the Alan Parsons Project's carefully layered studio sound. Voices, instrumental passages and polished arrangements build a continuous album experience. This copy is the 1979 German gatefold misprint.
+
+#### English — artist
+
+Parsons and Woolfson met at Abbey Road in 1974. On Eve the narrator changes as the guest voices take over, so the vocal credits are as revealing as the song titles.
+
+#### English — genre
+
+“Lucifer” establishes a pulse and atmosphere, and the songs that follow shift the point of view. The album builds its progressive form through the interplay of instrumental scenes and compact pop songs.
+
 #### Джерела та подальше читання
 
 - [https://www.the-alan-parsons-project.com/eve](https://www.the-alan-parsons-project.com/eve)
@@ -453,10 +547,15 @@ Lead Vocals – Lesley Duncan
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.3 / 5 (54 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1982–1983
 
 Ключовий альбом повернення Yes. Матеріал починали записувати як проєкт Cinema з Тревором Рабіном, а повернення Джона Андерсона й Тоні Кея перетворило його на нову версію Yes. Саунд став коротшим, гучнішим і значно більш радіоформатним, але зберіг складні аранжування.
+
+#### Виконавець і його сцена
+
+Гітара Тревора Рабіна та продакшн Тревора Горна змінили звукову вагу Yes. На 90125 голос Джона Андерсона дає старим слухачам знайомий орієнтир уже в іншому, щільно змонтованому середовищі.
 
 #### Розширена історія
 
@@ -465,6 +564,10 @@ Lead Vocals – Lesley Duncan
 #### Як створювали запис і що було складним
 
 Trevor Horn і Rabin побудували звук навколо коротких, ударних форм, семпльованих барабанів, гейтованої перкусії та дуже точного монтажу. Це йшло всупереч очікуванням від Yes із довгими прог-сюїтами, але саме тому платівка стала комерційним проривом. «Owner Of A Lonely Heart» пережила численні зміни: її драматургія спирається на різкі зупинки, гітарні шуми й монтажні “провали”, а не на класичний прог-роковий розгін. Кредит «Cinema» також важливий: інструментал отримав Grammy, хоча виріс із до-Yes-проєкту.
+
+#### Як звучить жанр
+
+У «Owner of a Lonely Heart» короткий гітарний мотив, різкі звукові вставки й чистий приспів займають різні звукові площини. Для порівняння поставте «Changes», де складніша ритміка довше готує появу вокалу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -509,8 +612,21 @@ B5		Hearts	7:34
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+A reinvention of Yes, with direct songwriting, electronic textures and Trevor Rabin's guitar sound. “Owner of a Lonely Heart” is the best-known doorway into a record that takes progressive rock toward eighties pop.
+
+#### English — artist
+
+Trevor Rabin’s guitar and Trevor Horn’s production shifted the centre of gravity in Yes. On 90125, Jon Anderson’s voice gives long-time listeners a familiar foothold inside densely edited arrangements.
+
+#### English — genre
+
+In “Owner of a Lonely Heart” the short guitar figure, sharp sound inserts and clear chorus each have their own space. Follow it with “Changes”, where a more intricate rhythm delays the arrival of the voice.
+
 #### Джерела та подальше читання
 
+- [Yes · 90125](https://en.yesworld.com/discography/90125-2/)
 - [https://www.rhino.com/aod/90125-yes-0](https://www.rhino.com/aod/90125-yes-0)
 - [https://en.wikipedia.org/wiki/90125](https://en.wikipedia.org/wiki/90125)
 
@@ -536,10 +652,15 @@ B5		Hearts	7:34
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.92 / 5 (13 оцінок)
+- **Полиця за настроєм:** crossroads
 
 #### Коли створено оригінальний матеріал: 1980
 
 Пізній і нині дуже цінований японський jazz-funk Soul Media. Це останній студійний альбом Soul Media; Jiro Inagaki поєднав теплий саксофон із пружною ритм-секцією й диско-фанковою ясністю, тому платівка однаково цікава і джазовим слухачам, і crate-diggers.
+
+#### Виконавець і його сцена
+
+Soul Media пов’язаний із саксофоністом Дзіро Інагакі та його пошуками між джазом, роком і фанком. Слухайте, як він передає ініціативу ритм-секції, перш ніж знову виходить уперед.
 
 #### Розширена історія
 
@@ -548,6 +669,10 @@ Memory Lane — пізній японський jazz-funk, який довго �
 #### Як створювали запис і що було складним
 
 Публічної детальної сесійної документації менше, ніж для американських мейджор-релізів, тому не варто приписувати Memory Lane вигадані конфлікти. Натомість важливо слухати японський виробничий контекст: у кінці 1970-х — на початку 1980-х студійний jazz-funk міг бути водночас музикою для клубу, hi-fi-демонстрацією й витонченою ансамблевою роботою. Для Jiro Inagaki це один із фінальних етапів Soul Media, що надає альбому відчуття підсумку.
+
+#### Як звучить жанр
+
+У джаз-фанку повторюваний басовий рисунок дає солістові точку відліку. Коли духові заповнюють паузи між ударами, той самий рисунок раптом відчувається по-іншому.
 
 #### Ключові треки / на що звернути увагу
 
@@ -592,6 +717,18 @@ B5		Bye Bye So Long
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Japanese jazz and funk meet on Memory Lane, where rhythm and ensemble interplay are central to the listening experience. This collection holds the limited 2025 Clear Sky Blue reissue.
+
+#### English — artist
+
+Soul Media is part of saxophonist Jiro Inagaki’s exploration of jazz, rock and funk. Listen to him hand the initiative to the rhythm section before stepping forward again.
+
+#### English — genre
+
+In jazz-funk a repeating bass figure gives the soloist a point of reference. When the horns fill the space between beats, the same figure starts to feel different.
+
 #### Джерела та подальше читання
 
 - [https://www.onigiri-records.com/release/26084674/soul-media-memory-lane](https://www.onigiri-records.com/release/26084674/soul-media-memory-lane)
@@ -619,10 +756,15 @@ B5		Bye Bye So Long
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.07 / 5 (14 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1981
 
 The Police записували альбом на Montserrat і в Канаді, розширюючи тріо синтезаторами, саксофонами й більш студійною фактурою. Це момент, коли панк-реггі-енергія ранніх Police остаточно переросла у складний new wave-поп.
+
+#### Виконавець і його сцена
+
+Уже на Ghost in the Machine в аранжуваннях The Police з’являється більше шарів, ніж може зіграти тріо наживо одночасно. Стюарт Коупленд зберігає відчуття руху короткими акцентами навіть під саксофонними й клавішними партіями.
 
 #### Розширена історія
 
@@ -631,6 +773,10 @@ Ghost in the Machine — момент, коли The Police перестали б
 #### Як створювали запис і що було складним
 
 Запис на Montserrat у AIR Studios, а завершення в Канаді, створили специфічну суміш віддаленості й технологічної точності. У гурті вже були різні музичні темпераменти: Copeland тяжів до ударної складності й різких акцентів, Sting — до більш прямої пісенної форми. Синтезатори не просто додають “вісімдесяті”, а допомагають розв’язати цю напругу: вони стають ще одним учасником, майже машиною всередині тріо.
+
+#### Як звучить жанр
+
+Порівняйте проміжки між ударами в «Spirits in the Material World» із щільністю «Demolition Man». Регейна синкопа й роковий натиск уживаються в альбомі завдяки тому, як музиканти перерозподіляють простір.
 
 #### Ключові треки / на що звернути увагу
 
@@ -699,6 +845,18 @@ Written-By – Stewart Copeland
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+The Police expand their trio sound with synthesizers and horns, keeping the tension between reggae rhythms and rock. “Spirits in the Material World” and “Every Little Thing She Does Is Magic” reveal the album's two sides.
+
+#### English — artist
+
+On Ghost in the Machine, the Police were layering more parts than a trio could play simultaneously on stage. Stewart Copeland keeps the tracks moving with brief accents even under saxophone and keyboard parts.
+
+#### English — genre
+
+Compare the gaps between beats in “Spirits in the Material World” with the density of “Demolition Man”. Reggae syncopation and rock force coexist through the way the band redistributes space.
+
 #### Джерела та подальше читання
 
 - [https://en.wikipedia.org/wiki/Ghost_in_the_Machine_(The_Police_album)](https://en.wikipedia.org/wiki/Ghost_in_the_Machine_(The_Police_album))
@@ -725,10 +883,15 @@ Written-By – Stewart Copeland
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.5 / 5 (4 оцінок)
+- **Полиця за настроєм:** swing
 
 #### Коли створено оригінальний матеріал: 1938–1942
 
 Це компіляція, а не альбом, записаний у 1982 році: на платівці зібрані оригінальні записи епохи Glenn Miller. Її цінність — у “кристалічному” big-band саунді, чітких рифах секції саксофонів і вокальних номерах Tex Beneke та The Modernaires.
+
+#### Виконавець і його сцена
+
+У Гленна Міллера фірмова мелодія часто виходить із секції дерев’яних духових. Кларнет над саксофонами допомагає впізнати оркестр ще до того, як вступить решта складу.
 
 #### Розширена історія
 
@@ -737,6 +900,10 @@ Pure Gold — не студійний альбом Glenn Miller, а пізніш
 #### Як створювали запис і що було складним
 
 Для компіляції чесна відповідь важливіша за вигадану “історію сесії”: різні треки записувалися в різні дні й часто з різним складом оркестру. Саме тому варто звернути увагу на еволюцію балансу й тембру між номерами. Звук 78-обертової епохи — обмежений, але ці обмеження змушували аранжувальників мислити надзвичайно ясно: риф має бути чутним одразу, а вокальний приспів — пройти крізь шум радіо.
+
+#### Як звучить жанр
+
+Свінг у бігбенді тримається на спільному відчутті пульсу, тоді як короткі рифи можуть зміщувати увагу зі слабкої долі на сильну. У «In the Mood» стежте за тим, як паузи між повторами дотепніше готують фінал, ніж саме прискорення.
 
 #### Ключові треки / на що звернути увагу
 
@@ -792,8 +959,21 @@ B5		American Patrol	3:20
 
 - [Сторінка з описом, авторством і ліцензією цього фото: (Glenn Miller Orchestra(?), New York, N.Y.(?), between 1938 and 1948) (LOC) (5306384035).jpg](https://commons.wikimedia.org/wiki/File:%28Glenn_Miller_Orchestra%28%3F%29%2C_New_York%2C_N.Y.%28%3F%29%2C_between_1938_and_1948%29_%28LOC%29_%285306384035%29.jpg)
 
+#### English summary
+
+A compilation of Glenn Miller's big-band world: close ensemble writing, a distinctive reed sound and dance-band momentum. This Czechoslovak pressing brings swing-era recordings into a later listening context.
+
+#### English — artist
+
+In Glenn Miller’s orchestra the signature melody often comes from the reeds. A clarinet above the saxophones helps identify the band before the rest of the players enter.
+
+#### English — genre
+
+Big-band swing depends on a shared pulse, and short riffs move our attention between weak and strong beats. In “In the Mood”, the gaps between repeated figures do as much as the momentum to set up the ending.
+
 #### Джерела та подальше читання
 
+- [Library of Congress · The National Recording Registry](https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/complete-national-recording-registry-listing/)
 - [https://en.wikipedia.org/wiki/Glenn_Miller](https://en.wikipedia.org/wiki/Glenn_Miller)
 
 ---
@@ -818,10 +998,15 @@ B5		American Patrol	3:20
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.5 / 5 (20 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1972
 
 Під чеською назвою «Na Samém Kraji Útesu» заховано чехословацький клубний пресинг Close To The Edge. Оригінал — один із канонічних прог-рок альбомів: довгі композиції будуються як багаточастинні сюїти, а Білл Бруфорд залишив Yes невдовзі після запису.
+
+#### Виконавець і його сцена
+
+У складі Yes на Close to the Edge голос Андерсона, бас Сквайра та гітара Гау часто претендують на увагу одночасно. Зміни фактури тому варто слухати як зміну ролей у гурті, а не тільки як зміну теми.
 
 #### Розширена історія
 
@@ -830,6 +1015,10 @@ Close to the Edge — вершина класичного прог-року Yes 
 #### Як створювали запис і що було складним
 
 Запис був складним не лише технічно. Jon Anderson і Steve Howe приносили багато фрагментів, Bill Bruford не завжди приймав довгі репетиційні конструкції, а Rick Wakeman мусив вписати складні клавішні в ансамбль, який постійно змінював форму. Після завершення Bruford пішов до King Crimson — його барабанна мова на альбомі тому звучить як остання глава окремої ери Yes. Зведення довгих сюїт вимагало монтажу й дуже точного контролю динаміки, інакше платівка втратила б драматургію.
+
+#### Як звучить жанр
+
+Заголовна сюїта заповнює першу сторону й повертає знайомі мотиви після довгих відступів. Простежте за поверненням співу після органного фрагмента — від цієї зміни масштабу і виникає відчуття завершення.
 
 #### Ключові треки / на що звернути увагу
 
@@ -866,8 +1055,21 @@ B2		Khatru	8:55
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+The Czechoslovak edition of Close to the Edge places a landmark of progressive rock behind a translated title. Extended forms, shifting textures and the interaction of the five musicians reward listening to complete sides.
+
+#### English — artist
+
+In the Close to the Edge lineup, Anderson’s voice, Squire’s bass and Howe’s guitar often demand attention at the same time. Changes in texture are worth hearing as changes of role within the group as much as changes of theme.
+
+#### English — genre
+
+The title suite fills the first side, recovering familiar motifs after long detours. Follow the return of the singing after the organ passage: that change of scale supplies the sense of arrival.
+
 #### Джерела та подальше читання
 
+- [Yes · Close to the Edge](https://yesworld.com/discography/close-to-the-edge/)
 - [https://en.wikipedia.org/wiki/Close_to_the_Edge](https://en.wikipedia.org/wiki/Close_to_the_Edge)
 
 ---
@@ -892,10 +1094,15 @@ B2		Khatru	8:55
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.57 / 5 (189 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 2024–2025
 
 Другий студійний альбом The Last Dinner Party розвиває їхній бароковий, театральний indie-rock у темнішому напрямку. За дискогс-кредитами, аранжування підсилюють струнні, духові та хорова драматургія — це платівка, яку цікаво слухати як сценічну виставу без сцени.
+
+#### Виконавець і його сцена
+
+У The Last Dinner Party вокал Ебіґейл Морріс і хорові відповіді гурту часом нагадують репліки різних персонажів. Ця театральність допомагає альбому змінювати настрій усередині однієї пісні.
 
 #### Розширена історія
 
@@ -904,6 +1111,10 @@ From the Pyre — альбом The Last Dinner Party після прориву P
 #### Як створювали запис і що було складним
 
 Для гурту, який швидко став великим концертним явищем, головна трудність — не втратити ансамблеву ідентичність у студії. Барабани, струнні, духові та вокал мають звучати як театральна сцена, але не перетворитися на надмірну прикрасу. Тут корисно звертати увагу на переходи між піснями: аранжування часто працюють як монтаж вистави, де кульмінація готується кілька треків поспіль.
+
+#### Як звучить жанр
+
+Бароковий поп тут краще чути в контрасті між майже камерним заспівом і розгорнутим ансамблевим приспівом. Перш ніж слухати слова вдруге, зверніть увагу на те, скільки голосів з’являється між цими двома точками.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1036,6 +1247,18 @@ Strings, Performer [Performed By], Violin [Violin 2] – Coco Inman, Iryna Glyeb
 
 - [Сторінка з описом, авторством і ліцензією цього фото: The Last Dinner Party - First Avenue - 4 4 2024 (53779975462).jpg](https://commons.wikimedia.org/wiki/File:The_Last_Dinner_Party_-_First_Avenue_-_4_4_2024_%2853779975462%29.jpg)
 
+#### English summary
+
+The Last Dinner Party's second album develops their theatrical approach to rock. The Inferno red-and-pink pressing makes the physical edition part of the album's dramatic presentation.
+
+#### English — artist
+
+In the Last Dinner Party, Abigail Morris’s lead and the group’s choral responses can sound like lines delivered by different characters. That theatricality lets a song change its mood from inside the arrangement.
+
+#### English — genre
+
+The baroque-pop vocabulary comes through in the contrast between a chamber-like opening and a full ensemble refrain. On a second pass, notice how the number of voices grows between those points.
+
 #### Джерела та подальше читання
 
 - [https://en.wikipedia.org/wiki/The_Last_Dinner_Party](https://en.wikipedia.org/wiki/The_Last_Dinner_Party)
@@ -1062,10 +1285,15 @@ Strings, Performer [Performed By], Violin [Violin 2] – Coco Inman, Iryna Glyeb
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.98 / 5 (777 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1978
 
 Концептуальний альбом про єгипетські піраміди, пам’ять і людську одержимість безсмертям. Парсонс особливо ефектно балансує між оркестровим прог-роком, синтезаторами й майже кінематографічними інструментальними переходами.
+
+#### Виконавець і його сцена
+
+Офіційні нотатки Project згадують тодішню моду на «силу пірамід». Вулфсон використав популярну міфологію як матеріал для пісень про марнославство, страх і бажання пережити себе.
 
 #### Розширена історія
 
@@ -1074,6 +1302,10 @@ Pyramid — третя велика концептуальна конструк�
 #### Як створювали запис і що було складним
 
 APP працював колажним методом: вокальні номери чергуються з інструментальними переходами, а синтезатори й оркестрові барви створюють відчуття великого простору. Важливо не шукати тут буквальної сюжетної лінії, як у рок-опері; це радше серія сцен, пов’язаних тембром і повторюваними образами. Саме студійна дисципліна Parsons робить альбом переконливим: навіть ефекти й екзотичні звуки вмонтовані в чітку поп-структуру.
+
+#### Як звучить жанр
+
+«Hyper-Gamma-Spaces» і «In the Lap of the Gods» показують дві інструментальні мови гурту: пульс синтезатора й театральну вагу хору. Разом вони дають альбомові масштаб, який не вмістився б у текст одного синглу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1118,8 +1350,21 @@ B4		Shadow Of A Lonely Man	5:34
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Pyramid builds a world of mystery through orchestration, spacious production and accessible songs. The 1978 German pressing preserves the album as a sequence of connected moods.
+
+#### English — artist
+
+The Project’s official notes recall the contemporary fad for ‘pyramid power’. Woolfson used that popular mythology to write about vanity, fear and the desire to outlast oneself.
+
+#### English — genre
+
+“Hyper-Gamma-Spaces” and “In the Lap of the Gods” put two instrumental languages side by side: a synthesizer pulse and the theatrical weight of a choir. Together they give the album a scale that a single lyric could hardly carry.
+
 #### Джерела та подальше читання
 
+- [The Alan Parsons Project · Pyramid](https://www.the-alan-parsons-project.com/pyramid)
 - [https://en.wikipedia.org/wiki/Pyramid_(The_Alan_Parsons_Project_album)](https://en.wikipedia.org/wiki/Pyramid_(The_Alan_Parsons_Project_album))
 
 ---
@@ -1144,10 +1389,15 @@ B4		Shadow Of A Lonely Man	5:34
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.2 / 5 (301 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1980
 
 Один із найцілісніших концептуальних альбомів APP: тема азарту й випадку розгортається від «Games People Play» до великої сюїти заголовної композиції. Пісня «Time» стала одним із найвиразніших вокальних моментів проєкту.
+
+#### Виконавець і його сцена
+
+Вулфсон розглядає гравця як персонажа, а Project дає його історії різні голоси. Почуйте, як спокійний вокал у «Time» готує зовсім інший погляд на ризик у фінальній сюїті.
 
 #### Розширена історія
 
@@ -1156,6 +1406,10 @@ The Turn of a Friendly Card — концептуальна платівка пр
 #### Як створювали запис і що було складним
 
 Пісні були розкладені так, щоб альбом рухався від майже радійних номерів до довгої титульної сюїти. Це вимагало не лише написати хороші окремі треки, а й створити відчуття наростання ставки. У вокальних партіях різні співаки поводяться як персонажі, а не як “запрошені голоси”: це типовий для Woolfson/Parsons спосіб перетворити студійний проєкт на маленький театр.
+
+#### Як звучить жанр
+
+На другій стороні повертається заголовна тема. Це прийом прогресивного року, який робить ставку на пам’ять слухача: після проміжних епізодів та сама мелодія несе наслідки всієї історії.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1196,8 +1450,21 @@ B1		The Gold Bug	4:28
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+An album centred on chance, temptation and the imagery of gambling. The closing suite gives the Alan Parsons Project's polished songwriting a longer dramatic arc.
+
+#### English — artist
+
+Woolfson treats the gambler as a character, and the Project gives the story several voices. Hear how the calm delivery in “Time” sets up a very different view of risk in the closing suite.
+
+#### English — genre
+
+The title theme returns on the second side. It is a progressive-rock device that depends on the listener’s memory: after the intervening scenes the same tune carries the consequences of the story.
+
 #### Джерела та подальше читання
 
+- [The Alan Parsons Project · Album timeline](https://www.the-alan-parsons-project.com/timeline)
 - [https://en.wikipedia.org/wiki/The_Turn_of_a_Friendly_Card](https://en.wikipedia.org/wiki/The_Turn_of_a_Friendly_Card)
 
 ---
@@ -1222,10 +1489,15 @@ B1		The Gold Bug	4:28
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.5 / 5 (795 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 2020–2021
 
 Платівка, що зафіксувала перехід Måneskin від клубної римської групи до міжнародного явища: після перемоги на Sanremo й Eurovision «Zitti E Buoni» став її символом. Тут глем, хард-рок і сучасний поп працюють як один дуже прямий концертний жест.
+
+#### Виконавець і його сцена
+
+У Måneskin вокал Дам’яно Давіда ритмічно сперечається з басом Вікторії Де Анджеліс. Італійська дикція в швидких рядках «Zitti e buoni» працює як частина ритм-секції.
 
 #### Розширена історія
 
@@ -1234,6 +1506,10 @@ Teatro d'Ira — Vol. I зафіксував Måneskin у момент, коли
 #### Як створювали запис і що було складним
 
 Матеріал виріс із живої енергії гурту, тому тут важливі не складні студійні трюки, а відчуття чотирьох музикантів, які грають разом. Продакшн підкреслює бас Victoria De Angelis і суху атаку барабанів, а голос Damiano David часто залишається на межі між співом і криком. Для гурту після Eurovision головною проблемою було не довести, що вони можуть бути великими, а не розчинитися в міжнародному поп-продакшні.
+
+#### Як звучить жанр
+
+Ґлемовий жест добре чути в тому, як голос переходить від насмішки до широкого приспіву. «Coraline» відкриває іншу можливість цього ж складу: напруга росте з динаміки й повторів.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1283,6 +1559,18 @@ B4		Vent'anni
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Måneskin](https://en.wikipedia.org/wiki/M%C3%A5neskin)
 
+#### English summary
+
+Måneskin bring forceful vocals, bass-driven momentum and direct rock arrangements to Teatro d'Ira. This 2021 light-orange transparent edition captures the band at a defining moment.
+
+#### English — artist
+
+In Måneskin, Damiano David’s phrasing locks horns rhythmically with Victoria De Angelis’s bass. The Italian diction in the fast lines of “Zitti e buoni” acts like another element of the rhythm section.
+
+#### English — genre
+
+The glam gesture comes through as the voice moves from a sneer to a broad chorus. “Coraline” shows a different possibility for the same lineup, building pressure through dynamics and repetition.
+
 #### Джерела та подальше читання
 
 - [https://en.wikipedia.org/wiki/Teatro_d%27ira:_Vol._I](https://en.wikipedia.org/wiki/Teatro_d%27ira:_Vol._I)
@@ -1309,10 +1597,15 @@ B4		Vent'anni
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.73 / 5 (457 оцінок)
+- **Полиця за настроєм:** jukebox
 
 #### Коли створено оригінальний матеріал: 1970–1971
 
 Перший альбом, де Linda McCartney офіційно стала співавторкою й учасницею гурту Paul. Після розпаду The Beatles Пол записував його як дуже домашню, але амбітну заяву про нове життя; «Too Many People» містить шпильку в бік Джона Леннона, а «Uncle Albert / Admiral Halsey» показує його любов до монтажу мініатюр.
+
+#### Виконавець і його сцена
+
+Спільний кредит Пола й Лінди на Ram варто сприйняти буквально, слухаючи бек-вокали. Їхні гармонії вносять у пісні відчуття близького, розмовного виконання навіть там, де аранжування стає багатошаровим.
 
 #### Розширена історія
 
@@ -1321,6 +1614,10 @@ Ram — перший по-справжньому домашній альбом P
 #### Як створювали запис і що було складним
 
 Пол записував матеріал у Нью-Йорку та Лос-Анджелесі, працюючи з Denny Seiwell, David Spinozza та іншими сесійними музикантами. «Too Many People» містить тонкі, але зрозумілі шпильки в бік John Lennon; відповідь Lennon у «How Do You Sleep?» зробила Ram частиною після-бітлівської міфології. McCartney також любив монтаж: «Uncle Albert/Admiral Halsey» складається з епізодів, ефектів дощу й різних настроїв, які в іншого автора могли б розсипатися, але тут зібрані в поп-мініатюру.
+
+#### Як звучить жанр
+
+«Uncle Albert / Admiral Halsey» рухається монтажем, ніби в одній поппісні є кілька коротких сцен. Зіставте його з «Heart of the Country», де малого складу й рівного руху досить, аби втримати пісню.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1368,6 +1665,18 @@ B6		The Back Seat Of My Car
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Paul and Linda McCartney's Ram combines home-spun freedom with intricately built arrangements. Its changes of scale, harmonies and playful ideas are best heard as a whole album. This copy is the 2017 remaster.
+
+#### English — artist
+
+Take Paul and Linda’s joint credit on Ram literally and follow the backing vocals. Their harmonies give the songs a close, conversational quality even when the arrangement grows elaborate.
+
+#### English — genre
+
+“Uncle Albert / Admiral Halsey” moves by edit, as though several short scenes share a single pop song. Put it against “Heart of the Country”, where a small arrangement and a steady motion are enough to hold the tune.
+
 #### Джерела та подальше читання
 
 - [https://en.wikipedia.org/wiki/Ram_(Paul_and_Linda_McCartney_album)](https://en.wikipedia.org/wiki/Ram_(Paul_and_Linda_McCartney_album))
@@ -1394,10 +1703,15 @@ B6		The Back Seat Of My Car
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.9 / 5 (20 оцінок)
+- **Полиця за настроєм:** swing
 
 #### Коли створено оригінальний матеріал: 1973
 
 The New England Conservatory Ragtime Ensemble під керуванням Gunther Schuller зробив із музики Scott Joplin не музейний експонат, а живий ансамблевий репертуар. «The Entertainer» тут подано двічі — як нагадування, наскільки по-різному може дихати одна й та сама тема.
+
+#### Виконавець і його сцена
+
+Реґтайми Скотта Джопліна жили в нотних виданнях і на фортепіанних ролах. Ансамблеві версії The Red Back Book дають почути, як музика, знайома багатьом із сольного фортепіано, знову розходиться між різними інструментами.
 
 #### Розширена історія
 
@@ -1406,6 +1720,10 @@ The Red Back Book повернув ragtime з музейної полиці в �
 #### Як створювали запис і що було складним
 
 Найцікавіша трудність — перенести ритмічну точність solo piano на групу, де кожен музикант має не загубити синкопу. Schuller вибудовує духові лінії так, щоб композиції звучали святково, але не важко. «The Entertainer» з’являється у двох різних формах, і це майже лабораторія аранжування: той самий матеріал може бути камерним, маршовим або сценічно-оркестровим.
+
+#### Як звучить жанр
+
+У реґтаймі партія, що тримає рівний крок, робить синкоповану мелодію ще виразнішою. Виберіть одну високу мелодичну лінію й слухайте, як вона входить до або після очікуваного акценту.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1455,8 +1773,21 @@ B5		Javorový List = Maple Leaf Rag	3:11
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Scott Joplin's ragtime is presented through ensemble arrangements associated with the Red Back Book. Listen for the dialogue between syncopation, steady pulse and instrumental colour.
+
+#### English — artist
+
+Scott Joplin’s rags circulated in sheet music and on piano rolls. The Red Back Book arrangements let music often encountered at the solo piano spread back across several instruments.
+
+#### English — genre
+
+In ragtime the part that keeps a steady stride makes the syncopated melody stand out. Pick a high melodic line and hear it arrive before or after the expected stress.
+
 #### Джерела та подальше читання
 
+- [Library of Congress · Scott Joplin’s piano rolls](https://www.loc.gov/static/programs/national-recording-preservation-board/documents/RagtimeScottJoplin.pdf)
 - [https://en.wikipedia.org/wiki/The_Red_Back_Book](https://en.wikipedia.org/wiki/The_Red_Back_Book)
 
 ---
@@ -1481,10 +1812,15 @@ B5		Javorový List = Maple Leaf Rag	3:11
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.96 / 5 (166 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 1970–1983
 
 Східнонімецька AMIGA-компіляція, яка проводить слухача через різні фази Clapton: від блюз-року до м’якшого поп-року. Цікава саме як культурний артефакт: західна рок-музика потрапляла за Залізну завісу через локальні ліцензійні збірки.
+
+#### Виконавець і його сцена
+
+Для Клептона сольний каталог означав більше місця для співу й пісенного ансамблю після роботи в гучних гітарних групах. Під час прослуховування збірки варто відзначати, у яких піснях голос першим задає напрям.
 
 #### Розширена історія
 
@@ -1493,6 +1829,10 @@ Eric Clapton — східнонімецька AMIGA-компіляція, і ї�
 #### Як створювали запис і що було складним
 
 Для компіляції важливо не шукати єдиний студійний саунд. «After Midnight», «Lay Down Sally» та «I Shot the Sheriff» походять із різних фаз кар’єри, різних гуртів і продюсерських підходів. Порядок треків на східнонімецькій платівці створює новий портрет: слухач, який не мав повної західної дискографії, отримував Clapton через цю редакторську рамку.
+
+#### Як звучить жанр
+
+У блюз-року вигин і тривалість гітарної ноти часто відповідають вокальній репліці. Прислухайтеся до пауз між такими відповідями: інтенсивність створюється навіть тоді, коли грає небагато нот.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1575,6 +1915,18 @@ Written-By – Trad.*
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Eric Clapton](https://en.wikipedia.org/wiki/Eric_Clapton)
 
+#### English summary
+
+This East German compilation gathers Eric Clapton's work into a different regional release history. Its value lies both in the music and in the way an international catalogue reached local listeners.
+
+#### English — artist
+
+Clapton’s solo catalogue gave singing and the song ensemble more room after his work in loud guitar groups. On this compilation, note which tracks take their direction first from the voice.
+
+#### English — genre
+
+In blues rock the bend and length of a guitar note often answer a vocal line. Listen to the pauses between those answers, where a few notes can create considerable intensity.
+
 #### Джерела та подальше читання
 
 - [https://en.wikipedia.org/wiki/Eric_Clapton_(album)](https://en.wikipedia.org/wiki/Eric_Clapton_(album))
@@ -1601,10 +1953,15 @@ Written-By – Trad.*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.23 / 5 (40 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1975–1976
 
 Дебютний концептуальний альбом APP за оповіданнями й поезією Edgar Allan Poe. «The Raven» став одним із ранніх прикладів використання вокодера як художнього голосу, а «The Fall Of The House Of Usher» — розгорнутою симфонічною сюїтою.
+
+#### Виконавець і його сцена
+
+Вулфсон пов’язував задум дебюту з афішами фільмів за По, які бачив дорогою до школи в Ґлазґо. В альбомі цей образний досвід чути у зміні голосів і звукових планів, ніби сцена за сценою змінюється її освітлення.
 
 #### Розширена історія
 
@@ -1613,6 +1970,10 @@ Tales of Mystery and Imagination — дебют The Alan Parsons Project і пе
 #### Як створювали запис і що було складним
 
 «The Raven» став одним із ранніх прикладів художнього використання вокодера: механічний голос робить поему ще менш людською. Наймасштабніший ризик — «The Fall of the House of Usher», симфонічна сюїта, яка могла б зруйнувати поп-структуру альбому, але працює як його центр. APP також випробовував матеріал у різних версіях і перевиданнях, тому конкретний пресинг може мати інший баланс, вступ або оформлення.
+
+#### Як звучить жанр
+
+У симфо-році оркестр може вести оповідь без слів. На стороні з «The Fall of the House of Usher» слухайте, як тембри й динаміка підказують зміну епізодів.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1659,8 +2020,21 @@ B2		To One In Paradise	4:29
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Edgar Allan Poe's writing becomes the basis for the Alan Parsons Project's debut: voices, orchestra and studio experimentation create a dark narrative atmosphere. This is the 1976 German reissue.
+
+#### English — artist
+
+Woolfson traced the debut’s idea to the Poe film posters he passed on his way to school in Glasgow. The changes of voice and depth on the album make that visual memory audible, as if each scene came with different lighting.
+
+#### English — genre
+
+In symphonic rock an orchestra can carry a narrative without words. On the side containing “The Fall of the House of Usher”, changes of colour and dynamics mark the shifts between episodes.
+
 #### Джерела та подальше читання
 
+- [The Alan Parsons Project · Tales of Mystery and Imagination](https://www.the-alan-parsons-project.com/tales-of-mystery-and-imagination)
 - [https://en.wikipedia.org/wiki/Tales_of_Mystery_and_Imagination_(album)](https://en.wikipedia.org/wiki/Tales_of_Mystery_and_Imagination_(album))
 
 ---
@@ -1685,10 +2059,15 @@ B2		To One In Paradise	4:29
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.15 / 5 (27 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1975–1976
 
 Це інший німецький пресинг того самого Poe-альбому, вже як репрес/стерео-гейтфолд. Для прослуховування важливо пам’ятати: рік на конверті — 1978, але композиції та студійна робота належать першій половині 1970-х.
+
+#### Виконавець і його сцена
+
+Розкішний розворот цього примірника підходить до дебютної ідеї Project: Вулфсон і Парсонс зібрали альбом як повноформатне прочитання По. Офіційна історія уточнює, що відому оповідь Орсона Веллса долучили до реміксу 1987 року, хоча записали раніше.
 
 #### Розширена історія
 
@@ -1697,6 +2076,10 @@ B2		To One In Paradise	4:29
 #### Як створювали запис і що було складним
 
 Зверніть увагу на різницю між оригінальною 1976 версією та пізнішими перевиданнями. Орсон Веллс записав spoken-word вступ для концепції, але його роль не зводиться до “голосу на початку”: вона змінює рамку всього прослуховування, ніби старий радіотеатр представляє електронний альбом. Для пресингу 1978 року цікава саме ця часовa накладка — Poe, APP і німецький вініл зустрічаються в одному об’єкті.
+
+#### Як звучить жанр
+
+На першій стороні вокальні пісні передають голос різним персонажам, а на другій розгортається довга інструментальна форма. Цю різницю добре відчути саме під час перевертання платівки.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1743,8 +2126,21 @@ B2		To One In Paradise	4:29
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+A second pressing of the Poe-inspired debut in the collection. The 1978 German gatefold repress offers a distinct physical edition of the same original material.
+
+#### English — artist
+
+This gatefold suits the Project’s debut premise: Woolfson and Parsons assembled a full-album reading of Poe. The official history explains that the familiar Orson Welles narration entered the 1987 remix, though it was recorded earlier.
+
+#### English — genre
+
+The first side passes between vocal characters, and the second opens into a longer instrumental form. The act of turning the record makes the difference particularly clear.
+
 #### Джерела та подальше читання
 
+- [The Alan Parsons Project · Original album and 1987 remix](https://www.the-alan-parsons-project.com/tales-of-mystery-and-imagination)
 - [https://www.the-alan-parsons-project.com/](https://www.the-alan-parsons-project.com/)
 
 ---
@@ -1769,10 +2165,15 @@ B2		To One In Paradise	4:29
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.09 / 5 (395 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1977
 
 Другий альбом APP розмірковує про людину й машину, але не є буквальним саундтреком до Asimov — це автономна інтерпретація теми. «I Wouldn't Want To Be Like You» став хітом, а «The Voice» і «Breakdown» показують, як Парсонс перетворював студійні ефекти на частину композиції.
+
+#### Виконавець і його сцена
+
+На I Robot Парсонс і Вулфсон беруть темою співвідношення людини й машини. У їхній звичній системі запрошених співаків зміну персонажа вже вбудовано в сам спосіб роботи.
 
 #### Розширена історія
 
@@ -1781,6 +2182,10 @@ I Robot — альбом про межу між людською волею та
 #### Як створювали запис і що було складним
 
 Parsons перетворює студію на героя: вокодер, секвенсери, дзвінкі перкусії й монтажні переходи працюють не як прикраси, а як драматургія. «Breakdown» демонструє, як ансамбль може зібрати механічний ритм навколо людського вокалу; «The Voice» використовує повтор і простір як майже гіпнотичний сигнал. Ризик концептуального альбому — стати холодною демонстрацією технології; APP уникає цього завдяки сильним мелодіям.
+
+#### Як звучить жанр
+
+Заголовний трек поступово додає до повторюваного рисунка нові тембри. Порівняйте цей повільний запуск із прямим входом ритм-секції у «I Wouldn’t Want to Be Like You», де фантастичний сюжет переходить у фанк.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1826,8 +2231,21 @@ B5		Genesis Ch.1. V.32	3:37
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+I Robot turns questions about technology and humanity into cinematic progressive pop. Synthesizers, choir and meticulously arranged rhythm tracks create a world that feels both mechanical and deeply human.
+
+#### English — artist
+
+On I Robot, Parsons and Woolfson take up the relationship between humans and machines. Their practice of bringing in different lead singers already builds changes of character into the way the record is made.
+
+#### English — genre
+
+The title piece accumulates new colours around a repeating figure. Contrast that slow launch with the rhythm section’s direct entry in “I Wouldn’t Want to Be Like You”, where the science-fiction setting meets funk.
+
 #### Джерела та подальше читання
 
+- [The Alan Parsons Project · Album timeline](https://www.the-alan-parsons-project.com/timeline)
 - [https://en.wikipedia.org/wiki/I_Robot_(album)](https://en.wikipedia.org/wiki/I_Robot_(album))
 
 ---
@@ -1852,10 +2270,15 @@ B5		Genesis Ch.1. V.32	3:37
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.61 / 5 (46 оцінок)
+- **Полиця за настроєм:** crossroads
 
 #### Коли створено оригінальний матеріал: 1979
 
 Оригінальний Yeni Bir Gün — важливий альбом анатолійського року Barış Manço й Kurtalan Ekspres; ваш диск — пізніше турецьке перевидання 2018 року. На ньому традиційні мелодичні інтонації, психоделія й рок-аранжування працюють як єдина місцева мова.
+
+#### Виконавець і його сцена
+
+У Бариша Манчо впізнавана манера оповідача зустрічається з ансамблем Kurtalan Ekspres, який може розгорнути одну інтонацію в інструментальний епізод. Саме ця взаємодія пояснює, чому альбом добре слухати від початку до кінця.
 
 #### Розширена історія
 
@@ -1864,6 +2287,10 @@ Yeni Bir Gün — один із ключових альбомів Barış Manço
 #### Як створювали запис і що було складним
 
 Kurtalan Ekspres був не акомпанементом для сольного співака, а інструментальним двигуном: бас, барабани, електрогітара й клавішні мають зберегти східну орнаментику в роковому темпі. Такий баланс — головна студійна складність: якщо посилити рок, зникає ладова специфіка; якщо залишити лише фольклорну мелодику, втрачається удар гурту. Саме тому альбом звучить як місцева модернізація, а не як копія англо-американського року.
+
+#### Як звучить жанр
+
+Анатолійський рок упізнається в поєднанні місцевого мелодичного руху з електричним басом, гітарою й клавішними. Зіставте з Aşk гурту Altın Gün, де близьку спадщину пропущено крізь інший ритмічний і студійний досвід.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1913,6 +2340,18 @@ B9		Bir Kelebeğin Yaşam Öyküsü	1:43
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Barış Manço and Kurtalan Ekspres combine Anatolian musical identity with a progressive rock vocabulary. Yeni Bir Gün moves between song and expansive instrumental passages; this copy is the 2018 remaster.
+
+#### English — artist
+
+Barış Manço’s distinctive storyteller’s delivery meets a band capable of unfolding a sung inflection into an instrumental episode. That interplay is a reason to hear the album from start to finish.
+
+#### English — genre
+
+Anatolian rock brings local melodic movement into an electric arrangement of bass, guitar and keyboards. Compare Aşk by Altın Gün, where a related heritage passes through a different rhythmic and studio experience.
+
 #### Джерела та подальше читання
 
 - [https://en.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o](https://en.wikipedia.org/wiki/Bar%C4%B1%C5%9F_Man%C3%A7o)
@@ -1940,10 +2379,15 @@ B9		Bir Kelebeğin Yaşam Öyküsü	1:43
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.3 / 5 (50 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1972–1973
 
 Потрійний live-документ Yes із різних концертів і з двома барабанщиками в перехідний момент: Білл Бруфорд ще звучить на частині матеріалу, а Алан Вайт уже входить у склад. Альбом зберігає масштаб сцени краще за студійні платівки гурту.
+
+#### Виконавець і його сцена
+
+На Yessongs різницю між Біллом Бруфордом і Аланом Вайтом можна почути в роботі барабанів: дві композиції записані з Бруфордом, решта ансамблевих номерів із Вайтом. Бас Кріса Сквайра й вокальні гармонії, які втримують форму на обох записах, дають точку для порівняння.
 
 #### Розширена історія
 
@@ -1952,6 +2396,10 @@ Yessongs — потрійний концертний альбом, який за
 #### Як створювали запис і що було складним
 
 Найважливіша зміна — перехід від Bill Bruford до Alan White. Bruford грає на частині матеріалу, White — на іншій, і це чути як різницю в атаці, вазі та способі підкреслювати кульмінації. Складність монтажу полягала в тому, щоб зберегти ілюзію єдиного концерту попри різні майданчики, апаратуру та вечори. Обкладинка Roger Dean розширює цю ілюзію візуально: сцена стає фантастичним островом.
+
+#### Як звучить жанр
+
+У концертній версії прогресивний рок має чітко позначати повороти, які в студії можна підкреслити монтажем. Стежте за тим, як «Siberian Khatru» переходить від повторюваного гітарного рисунка до співу, а «Roundabout» змінює акустичну прозорість на рух повного складу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -1996,8 +2444,21 @@ C3		Roundabout	8:33
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Yessongs captures Yes on a larger concert scale. The triple album lets long compositions unfold with the energy and looseness of live performance. This collection contains a 1977 German reissue.
+
+#### English — artist
+
+Yessongs lets you compare Bill Bruford and Alan White on drums. Bruford appears on two pieces and White plays on the other ensemble performances. Chris Squire’s bass and the vocal harmonies hold the music together across the change.
+
+#### English — genre
+
+On stage progressive rock has to signal turns that a studio can mark with an edit. Hear “Siberian Khatru” shift from its recurring guitar figure into the singing, and “Roundabout” move from an open acoustic texture into the momentum of the full band.
+
 #### Джерела та подальше читання
 
+- [Yes · Yessongs](https://yesworld.com/discography/yessongs/)
 - [https://en.wikipedia.org/wiki/Yessongs](https://en.wikipedia.org/wiki/Yessongs)
 
 ---
@@ -2022,24 +2483,31 @@ C3		Roundabout	8:33
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.79 / 5 (38 оцінок)
+- **Полиця за настроєм:** swing
 
-#### Коли створено оригінальний матеріал: 1935–1942
+#### Коли створено оригінальний матеріал: 1938–1941
 
-Ще одна компіляція оригінальних записів, цього разу з фокусом на оркестр Glenn Miller. Вона корисна як “контрольна точка” для слуху: чути, як до появи рок-ритму поп-музика могла бути одночасно танцювальною, оркестровою й надзвичайно точно аранжованою.
+Британська збірка RCA Camden відкривається «Sunrise Serenade» і «My Reverie». Десять записів показують, як оркестр Ґленна Міллера переходив від сентиментальної пісні до танцювального свінгу.
+
+#### Виконавець і його сцена
+
+Тромбоніст і аранжувальник Ґленн Міллер знайшов упізнаваний тембр, коли віддав мелодію кларнетові й подвоїв її тенор-саксофоном. У «My Reverie» почуйте, як голос Рея Еберлі продовжує цю плавну оркестрову лінію.
 
 #### Розширена історія
 
-The Original Recordings — компіляція оркестру Glenn Miller, а не окрема сесія. Вона повертає до 1930-х і початку 1940-х, коли радіо, танцювальні зали та платівка змагалися за увагу масової аудиторії. Відмінність Miller — у незвичному балансі саксофонів, який став його звуковим підписом і дозволив оркестру звучати м’яко навіть у швидких номерах.
+RCA Camden зібрав на цьому британському LP десять записів оркестру Ґленна Міллера кінця 1930-х і початку 1940-х. «My Reverie» вийшла на Bluebird 1938 року й стала одним із перших записів оновленого оркестру Міллера, а «Elmer’s Tune» представляє його пізніший період 1941 року.
 
 #### Як створювали запис і що було складним
 
 Оригінальні майстри записувалися в епоху, коли кількість мікрофонів і каналів була невеликою, тому ансамбль мусив буквально балансувати сам. Музиканти стояли й грали так, щоб інструментальна секція потрапляла в потрібну пропорцію до вокалу. Це пояснює “цілісність” старих записів: вона не є цифровою компресією, а результатом розстановки людей у кімнаті та дисципліни аранжування.
 
+#### Як звучить жанр
+
+Аранжування Ларрі Клінтона перетворює фортепіанну «Rêverie» Дебюссі на пісню для танцювального оркестру. Порівняйте її з пружним «Runnin’ Wild» на другому боці, щоб почути, як свінговий бігбенд міг рухатися між ліричним попом і швидким танцювальним номером.
+
 #### Ключові треки / на що звернути увагу
 
-«Moonlight Serenade» — повільна візитівка тембру Miller; «In the Mood» — майже інженерно точний танцювальний механізм; «American Patrol» працює як попурі з військово-маршовим присмаком. Порівняйте тембр саксофонів у тихому й гучному номерах — це найкращий спосіб почути почерк оркестру.
-
-**Короткий орієнтир:** Moonlight Serenade; In The Mood; American Patrol
+У «Sunrise Serenade» оркестр розгортає мелодію без вокалу, а в наступній «My Reverie» провідну лінію підхоплює Рей Еберлі. Переверніть платівку для «Elmer’s Tune», де чути, як вокальний номер працює в танцювальному ритмі. «Runnin’ Wild» на тому самому боці дає оркестру швидший темп і виразніші акценти.
 
 #### Візуальний та архівний контекст
 
@@ -2090,8 +2558,25 @@ Written-By – Carter*, Heyman*
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+This British RCA Camden compilation opens with “Sunrise Serenade” and “My Reverie.” Its ten recordings show how Glenn Miller’s orchestra moved between sentimental song and dance-floor swing.
+
+#### Original material in English
+
+1938–1941
+
+#### English — artist
+
+Trombonist and arranger Glenn Miller found his signature sound by putting the clarinet on the melody and doubling it with a tenor saxophone. Listen to how Ray Eberle’s vocal carries that smooth orchestral line forward in “My Reverie.”
+
+#### English — genre
+
+Larry Clinton’s adaptation turns Debussy’s piano piece “Rêverie” into a song for a dance orchestra. Compare it with the springy “Runnin’ Wild” on side B to hear how a swing big band could move between lyrical pop and a fast dance number.
+
 #### Джерела та подальше читання
 
+- [Glenn Miller Orchestra · History](https://glennmillerorchestra.com/history/)
 - [https://en.wikipedia.org/wiki/Glenn_Miller](https://en.wikipedia.org/wiki/Glenn_Miller)
 
 ---
@@ -2116,10 +2601,15 @@ Written-By – Carter*, Heyman*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.58 / 5 (263 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1976–1977
 
 Low — перша частина Berlin Trilogy, хоча значну частину основ записували у Франції та Лос-Анджелесі, а завершували в Hansa Studios. Перша сторона — короткі, ламані пісні; друга — інструментальні ambient-пейзажі Eno/Visconti.
+
+#### Виконавець і його сцена
+
+На «Always Crashing In The Same Car» Девід Бові співає стримано й залишає між фразами досить простору для гітарних відповідей. Навіть коли гітара виходить уперед у другій половині, темп і тон голосу майже не змінюються, і від цього відчуття тривоги лише посилюється.
 
 #### Розширена історія
 
@@ -2128,6 +2618,10 @@ Low — перша частина так званої Berlin Trilogy, хоча �
 #### Як створювали запис і що було складним
 
 Visconti використовував Eventide H910 Harmonizer для драматичного розширення барабанів — технічний ефект став частиною характеру всього альбому. Барабанщик Dennis Davis, басист George Murray і Carlos Alomar створили ритмічний каркас, на якому Eno міг поводитися майже як режисер. «Warszawa» виросла з імпровізаційної атмосфери й вокальної мелодії, тоді як «Subterraneans» має коріння в ранній сесії в Лос-Анджелесі. Це альбом, де “помилка” або незавершеність часто ставала формою.
+
+#### Як звучить жанр
+
+У «Weeping Wall» короткі мелодійні фігури нашаровуються одна на одну й змінюють відчуття пульсу без традиційного приспіву. У «Subterraneans» довгі фонові тони залишають місце для окремих фраз саксофона, тож саме тембр і простір між звуками визначають форму.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2202,8 +2696,21 @@ Written-By – Bowie*
 
 - [Сторінка з описом, авторством і ліцензією цього фото: David Bowie](https://en.wikipedia.org/wiki/David_Bowie)
 
+#### English summary
+
+Low juxtaposes concise, fragmented songs with atmospheric instrumental pieces. Bowie's changing musical language makes the two sides feel like different rooms within the same emotional landscape.
+
+#### English — artist
+
+On “Always Crashing In The Same Car,” David Bowie underplays the vocal and leaves room between phrases for the guitar to answer. Even when the guitar comes forward in the second half, his pace and tone barely shift, which lets the tension accumulate.
+
+#### English — genre
+
+In “Weeping Wall,” short melodic figures accumulate and alter the sense of pulse without a conventional chorus. In “Subterraneans,” long sustained tones leave space for isolated saxophone phrases, making texture and silence part of the song’s form.
+
 #### Джерела та подальше читання
 
+- [David Bowie · Low at 45](https://www.davidbowie.com/blog/2022/1/14/low-album-released-45-years-ago-today)
 - [https://hansastudios.de/de/history/](https://hansastudios.de/de/history/)
 - [https://en.wikipedia.org/wiki/Low_(David_Bowie_album)](https://en.wikipedia.org/wiki/Low_(David_Bowie_album))
 
@@ -2229,10 +2736,15 @@ Written-By – Bowie*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.11 / 5 (19 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1983
 
 Саундтрек до продовження Saturday Night Fever, для якого Sylvester Stallone запросив Bee Gees повернутися до диско-формули. На відміну від оригіналу, він сильніше прив’язаний до монтажу танцювальних сцен і до великого поп-звуку початку 1980-х.
+
+#### Виконавець і його сцена
+
+Компіляція відводить Bee Gees більшу частину першої сторони, а на другій чутно, як Франк Сталлоне й Синтія Роудс інакше використовують попвокал. У фінальному дуеті «I’m Never Gonna Give You Up» саме передавання фраз між двома голосами створює рух усередині рівного ритму.
 
 #### Розширена історія
 
@@ -2241,6 +2753,10 @@ Staying Alive — саундтрек до фільму Sylvester Stallone, як�
 #### Як створювали запис і що було складним
 
 Студійний процес тут підпорядкований кіно: пісні мають підтримувати монтаж, тренувальну сцену й кульмінацію, а не лише жити як автономний альбом. Bee Gees поєднали фальцетні гармонії зі щільним барабанним продакшном, але поруч з ними працюють різні автори й виконавці, тому саундтрек неоднорідний — саме в цьому його документальна цінність.
+
+#### Як звучить жанр
+
+«Breakout» набирає швидкість завдяки коротким ритмічним акцентам, над якими голоси Bee Gees співають протяжні фрази. У сусідній «Someone Belonging To Someone» ритм відступає, а передній план займають клавішні й гармонії, тож послідовність працює як перехід від танцювального номера до попбалади.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2377,8 +2893,21 @@ Written-By – F. Stallone*, J. B. Esposito*, V. Dicola*
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+The soundtrack to Staying Alive brings together songs written for the film and its dance-oriented world. This German gatefold edition situates the music in the pop production of 1983.
+
+#### English — artist
+
+The Bee Gees dominate the first side, and on the second Frank Stallone and Cynthia Rhodes offer a different approach to pop vocals. In the closing duet “I’m Never Gonna Give You Up,” the handoff between the two singers creates movement within a steady beat.
+
+#### English — genre
+
+“Breakout” gets its momentum from short rhythmic accents beneath the Bee Gees’ sustained vocal phrases. On the following “Someone Belonging To Someone,” the beat recedes and keyboards and harmonies come forward, taking the soundtrack from a dance number into a pop ballad.
+
 #### Джерела та подальше читання
 
+- [Bee Gees · Staying Alive soundtrack](https://www.beegees.com/releases-archive/staying-alive/)
 - [https://en.wikipedia.org/wiki/Staying_Alive_(soundtrack)](https://en.wikipedia.org/wiki/Staying_Alive_(soundtrack))
 
 ---
@@ -2403,10 +2932,15 @@ Written-By – F. Stallone*, J. B. Esposito*, V. Dicola*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.98 / 5 (244 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1977
 
 Другий альбом Blondie ще має сирий нью-йоркський new-wave нерв, але вже демонструє майбутній поп-хист гурту. «Denis» — їхній проривний сингл у Європі; «(I'm Always Touched By Your) Presence, Dear» показує, як гурт умів зробити хіт із дивної, майже панкової фактури.
+
+#### Виконавець і його сцена
+
+У «Fan Mail» Деббі Гаррі майже промовляє частину рядків, а потім переходить до виразної мелодії, ніби змінює тон листа просто під час читання. Клем Берк підхоплює ці переходи збивками, додаючи вокальним паузам напруги.
 
 #### Розширена історія
 
@@ -2415,6 +2949,10 @@ Plastic Letters — другий альбом Blondie, ще досить сир�
 #### Як створювали запис і що було складним
 
 Запис відбувався до остаточної міжнародної стабілізації складу й продюсерського почерку Blondie, тому матеріал має відчуття групи, яка ще шукає межі. «Denis» — переробка/гра з «Denise» Randy & the Rainbows, де французькі вставки перетворили кавер на власний хіт. Саме такі рішення показують метод гурту: не ховати поп-інстинкт, а ставити його поруч із панковою недбалістю.
+
+#### Як звучить жанр
+
+«Detroit 442» тримається на щільному гітарному рифі й майже безупинній барабанній атаці, а клавішні додають різких барв між вокальними фразами. У «I’m On E» короткі повтори швидко збираються в приспів, показуючи, як Blondie вміли помістити панковий темп у компактну попформу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2491,8 +3029,21 @@ Written-By – C. Stein*, R. Toast*
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Plastic Letters finds Blondie moving between punk energy, pop craft and an emerging new-wave identity. Short, characterful songs keep the album restless and immediate.
+
+#### English — artist
+
+On “Fan Mail,” Debbie Harry half-speaks some of the lines and then switches into a clear melody, as though changing the tone of the letter as she reads it. Clem Burke’s fills pick up on those turns and give the pauses in her delivery some tension.
+
+#### English — genre
+
+“Detroit 442” runs on a tightly wound guitar riff and almost continuous drums, with the keyboards adding sharp accents between vocal lines. On “I’m On E,” short repeated phrases quickly coalesce into a chorus, showing how Blondie could fit punk speed into a compact pop form.
+
 #### Джерела та подальше читання
 
+- [Numero Group · Blondie recording archive](https://numerogroup.com/products/against-the-odds)
 - [https://en.wikipedia.org/wiki/Plastic_Letters](https://en.wikipedia.org/wiki/Plastic_Letters)
 
 ---
@@ -2517,10 +3068,15 @@ Written-By – C. Stein*, R. Toast*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.05 / 5 (84 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1982–1983
 
 David Bowie свідомо змінив курс у бік великого танцювального попу: Nile Rodgers, музиканти Chic і запис у Power Station дали платівці глянцевий, але живий groove. Це один із найуспішніших Bowie-релізів і важливий міст між арт-роком та MTV-естетикою.
+
+#### Виконавець і його сцена
+
+На «Without You» Бові тримається ближче до середнього регістру й співає майже пошепки, а осередком руху стає бас. «Ricochet» показує інший спосіб поставити той самий голос у центр аранжування, коли короткі фрази виникають серед перкусії та відповідей беквокалу.
 
 #### Розширена історія
 
@@ -2529,6 +3085,10 @@ Let's Dance — свідомий перехід Bowie до великого та
 #### Як створювали запис і що було складним
 
 Rodgers швидко відчув, що сила Bowie — у незвичних мелодіях, а не в традиційному R&B-співі. Зустріч із молодим Stevie Ray Vaughan додала блюзову гітару до «China Girl» та «Let's Dance», створивши напругу між клубним ритмом і американським блюзом. «Modern Love» записувалася з відчуттям live-ансамблю, тому її енергія не зводиться до синтезаторного блиску. Найбільша зміна складу — не гуртова, а продюсерська: Rodgers став співтворцем нового Bowie-звуку.
+
+#### Як звучить жанр
+
+У «Cat People (Putting Out Fire)» важкі гітарні акценти тиснуть на рівний, придатний до танцю пульс. А «Shake It» замикає платівку короткими фразами гітари й голосу, які повторюються зі зміщенням, тому танцювальний рух виникає з того, як вони накладаються на біт.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2578,8 +3138,21 @@ B4		Shake It	3:49
 
 - [Сторінка з описом, авторством і ліцензією цього фото: David Bowie](https://en.wikipedia.org/wiki/David_Bowie)
 
+#### English summary
+
+Let's Dance gives David Bowie's songs a striking dance-floor presence. Rhythm, production detail and guitar colour work together without erasing the tension beneath the glossy surface. This is the Indian pressing.
+
+#### English — artist
+
+On “Without You,” Bowie keeps to a narrower register and sings barely above a murmur, letting the bass supply most of the motion. “Ricochet” puts the same voice at the center of a very different arrangement, with short lines set against percussion and answering backing vocals.
+
+#### English — genre
+
+In “Cat People (Putting Out Fire),” heavy guitar accents push against a steady dance pulse. “Shake It” closes the record with short guitar and vocal phrases that repeat at different points in the beat, creating movement through the way the two parts interlock.
+
 #### Джерела та подальше читання
 
+- [David Bowie · Let’s Dance](https://www.davidbowie.com/lets-dance)
 - [https://en.wikipedia.org/wiki/Let%27s_Dance_(David_Bowie_album)](https://en.wikipedia.org/wiki/Let%27s_Dance_(David_Bowie_album))
 
 ---
@@ -2604,10 +3177,15 @@ B4		Shake It	3:49
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.5 / 5 (4564 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1982
 
 Для Thriller Quincy Jones і Michael Jackson будували платівку як послідовність потенційних синглів: з дев’яти треків сім потрапили в американський Top 10. У «Beat It» гітарне соло зіграв Eddie Van Halen, а Vincent Price додав голос до титульного треку.
+
+#### Виконавець і його сцена
+
+У «Baby Be Mine» Майкл Джексон переходить від плавної мелодії куплету до коротких, чітко акцентованих фраз у приспіві. У «Human Nature» голос працює інакше. Тихі закінчення рядків і паузи дають змогу почути, як клавішні відповідають співакові.
 
 #### Розширена історія
 
@@ -2616,6 +3194,10 @@ Thriller задумувався як платівка, де майже кожн�
 #### Як створювали запис і що було складним
 
 Quincy Jones редагував матеріал майже як кіномонтажер: пісні переписувалися, міняли тональність і порядок, поки не виникала правильна драматургія. У «Beat It» він запросив Eddie Van Halen — гітарист записав соло без гонорару й навіть фізично змонтував фрагмент стрічки. «Thriller» отримав голос Vincent Price, записаний за кілька дублів; його spoken-word частина стала окремою звуковою сценою. Jackson і Bruce Swedien також шукали незвичні мікрофонні та перкусійні рішення, щоб кожен удар мав власний контур.
+
+#### Як звучить жанр
+
+«P.Y.T. (Pretty Young Thing)» ставить синкопований бас під фрази, якими соліст і беквокал обмінюються в приспіві. У «The Lady In My Life» ритм м’якший, а напруга наростає завдяки тому, як Джексон подовжує голосні й додає мелодійні варіації наприкінці фраз.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2781,8 +3363,21 @@ Written-By – Rod Temperton
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Michael Jackson](https://en.wikipedia.org/wiki/Michael_Jackson)
 
+#### English summary
+
+Thriller moves fluently between pop, funk, rock and R&B. The precision of its arrangements and contrasts between songs help explain why it works as an album beyond its familiar singles.
+
+#### English — artist
+
+On “Baby Be Mine,” Michael Jackson moves from a fluid verse melody to short, precisely accented phrases in the chorus. He takes a different approach on “Human Nature.” The soft ends of his lines and the pauses between them leave room for the keyboards to answer.
+
+#### English — genre
+
+“P.Y.T. (Pretty Young Thing)” sets a syncopated bass line under a chorus passed back and forth between the lead and backing singers. The beat is gentler on “The Lady In My Life,” where tension builds through the way Jackson stretches vowels and varies the ends of his lines.
+
 #### Джерела та подальше читання
 
+- [Library of Congress · Thriller](https://www.loc.gov/static/programs/national-recording-preservation-board/documents/Thriller--FINAL.pdf)
 - [https://www.loc.gov/static/programs/national-recording-preservation-board/documents/QuincyJonesInterview.pdf](https://www.loc.gov/static/programs/national-recording-preservation-board/documents/QuincyJonesInterview.pdf)
 - [https://en.wikipedia.org/wiki/Thriller_(album)](https://en.wikipedia.org/wiki/Thriller_(album))
 
@@ -2808,10 +3403,15 @@ Written-By – Rod Temperton
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.46 / 5 (79 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1972–1973
 
 Pink Floyd майже рік обкатували матеріал наживо до завершення студійної версії. Запис проходив у Abbey Road зі staff engineer Alan Parsons; касові петлі в «Money», EMS-ефекти в «On The Run», хор Clare Torry та голоси випадкових співрозмовників зробили альбом лабораторією студійного звуку.
+
+#### Виконавець і його сцена
+
+У «Us And Them» Річард Райт дає гармонії час розкритися, поки Девід Ґілмор співає короткі, неквапливі фрази. Саксофон Діка Перрі продовжує мелодійний рух у вокальних паузах, а ансамбль залишає найгучніші акценти для приспіву.
 
 #### Розширена історія
 
@@ -2820,6 +3420,10 @@ The Dark Side of the Moon майже рік обкатували наживо д
 #### Як створювали запис і що було складним
 
 Сесії в Abbey Road тривали від травня 1972 до лютого 1973. Alan Parsons допоміг перетворити студію на інструмент: касові петлі монет і касового апарата стали «Money», EMS Synthi A створив біг «On the Run», а кросфейди зробили паузи між піснями майже непомітними. Clare Torry імпровізувала голос у «The Great Gig in the Sky», а Dick Parry додав саксофон. Спонтанні відповіді персоналу й відвідувачів студії сформували фінальні голосові фрагменти — випадковість стала частиною концепції.
+
+#### Як звучить жанр
+
+У «Any Colour You Like» синтезатор і гітара по черзі виходять уперед над плавним басом та ударними, тож інструментал набуває майже фанкового руху. У фіналі «Brain Damage» переходить у «Eclipse» без паузи. Гурт нарощує динаміку, доки останній акорд не залишає місце початковому звукові серцебиття.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2874,6 +3478,18 @@ B5		Eclipse = Zatmění
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Pink Floyd Ticket Stubs (5672725619).jpg](https://commons.wikimedia.org/wiki/File:Pink_Floyd_Ticket_Stubs_%285672725619%29.jpg)
 
+#### English summary
+
+Pink Floyd link songs through recurring sounds and themes of time, money and human pressure. The album's continuous structure makes turning a record side part of the listening ritual.
+
+#### English — artist
+
+In “Us And Them,” Richard Wright gives the harmony time to open up while David Gilmour sings in short, unhurried phrases. Dick Parry’s saxophone keeps the melody moving in the vocal gaps, and the band saves its strongest accents for the chorus.
+
+#### English — genre
+
+In “Any Colour You Like,” synth and guitar take turns in front of a fluid rhythm section, giving the instrumental an almost funky motion. Near the end, “Brain Damage” flows straight into “Eclipse.” The band builds in intensity until the final chord gives way to the heartbeat heard at the opening.
+
 #### Джерела та подальше читання
 
 - [https://www.abbeyroad.com/news/the-dark-side-of-the-moon-studio-documents-3299](https://www.abbeyroad.com/news/the-dark-side-of-the-moon-studio-documents-3299)
@@ -2902,10 +3518,15 @@ B5		Eclipse = Zatmění
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4 / 5 (51 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1985–1986
 
 Madonna назвала True Blue найособистішим на той момент альбомом; у ньому поєднались романтичні пісні, латиноамериканські барви й соціально гострий «Papa Don't Preach». «Live To Tell» демонструє її драматичнішу сторону, а «La Isla Bonita» — поп, побудований на уявленій іспанській атмосфері.
+
+#### Виконавець і його сцена
+
+Мадонна писала True Blue з різними співавторами, і на співі це добре чути. У заголовній пісні, написаній зі Стівеном Бреєм, вона підхоплює приспів разом із беквокалом, а в «Live To Tell», створеній із Патріком Леонардом, дає кожній фразі прозвучати окремо.
 
 #### Розширена історія
 
@@ -2914,6 +3535,10 @@ True Blue — альбом, у якому Madonna одночасно зміцн�
 #### Як створювали запис і що було складним
 
 Madonna працювала з Stephen Bray, Patrick Leonard і Steve Wiскham, розподіляючи матеріал між різними поп-стратегіями. «Papa Don't Preach» стала суперечливою через тему підліткової вагітності; замість однозначної моралі Madonna залишила слухачеві конфлікт. «Live to Tell» починалася як музика до фільму At Close Range і ввела в її каталог темнішу, майже кінематографічну баладу. Студійна проблема полягала в утриманні балансу між особистим голосом і великою хітовою формою.
+
+#### Як звучить жанр
+
+Заголовна пісня нагадує поп жіночих вокальних гуртів 1960-х завдяки співочим відповідям і пружному пульсу. «Open Your Heart» користується тією ж ясністю попприспіву, але бас і синтезатори штовхають його вперед, надаючи пісні танцювального руху 1980-х.
 
 #### Ключові треки / на що звернути увагу
 
@@ -2958,8 +3583,21 @@ B5		Love Makes The World Go Round (Láska Točí Světem)	4:27
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+True Blue presents Madonna's increasingly assured pop songwriting through bright, carefully constructed arrangements. This Czechoslovak edition is a 1987 pressing.
+
+#### English — artist
+
+Madonna worked with different songwriting partners on True Blue, and you can hear it in her delivery. On the title song, written with Stephen Bray, she joins the backing singers in the refrain, while on “Live To Tell,” written with Patrick Leonard, she lets each line land on its own.
+
+#### English — genre
+
+The title track recalls 1960s girl-group pop through its answering voices and springy pulse. “Open Your Heart” has an equally clear pop chorus, with bass and synthesizers pushing it forward into an unmistakably 1980s dance groove.
+
 #### Джерела та подальше читання
 
+- [Madonna · True Blue 35th Anniversary Edition](https://www.madonna.com/blogs/news/true-blue-35th-anniversary-edition)
 - [https://en.wikipedia.org/wiki/True_Blue_(Madonna_album)](https://en.wikipedia.org/wiki/True_Blue_(Madonna_album))
 
 ---
@@ -2984,10 +3622,15 @@ B5		Love Makes The World Go Round (Láska Točí Světem)	4:27
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.07 / 5 (187 оцінок)
+- **Полиця за настроєм:** crossroads
 
 #### Коли створено оригінальний матеріал: 1970–1971
 
 Colosseum Live — документ британського jazz-rock у моменті, коли концертна імпровізація була не прикрасою, а основною формою. Джон Гайсман, Клем Клемпсон і Кріс Фарлоу працюють на межі блюзу, прогу та важкого року.
+
+#### Виконавець і його сцена
+
+У «Rope Ladder To The Moon», пісні з сольного репертуару Джека Брюса, Кріс Фарлоу тримає мелодію довгими блюзовими фразами. Барабанщик Джон Гайсман та органіст Дейв Ґрінслейд відповідають на них короткими акцентами, і натиск гурту змінюється разом із голосом.
 
 #### Розширена історія
 
@@ -2996,6 +3639,10 @@ Colosseum Live — документ британського jazz-rock у пер
 #### Як створювали запис і що було складним
 
 На сцені складність була в тому, щоб поєднати великий ансамбль із високою гучністю та імпровізацією. Heckstall-Smith міг працювати з двома саксофонами, Clempson давав металеву атаку, а Farlowe тримав усе людським блюзовим голосом. Live-запис не прибирає ризиків: нерівні переходи, довгі соло й реакція залу стають частиною композиції, а не дефектом.
+
+#### Як звучить жанр
+
+У «Tanglewood ’63» джаз-рок чути в тому, як саксофон і орган розвивають власні лінії над спільним пульсом. У «Stormy Monday Blues» знайома блюзова форма дає музикантам стійку опору, тож окремі інструментальні репліки можуть змінювати характер кожного нового кола.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3039,8 +3686,21 @@ Written-By – Aron T. Walker*
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Colosseum Live lets jazz, blues and rock expand on stage. Ensemble exchanges and extended performances give the double album its physical momentum.
+
+#### English — artist
+
+On “Rope Ladder To The Moon,” from Jack Bruce’s solo repertoire, Chris Farlowe carries the melody in long blues phrases. Drummer Jon Hiseman and organist Dave Greenslade answer with short accents, so the band’s intensity rises and falls with the voice.
+
+#### English — genre
+
+On “Tanglewood ’63,” the saxophone and organ develop independent lines over a shared pulse, making the jazz-rock blend audible. In “Stormy Monday Blues,” the familiar blues form provides a firm footing, leaving each round free to take on a different character through the players’ replies.
+
 #### Джерела та подальше читання
 
+- [Jon Hiseman · Colosseum Live reissue](https://www.temple-music.com/project/live-deluxe-edition-original-recording-remastered/)
 - [https://en.wikipedia.org/wiki/Colosseum_Live](https://en.wikipedia.org/wiki/Colosseum_Live)
 
 ---
@@ -3065,10 +3725,15 @@ Written-By – Aron T. Walker*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4 / 5 (13 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1981
 
 Abacab показує Genesis у точці переходу від прог-року до більш лаконічного поп-року. Гурт записував його на власній студії The Farm і дозволив усім трьом основним авторам — Collins, Banks, Rutherford — приносити матеріал у значно вільнішій формі.
+
+#### Виконавець і його сцена
+
+На «Man On The Corner», авторській пісні Філа Коллінза, голос стоїть впритул до рівного пульсу барабанної машини. У «Keep It Dark» Коллінз співає над упертою фігурою всього тріо, а рух виникає з того, як Тоні Бенкс і Майк Резерфорд змінюють звуки навколо цього повтору.
 
 #### Розширена історія
 
@@ -3077,6 +3742,10 @@ Abacab — Genesis у точці переходу. Phil Collins уже був н
 #### Як створювали запис і що було складним
 
 Гурт записувався у власній студії The Farm і дозволив усім трьом авторам приносити матеріал. «No Reply at All» отримала духові від Earth, Wind & Fire — незвичний вибір, який розширив палітру Genesis без втрати ритмічної точності. На титульній пісні важливі різкі обрізання й повтори: Genesis тестує, скільки фрагментації витримає поп-пісня. Склад гурту залишився стабільним, але внутрішня ієрархія вже змінилася на користь Collins.
+
+#### Як звучить жанр
+
+У «Dodo/Lurker» прогресивний рок упізнається за тим, як дві частини перетікають одна в одну через зміну тембру клавішних, тоді як ударні тримають напруження. Поруч із нею «Who Dunnit?» стискає форму до кількох синтезаторних фраз і нав’язливого вокального повтору.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3141,8 +3810,21 @@ Written-By – Rutherford*, Collins*, Banks*
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Abacab strips back parts of Genesis's earlier sound while experimenting with rhythm, repetition and studio textures. The Bulgarian Blue Label pressing adds a regional chapter to the album's release history.
+
+#### English — artist
+
+On his own composition “Man On The Corner,” Phil Collins sets his voice close against the steady pace of a drum machine. In “Keep It Dark,” he sings over a stubborn repeated figure from the trio, and the sense of movement comes from Tony Banks and Mike Rutherford changing the sounds around it.
+
+#### English — genre
+
+“Dodo/Lurker” works in the progressive-rock tradition through a shift in keyboard color that carries the music between its two sections while the drums keep the tension up. Beside it, “Who Dunnit?” compresses the form to a few synth figures and a persistent vocal refrain.
+
 #### Джерела та подальше читання
 
+- [Rhino · Genesis release Abacab](https://www.rhino.com/article/september-1981-genesis-release-abacab)
 - [https://en.wikipedia.org/wiki/Abacab](https://en.wikipedia.org/wiki/Abacab)
 
 ---
@@ -3167,10 +3849,15 @@ Written-By – Rutherford*, Collins*, Banks*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.52 / 5 (250 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1978–1979
 
 The Wall виріс із відчуття відчуження Роджера Вотерса після концертної історії Pink Floyd. Bob Ezrin допоміг перетворити матеріал на драматургічно цілісну рок-оперу; гітарне соло Девіда Гілмора в «Comfortably Numb» стало одним із найвідоміших у каталозі гурту.
+
+#### Виконавець і його сцена
+
+Голоси Роджера Вотерса і Девіда Ґілмора у «Mother» допомагають розрізнити дві ролі. Вотерс співає запитання з напруженою інтонацією, а Ґілмор відповідає спокійнішим голосом. Через цю зміну тембру турботлива на перший слух відповідь поступово починає звучати загрозливо.
 
 #### Розширена історія
 
@@ -3179,6 +3866,10 @@ The Wall виріс із досвіду Roger Waters на сцені: відчу
 #### Як створювали запис і що було складним
 
 Bob Ezrin допоміг редагувати величезний масив демо й перетворити його на драматургію. David Gilmour сперечався з Waters щодо балансу пісень і гітар, а «Comfortably Numb» стала результатом складного компромісу між їхніми музичними центрами. Дитячий хор для «Another Brick in the Wall, Part II» записали в Іслінгтоні, а незвичний ефект виник із повтору та монтажу голосів. Альбом записувався в кількох локаціях і студіях, що відповідає його розірваному психологічному простору.
+
+#### Як звучить жанр
+
+Рок-опера повертає знайому музику в іншій ролі. Важкий вступ «In The Flesh?» згодом стає основою «In The Flesh», де його сценічний розмах набуває загрозливого сенсу. Фінальна «Outside The Wall» стишує ансамбль до камерного звучання і залишає відкритий перехід до початку альбому.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3246,8 +3937,21 @@ D7		Outside The Wall
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Pink Floyd](https://en.wikipedia.org/wiki/Pink_Floyd)
 
+#### English summary
+
+The Wall uses songs, voices and sound effects to build a story of isolation. The double-album format gives its recurring musical ideas room to change meaning as the narrative develops.
+
+#### English — artist
+
+Roger Waters and David Gilmour use their voices to separate two roles in “Mother.” Waters sings the questions with a tight, anxious delivery, and Gilmour answers more softly. The change in tone lets a seemingly caring reply start to sound like a threat.
+
+#### English — genre
+
+The rock opera brings familiar music back in a new role. The heavy opening of “In The Flesh?” returns in “In The Flesh,” where its showmanship takes on a threatening meaning. “Outside The Wall” ends on a chamber-like scale and leaves an opening back into the beginning of the album.
+
 #### Джерела та подальше читання
 
+- [Pink Floyd · The Wall](https://www.pinkfloyd.com/albums/the-wall/)
 - [https://en.wikipedia.org/wiki/The_Wall](https://en.wikipedia.org/wiki/The_Wall)
 
 ---
@@ -3272,10 +3976,15 @@ D7		Outside The Wall
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.83 / 5 (6 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1982
 
 Spliff виникли з уламків Nina Hagen Band і принесли в німецьку new wave-сцену важкий бас, синтезатори, реггі-відлуння та абсурдистський гумор. Назва 85555 перегукується з каталожним номером платівки — типовий для гурту жест, де дизайн і музика грають разом.
+
+#### Виконавець і його сцена
+
+У Spliff четверо музикантів Nina Hagen Band самі розподілили вокальні й авторські ролі. Порівняйте сухі фрази «Computer Sind Doof» із протяжним приспівом «Déjà Vu». Від одного номера до іншого змінюється й спосіб, у який голос взаємодіє з синтезатором Райнгольда Гайля.
 
 #### Розширена історія
 
@@ -3284,6 +3993,10 @@ Spliff виникли з уламків Nina Hagen Band і принесли в �
 #### Як створювали запис і що було складним
 
 Перехід із Nina Hagen Band означав зміну центру: музиканти вже не обслуговували ексцентричну фронтвумен, а будували колективний звук. Робота з синтезаторами, барабанними машинами та ефектами не замінила живий гурт, а підкреслила його ритмічну жорсткість. «Carbonara» стала хітом майже всупереч похмурішій фактурі платівки: абсурдний текст і легка мелодія створили поп-прорив без відмови від експерименту.
+
+#### Як звучить жанр
+
+У «Heut’ Nacht» бас рухається під короткими гітарними акцентами, а клавішні заповнюють паузи між ними. У «Computer Sind Doof» той самий принцип повтору доведено майже до механічності, і синтезаторні звуки в паузах працюють як додаткові ударні.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3358,8 +4071,21 @@ Written By – R. Heil/Skolud
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Spliff's 85555 joins German-language songwriting with rock, electronics and new-wave production. The band's rhythmic precision gives even its stranger moments a strong pop framework.
+
+#### English — artist
+
+As Spliff, the four musicians from Nina Hagen Band shared the singing and writing among themselves. Compare the dry lines of “Computer Sind Doof” with the sustained refrain of “Déjà Vu.” From song to song, the voice takes on a different relationship to Reinhold Heil’s synthesizer.
+
+#### English — genre
+
+In “Heut’ Nacht,” bass moves beneath short guitar accents, and keyboards fill the gaps between them. “Computer Sind Doof” pushes the same principle of repetition almost to the point of sounding mechanical, with the synth noises in the gaps functioning as extra percussion.
+
 #### Джерела та подальше читання
 
+- [SWR1 · Spliff 85555](https://www.swr.de/swr1/rp/meilensteine/swr1-meilensteine-spliff-85555-100.html)
 - [https://en.wikipedia.org/wiki/Spliff_(band)](https://en.wikipedia.org/wiki/Spliff_(band))
 
 ---
@@ -3384,10 +4110,15 @@ Written By – R. Heil/Skolud
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4 / 5 (3 оцінок)
+- **Полиця за настроєм:** jukebox
 
 #### Коли створено оригінальний матеріал: 1980-ті
 
 Це сингл, а не альбом: локалізований чехословацький рок-н-рольний номер і парний бік. Його цінність для колекції — у тому, як світовий rock'n'roll-код адаптували під місцевих виконавців і формат Supraphon.
+
+#### Виконавець і його сцена
+
+Віктор Содома співав у The Matadors, а згодом перейшов до попрепертуару гурту Франтішека Рінґо Чеха. На цій платівці в «Moucha» він співає з юним Йозефом Меленом, якого невдовзі знали за шкільним хітом «Né, pětku né!».
 
 #### Розширена історія
 
@@ -3396,6 +4127,10 @@ Halabala Rock'n Roll / Moucha — локальний сингл, який цін
 #### Як створювали запис і що було складним
 
 Для синглу такого типу головне студійне обмеження — час: дві композиції повинні одразу дати голос артистам і запам’ятатися без довгої експозиції. Це не той випадок, де є сенс вигадувати складні невидані дублі; цікавіше помістити запис у систему чехословацьких студій, телевізійних шоу та державного лейбла Supraphon. Сингл показує, як рок-н-рол адаптували до місцевої естрадної мови.
+
+#### Як звучить жанр
+
+«Halabala rock’n’roll» переносить мелодію Джеффа Лінна з репертуару Electric Light Orchestra до чеської попестради. На другому боці звучить пісня Їржі Гелекала «Moucha», де до Содоми й Мелена долучається дитячий хор. Прислухайтеся, як зі зміною голосів естрадний рок-н-рол поступається жартівливій сценці.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3432,8 +4167,21 @@ Halabala Rock'n Roll / Moucha — локальний сингл, який цін
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+A seven-inch single pairing “Halabala Rock'n Roll” with “Moucha”. This small-format record documents the local adaptation and circulation of rock-and-roll material in Czechoslovakia.
+
+#### English — artist
+
+Viktor Sodoma sang with the Matadors before moving into pop with František Ringo Čech’s group. On this single he shares ‘Moucha’ with the young Josef Melen, who soon became known for the schoolboy hit ‘Né, pětku né!’.
+
+#### English — genre
+
+‘Halabala Rock’n’roll’ takes Jeff Lynne’s tune from Electric Light Orchestra into Czech pop. The flip is Jiří Helekal’s ‘Moucha’, with a children’s choir alongside Sodoma and Melen. The change in voices turns a rock’n’roll single into a little comic scene.
+
 #### Джерела та подальше читання
 
+- [Supraphon · Viktor Sodoma’s singles and recording credits](https://www.supraphonline.cz/album/569070-singly-1973-1985?trackId=5606370)
 - [https://www.discogs.com/release/6473649-Viktor-Sodoma-A-Josef-Melen-Halabala-Rockn-Roll-Rockn-Roll-Is-King-Moucha](https://www.discogs.com/release/6473649-Viktor-Sodoma-A-Josef-Melen-Halabala-Rockn-Roll-Rockn-Roll-Is-King-Moucha)
 
 ---
@@ -3458,10 +4206,15 @@ Halabala Rock'n Roll / Moucha — локальний сингл, який цін
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4 / 5 (2 оцінок)
+- **Полиця за настроєм:** jukebox
 
 #### Коли створено оригінальний матеріал: 1981
 
 Ще один 7-дюймовий сингл Supraphon, що фіксує пізню фазу чехословацького попу. Karel Gott умів робити з короткого формату радіохіт, а сторона B додає платівці характерний двопісенний “портрет епохи”.
+
+#### Виконавець і його сцена
+
+Карел Ґотт працював із Ладіславом Штайдлом ще від часів празького театру Apollo в 1960-х. На цьому синглі оркестр і хор Штайдла супроводжують Ґотта з обох боків. У «Vítr v zádech mám» до них приєднується вокальний гурт Bezinky.
 
 #### Розширена історія
 
@@ -3470,6 +4223,10 @@ Halabala Rock'n Roll / Moucha — локальний сингл, який цін
 #### Як створювали запис і що було складним
 
 У сингловому форматі аранжування має миттєво створити настрій і залишити місце для голосу. Публічних сесійних історій про конкретний дубль небагато, тому важливо не вигадувати драму: цінність тут у роботі студійного оркестру, текстовій дикції та способі, яким Supraphon оформлював поп для масового слухача. Дві сторони працюють як пара — балада/пісня руху, особисте/підбадьорливе.
+
+#### Як звучить жанр
+
+«Už dávno dal jsem ti klíč» — чеська версія кантрі-пісні Вейленда Голіфілда з новим текстом Едуарда Кречмара. «Vítr v zádech mám» написали Штайдл і Міхал Буковіч, і вона увійшла до Ґоттового Country Album. Дві сторони дають почути, як поряд із запозиченою американською мелодією звучить чеська пісня, написана для того самого кантрі-попового репертуару.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3512,8 +4269,21 @@ Halabala Rock'n Roll / Moucha — локальний сингл, який цін
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Karel Gott](https://en.wikipedia.org/wiki/Karel_Gott)
 
+#### English summary
+
+Two songs from Karel Gott on a Czechoslovak seven-inch pressing. The single format places the focus on vocal interpretation and the contrast between its A and B sides.
+
+#### English — artist
+
+Karel Gott had worked with Ladislav Štaidl since their days at Prague’s Apollo theatre in the 1960s. Štaidl’s orchestra and choir back Gott on both sides of this single. The vocal group Bezinky joins them on ‘Vítr v zádech mám’.
+
+#### English — genre
+
+‘Už dávno dal jsem ti klíč’ is a Czech adaptation of Wayland Holyfield’s country song, with new words by Eduard Krečmar. Štaidl and Michal Bukovič wrote ‘Vítr v zádech mám’, which also appeared on Gott’s Country Album. The two sides pair a Nashville song with a Czech composition for the same country-pop repertoire.
+
 #### Джерела та подальше читання
 
+- [Supraphon · 1981 single and orchestra credits](https://www.supraphonline.cz/album/472882-singly-300-pisni-z-let-1962-2019/flac?trackId=4905394&v=1)
 - [https://en.wikipedia.org/wiki/Karel_Gott](https://en.wikipedia.org/wiki/Karel_Gott)
 
 ---
@@ -3538,10 +4308,15 @@ Halabala Rock'n Roll / Moucha — локальний сингл, який цін
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.33 / 5 (3 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 1979
 
 Katapult був одним із найпомітніших чеських hard-rock гуртів, які грали просто, гучно й без прогової декоративності. «Blues» — зручний мініатюрний приклад їхньої прямої пісенної школи та локальної рок-сцени кінця 1970-х.
+
+#### Виконавець і його сцена
+
+Гітарист і співак Олдржіх Ржіга та басист Їржі Шінделарж, відомий як Dědek, грали разом ще до появи назви Katapult. З ударником Анатолієм Когоутом вони склали ядро гурту наприкінці 1970-х. Автор музики «Blues» — Ржіга, а текст написав Ладіслав Востарек, співавтор багатьох пісень гурту.
 
 #### Розширена історія
 
@@ -3550,6 +4325,10 @@ Katapult • Blues — локальний hard rock, де головний еф�
 #### Як створювали запис і що було складним
 
 У такому контексті студійна історія — це історія обмежень: звук мав бути достатньо потужним на місцевій апаратурі й водночас пройти через виробничі стандарти Supraphon. Katapult використовує повтор і тембр як перевагу, а не приховує їх. Важливо слухати, як гурт тримає сценічну простоту навіть у студії: це не демонстрація ефектів, а спроба зберегти клубну фізичність.
+
+#### Як звучить жанр
+
+«Katapult» робить із назви гурту вигук, придатний для сцени. У «Blues» та сама гітарна мова підтримує майже побутову сповідь про розлуку. У тексті Востарека самотність зосереджується в простих деталях, як-от порожнє ліжко й два квитки на дискотеку.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3586,8 +4365,21 @@ Katapult • Blues — локальний hard rock, де головний еф�
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Katapult's “Katapult” and “Blues” capture the compact, direct character of a rock single. This collection holds the 1979 Czechoslovak repress.
+
+#### English — artist
+
+Guitarist and singer Oldřich Říha and bassist Jiří Šindelář, nicknamed Dědek, played together before the group took the name Katapult. With drummer Anatoli Kohout, they formed its late-1970s core. Říha wrote the music for ‘Blues’ and frequent collaborator Ladislav Vostárek wrote the words.
+
+#### English — genre
+
+‘Katapult’ makes the band’s name a shout built for the stage. On ‘Blues’, the same guitar vocabulary carries an intimate song about a breakup. Vostárek puts the loneliness into ordinary details, including an empty bed and two tickets to the disco.
+
 #### Джерела та подальше читання
 
+- [Czech Television · Katapult’s early line-up and singles](https://www.ceskatelevize.cz/specialy/bigbit/kapely/2697-katapult)
 - [https://en.wikipedia.org/wiki/Katapult_(band)](https://en.wikipedia.org/wiki/Katapult_(band))
 
 ---
@@ -3612,10 +4404,15 @@ Katapult • Blues — локальний hard rock, де головний еф�
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:**  (0 оцінок)
+- **Полиця за настроєм:** jukebox
 
 #### Коли створено оригінальний матеріал: 1970
 
 Waldemar Matuška стояв на перетині чеської естради, кантрі та кінообразу; цей mono-сингл зберігає саме ранню, компактну еру 45-ок. Контраст двох сторін добре показує, як Supraphon поєднував легку пісню й західні стилістичні запозичення.
+
+#### Виконавець і його сцена
+
+Перші великі успіхи Вальдемара Матушки пов’язані з празьким театром Semafor, звідки він перейшов до Rokoko. У фільмах «Kdyby tisíc klarinetů» і «Limonádový Joe» він також працював як актор. Його манеру зіграти невелику роль самим голосом добре чути у двох піснях цього синглу.
 
 #### Розширена історія
 
@@ -3624,6 +4421,10 @@ Co Je Žito / In Vino Veritas — сингл Waldemar Matuška, артиста, 
 #### Як створювали запис і що було складним
 
 Сингл найкраще слухати як продукт радіо й телебачення, де аранжування мало підтримати текст, не затуляючи дикцію. Matuška часто працював на межі кантрі та попу, тому важливі гітарні/струнні барви й відчуття легкої дороги. Документальних подробиць про конкретну сесію мало — це чесно зазначено, але саме тому етикетка, дата й контекст Supraphon стають цінними.
+
+#### Як звучить жанр
+
+На цій платівці чеська естрада має два різні оркестрові звучання. У «Co je žito» голос Матушки доповнює дитячий хор Мілана Шолца й танцювальний оркестр Чехословацького радіо. Для «In vino veritas» супровід дає великий струнний оркестр радіо в Брно під орудою Їржі Гудца.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3660,8 +4461,21 @@ Co Je Žito / In Vino Veritas — сингл Waldemar Matuška, артиста, 
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Waldemar Matuška's voice connects popular song with a storytelling tradition. This 1970 mono single pairs “Co Je Žito” with “In Vino Veritas”.
+
+#### English — artist
+
+Waldemar Matuška first found a wide audience at Prague’s Semafor theatre before moving to Rokoko. He also acted in the films Kdyby tisíc klarinetů and Limonádový Joe. These two songs give a sense of how he could play a character with his voice alone.
+
+#### English — genre
+
+This single gives Czech popular song two different orchestral settings. In ‘Co je žito’, Matuška is joined by Milan Šolc’s children’s choir and the Czechoslovak Radio Dance Orchestra. ‘In vino veritas’ is backed by the radio’s large string orchestra in Brno, conducted by Jiří Hudec.
+
 #### Джерела та подальше читання
 
+- [Supraphon · Co je žito and radio orchestra credits](https://www.supraphonline.cz/album/515090-nejvyznamnejsi-skladatele-ceske-popularni-hudby-angelo-micha/flac?trackId=5214583)
 - [https://en.wikipedia.org/wiki/Waldemar_Matu%C5%A1ka](https://en.wikipedia.org/wiki/Waldemar_Matu%C5%A1ka)
 
 ---
@@ -3686,24 +4500,31 @@ Co Je Žito / In Vino Veritas — сингл Waldemar Matuška, артиста, 
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4 / 5 (31 оцінок)
+- **Полиця за настроєм:** jukebox
 
-#### Коли створено оригінальний матеріал: 1950-ті–1960-ті
+#### Коли створено оригінальний матеріал: 1956–1972
 
-Pure Gold — компіляція, а не окремий студійний альбом Elvis. Її слухають як короткий маршрут через ранній rockabilly, балади й пізніший поп; чехословацький Opus-пресинг додає релізу власний історичний шар.
+Десять записів Елвіса Преслі для RCA від «I Got a Woman» 1956 року до концертної «It’s Impossible» 1972-го. Чехословацький стереопресинг Opus зберігає послідовність оригінальної збірки Pure Gold.
+
+#### Виконавець і його сцена
+
+Елвіс Преслі записав «I Got a Woman» Рея Чарльза під час своєї першої сесії для RCA, а «Fever» — після повернення з армії. Порядок на цій збірці дозволяє почути обидві манери: поривчасту, з госпельною атакою, і майже розмовну, зі стриманим голосом.
 
 #### Розширена історія
 
-Pure Gold Elvis Presley — компіляція, а не єдина сесія. Вона зводить докупи різні фази: ранній rockabilly, голлівудські пісні, gospel, balladry і пізніший сценічний Elvis. Тому платівку цікаво слухати як короткий курс зміни одного голосу: від молодого культурного вибуху до дорослого, більш театрального артиста.
+RCA вперше видала Pure Gold у 1975 році. Збірка ставить поруч ранні записи Елвіса Преслі для RCA, пісні з фільмів, «Fever» із сесій Elvis Is Back! та концертну «It’s Impossible», записану в Лас-Вегасі 1972 року.
 
 #### Як створювали запис і що було складним
 
-Кожна ера має власну студійну логіку. Ранні Sun-записи звучать як ансамбль у кімнаті, де імпульс важливіший за ідеальність; пізніші треки мають більші секції, хори й ретельніший поп-аранжмент. Компiлятор фактично монтує нову біографію Elvis через пісні, тому послідовність і конкретний відбір важливі не менше за оригінальні альбоми.
+У «I Got a Woman» чути ранній студійний ансамбль Елвіса на RCA. У «Fever» голос тримається на мінімальному супроводі, а «It’s Impossible» походить із виступу в Лас-Вегасі. Зміна від студійної близькості до концертного розмаху добре чутна навіть у межах першого боку.
+
+#### Як звучить жанр
+
+У «Jailhouse Rock» гітара й барабани підкреслюють короткі вокальні вигуки. У «Fever» контрабас і клацання пальців залишають між фразами відчутно більше простору, а «Kentucky Rain» розгортає кантрі-сюжет у масштабі попбалади.
 
 #### Ключові треки / на що звернути увагу
 
-«Heartbreak Hotel» і «Hound Dog» показують ранню тілесність рок-н-ролу; «Love Me Tender» — як Elvis міг зробити просту баладу своїм голосом; «Suspicious Minds» — пізній студійний groove, де драматургія будується на повторі та наростанні. Слухайте зміни реверберації й розміру ансамблю.
-
-**Короткий орієнтир:** Jailhouse Rock; Love Me Tender; Suspicious Minds
+На першому боці зіставте майже розмовну «Fever» з вибуховою «Jailhouse Rock». На другому «In the Ghetto» показує Елвіса в ролі оповідача, а «Love Me Tender» завершує програму тихим голосом і простою мелодією.
 
 #### Візуальний та архівний контекст
 
@@ -3759,8 +4580,25 @@ Written By – Presley-Matson
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Elvis Presley](https://en.wikipedia.org/wiki/Elvis_Presley)
 
+#### English summary
+
+Ten RCA recordings by Elvis Presley, from 1956’s “I Got a Woman” to the 1972 live recording of “It’s Impossible.” This Czechoslovak Opus stereo pressing preserves the original Pure Gold sequence.
+
+#### Original material in English
+
+1956–1972
+
+#### English — artist
+
+Elvis Presley recorded Ray Charles’s “I Got a Woman” at his first RCA session and “Fever” after returning from the army. The compilation lets you hear both approaches in one sitting, from the gospel bite of his early delivery to the quiet, almost conversational singing on “Fever.”
+
+#### English — genre
+
+“Jailhouse Rock” has guitar and drums punching up the vocal shouts. The bass and finger snaps in “Fever” leave far more room between phrases, while “Kentucky Rain” sets a country story on the scale of a pop ballad.
+
 #### Джерела та подальше читання
 
+- [Elvis Presley Official Site · Pure Gold](https://www.elvisthemusic.com/music/pure-gold/)
 - [https://en.wikipedia.org/wiki/Elvis_Presley](https://en.wikipedia.org/wiki/Elvis_Presley)
 
 ---
@@ -3785,10 +4623,15 @@ Written By – Presley-Matson
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.17 / 5 (29 оцінок)
+- **Полиця за настроєм:** jukebox
 
 #### Коли створено оригінальний матеріал: 1955–1960-ті
 
 Компіляція Chuck Berry виводить на перший план його роль автора гітарної мови рок-н-ролу: короткі куплети, “говорюча” гітара й тексти про підліткову мобільність. Для такого релізу важливіше слухати різницю між оригінальними рок-н-рольними синглами, ніж порядок пісень.
+
+#### Виконавець і його сцена
+
+Чак Беррі писав куплети як короткі сцени, що вміщували місце, героя й ситуацію за кілька рядків. У «Memphis» він тримає увагу на телефонній розмові й залишає її ключову подробицю до фіналу.
 
 #### Розширена історія
 
@@ -3797,6 +4640,10 @@ Rockin' With Chuck Berry — збірка, яка повертає до пері
 #### Як створювали запис і що було складним
 
 Оригінальні Chess-сесії часто мають відчуття швидкого, живого ансамблю, але це не означає відсутності продюсерської роботи. Гітара, фортепіано, бас і барабани мають утримувати ритм, у якому текст може бути дуже насиченим. Збірка ставить поруч різні записи, тому добре чути, як Berry варіює один рифф, темп і оповідну перспективу.
+
+#### Як звучить жанр
+
+Послухайте, як у «Sweet Little Sixteen» гітарні фрази й акценти ритм-секції лишають простір для швидкого, щільного тексту. У «School Day» за куплетами про уроки приходить вигук «Hail, hail, rock and roll», і шкільна сценка переходить у приспів для всього залу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -3851,8 +4698,21 @@ B6		No Particular Place To Go
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Chuck Berry](https://en.wikipedia.org/wiki/Chuck_Berry)
 
+#### English summary
+
+Chuck Berry's guitar language, storytelling and propulsive rhythms form a foundation of rock and roll. This Yugoslav compilation brings that work together in a local edition.
+
+#### English — artist
+
+Chuck Berry wrote verses as short scenes, establishing a place, a character and a situation in a handful of lines. In “Memphis,” he holds the listener inside a telephone call and saves its crucial detail for the ending.
+
+#### English — genre
+
+Listen to how the guitar figures and rhythm accents in “Sweet Little Sixteen” leave room for the fast, tightly packed words. In “School Day,” verses about the classroom give way to the “Hail, hail, rock and roll” refrain, turning an everyday scene into a line the whole room can sing.
+
 #### Джерела та подальше читання
 
+- [Rock & Roll Hall of Fame · Chuck Berry](https://rockhall.com/inductees/chuck-berry/)
 - [https://en.wikipedia.org/wiki/Chuck_Berry](https://en.wikipedia.org/wiki/Chuck_Berry)
 
 ---
@@ -3877,24 +4737,31 @@ B6		No Particular Place To Go
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.06 / 5 (16 оцінок)
+- **Полиця за настроєм:** after-hours
 
-#### Коли створено оригінальний матеріал: 1930-ті–1950-ті
+#### Коли створено оригінальний матеріал: 1952
 
-Збірка Billie Holiday нагадує, що її сила була не у вокальній демонстративності, а в мікротаймінгу, тембрі й здатності зробити чужий текст особистим. Mono тут — не недолік, а відповідний історичний формат первинних записів.
+Дванадцять джазових стандартів із сесій Біллі Голідей 1952 року, виданих згодом як Solitude. На чехословацькому моно-LP Supraphon чути її діалог із малим ансамблем Оскара Пітерсона, Барні Кессела, Рея Брауна та інших музикантів.
+
+#### Виконавець і його сцена
+
+На початку 1950-х Біллі Голідей записала для Нормана Ґранца програму стандартів із малим джазовим складом. У «Blue Moon» її партнерів легко розрізнити на слух: фортепіано Оскара Пітерсона, гітару Барні Кессела, трубу Чарлі Шейверса й тенор-саксофон Фліпа Філліпса.
 
 #### Розширена історія
 
-In Memoriam Billie Holiday — компіляція, що обрамляє Billie Holiday через різні етапи її короткого, але надзвичайно впливового життя. Її голос не залежить від “ідеальної” ноти: Holiday могла трохи відставити фразу, змінити наголос або зробити паузу так, що пісня раптом ставала особистим свідченням. Саме тому компіляція слухається як біографія інтонації.
+Supraphon видав дванадцятитрекову програму Solitude під назвою In Memoriam Billie Holiday. Перші вісім записів виходили на Billie Holiday Sings, а решта чотири увійшли до розширеної програми Solitude. Усі походять із сесій 1952 року.
 
 #### Як створювали запис і що було складним
 
-Записи 1930–50-х відбувалися з різними ансамблями — від малих jazz-груп до оркестрових сесій. Студійні обмеження епохи зберегли близькість голосу, але кожен період має інший баланс і тембр. Особливо важливо пам’ятати соціальний контекст «Strange Fruit»: це не просто сильна пісня, а ризикований акт публічного свідчення про расове насильство.
+Норман Ґранц записав Голідей із малим ансамблем. На сесії, з якої походять «Blue Moon» і «Solitude», разом грали Оскар Пітерсон, Барні Кессел, Рей Браун та Елвін Столлер, а духові партії виконували Чарлі Шейверс і Фліп Філліпс. Склад залишає місце для коротких інструментальних відповідей на голос.
+
+#### Як звучить жанр
+
+Це вокальний джаз, у якому пісенний стандарт стає розмовою між співачкою та ансамблем. Порівняйте легкий рух «Easy to Love» з повільнішою «Solitude» Дюка Еллінґтона, де паузи в голосі стають частиною самого аранжування.
 
 #### Ключові треки / на що звернути увагу
 
-«Strange Fruit» — пісня, яку не варто слухати лише як вокальний номер; її паузи й образи вимагають історичного контексту. «God Bless the Child» стала універсальною через простоту, але Holiday робить її неоднозначною. «Lover Man» показує інший бік — тендітну, майже приватну інтонацію.
-
-**Короткий орієнтир:** Strange Fruit; God Bless The Child; Lover Man
+«Blue Moon» дає почути, як Голідей веде мелодію над дуже рівним пульсом ансамблю. У «Solitude» на другому боці паузи довші, а «Tenderly» завершує платівку стриманою баладою.
 
 #### Візуальний та архівний контекст
 
@@ -3936,8 +4803,25 @@ B6		Tenderly = Něžně	3:20
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Twelve standards from Billie Holiday’s 1952 sessions that later appeared as Solitude. This Supraphon mono LP captures her interplay with a small band featuring Oscar Peterson, Barney Kessel, Ray Brown and others.
+
+#### Original material in English
+
+1952
+
+#### English — artist
+
+In the early 1950s, Billie Holiday recorded a set of standards for Norman Granz with a small jazz group. In “Blue Moon,” listen for the individual colors of Oscar Peterson’s piano, Barney Kessel’s guitar, Charlie Shavers’s trumpet and Flip Phillips’s tenor saxophone.
+
+#### English — genre
+
+This is vocal jazz in which a standard becomes a conversation between singer and band. Compare the light movement of “Easy to Love” with Duke Ellington’s slower “Solitude,” where the pauses in Holiday’s delivery become part of the arrangement.
+
 #### Джерела та подальше читання
 
+- [Knox County Public Library · Billie Holiday, Solitude](https://discover.knoxcountylibrary.org/musiconline/707853?page=1&recordIndex=1&searchId=13979645)
 - [https://en.wikipedia.org/wiki/Billie_Holiday](https://en.wikipedia.org/wiki/Billie_Holiday)
 
 ---
@@ -3962,39 +4846,35 @@ B6		Tenderly = Něžně	3:20
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.03 / 5 (96 оцінок)
+- **Полиця за настроєм:** jukebox
 
 #### Коли створено оригінальний матеріал: 11 квітня 1978
 
-Johnny Cash записав концерт у празькому Lucerna; чехословацьке видання 1983 року є пізнішим пресингом історичного виступу, а не датою концерту. Сам факт концерту за Залізною завісою робить платівку документом культурного обміну, не лише country-live.
+Джонні Кеш і його гурт наживо в празькій Sportovní hala 11 квітня 1978 року. Supraphon випустив цей запис у Чехословаччині 1983-го.
+
+#### Виконавець і його сцена
+
+Джонні Кеш приніс до Праги пісні з різних періодів своєї кар’єри, від ранньої «Big River» до «Sunday Morning Coming Down» Кріса Крістофферсона. Зверніть увагу, як його низький голос переходить від швидкого переліку міст уздовж Міссісіпі до повільної, майже розмовної оповіді.
 
 #### Розширена історія
 
-Koncert v Praze / In Prague Live — документ концерту Johnny Cash у Lucerna 11 квітня 1978 року, а не студійний альбом. Сам факт виступу за Залізною завісою додає йому культурної ваги: американський country-артист зустрічав аудиторію, яка знала його через платівки, радіо та переклади, але не мала звичного доступу до західних концертів.
+Koncert v Praze фіксує виступ Джонні Кеша у празькій Sportovní hala 11 квітня 1978 року. Запис вийшов на Supraphon через п’ять років. Знайомі пісні про в’язницю, кохання й дорогу збереглися тут разом із реакцією празького залу.
 
 #### Як створювали запис і що було складним
 
-На сцені Cash працював із мінімалістичною, майже театральною прямотою: голос, гітара, гурт, розповіді між піснями. У концертному записі важлива не студійна чистота, а контакт і тембр залу. Чехословацький пресинг 1983 року створює додатковий шар: слухач тримає не лише документ американського виступу, а й локальний об’єкт, через який цей виступ знову став доступним.
+Концертна програма ставить сольний голос Кеша в різні умови. У швидких номерах гурт задає жорсткий пульс, а в «I Still Miss Someone» залишає простір між фразами. На першому боці ковбойське попурі переходить із пісні в пісню в межах однієї доріжки.
+
+#### Як звучить жанр
+
+На першому боці Кеш з’єднує традиційні ковбойські пісні «I Ride an Old Paint» і «Streets of Laredo». На другому боці залізничне попурі від «Hey Porter» до «Orange Blossom Special» міняє ритм і персонажів, зберігаючи тему дороги.
 
 #### Ключові треки / на що звернути увагу
 
-«Folsom Prison Blues» переносить тюремну міфологію Cash у празьку залу; «I Still Miss Someone» показує його тиху, сімейну сторону; «Sunday Mornin' Comin' Down» тримається на оповіді та паузах. Слухайте реакцію публіки — вона є другим вокалом запису.
-
-**Короткий орієнтир:** Folsom Prison Blues; I Still Miss Someone; Sunday Mornin' Comin' Down
+«Folsom Prison Blues» звучить на початку першого боку, а «Sunday Morning Coming Down» дає почути, як Кеш послаблює ритмічний натиск заради оповіді. На другому боці залізничне попурі переходить від «Hey Porter» через «Wreck of the Old ’97» і «Casey Jones» до «Orange Blossom Special».
 
 #### Візуальний та архівний контекст
 
-Шукайте фото Cash у Lucerna, чеські концертні афіші, програмки, кадри з туру 1978 року та скани пізнього пресингу. Візуальний контраст між американським артистом і празьким залом — ключ до історії цього релізу.
-
-**Фотографії саме цього видання:**
-
-- [Галерея Discogs: обкладинка, задня сторона, розворот, етикетки, inner sleeve та інші secondary-фото](https://www.discogs.com/release/2137428-Johnny-Cash-Koncert-V-Praze-In-Prague-Live/image/SW1hZ2U6MzE1NTAwMzI=)
-- [Пошук оформлення й деталей видання у Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Johnny%20Cash%20Koncert%20V%20Praze%20%3D%20In%20Prague%20Live%20artwork%20inner%20sleeve%20back%20cover&title=Special:MediaSearch&type=image)
-
-**Атмосфера епохи з інших джерел:**
-
-- [Фото виконавця відповідного періоду — Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Johnny%20Cash%2011%20%D0%BA%D0%B2%D1%96%D1%82%D0%BD%D1%8F%201978%20portrait%20photo&title=Special:MediaSearch&type=image)
-- [Студійні, концертні та архівні фото — Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Johnny%20Cash%20Koncert%20V%20Praze%20%3D%20In%20Prague%20Live%20recording%20studio%20session%2011%20%D0%BA%D0%B2%D1%96%D1%82%D0%BD%D1%8F%201978&title=Special:MediaSearch&type=image)
-- [Відео сесій, телеефірів і live-виступів — YouTube](https://www.youtube.com/results?search_query=Johnny%20Cash%20Koncert%20V%20Praze%20%3D%20In%20Prague%20Live%20recording%20studio%20session%2011%20%D0%BA%D0%B2%D1%96%D1%82%D0%BD%D1%8F%201978)
+Офіційна хронологія Джонні Кеша вказує Sportovní hala як місце концерту 11 квітня 1978 року. На чехословацькому виданні Supraphon 1113 3278 стоїть двомовна назва Koncert v Praze / In Prague Live.
 
 #### Повний треклист конкретного пресингу
 
@@ -4033,8 +4913,22 @@ Written-By – A. P. Carter
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Johnny Cash](https://en.wikipedia.org/wiki/Johnny_Cash)
 
+#### English summary
+
+Johnny Cash and his band live at Prague’s Sportovní hala on April 11, 1978. Supraphon released the recording in Czechoslovakia in 1983.
+
+#### English — artist
+
+Johnny Cash brought songs from across his career to Prague, from his early “Big River” to Kris Kristofferson’s “Sunday Morning Coming Down.” Hear how his low voice shifts from rattling off towns along the Mississippi to telling a story at an almost conversational pace.
+
+#### English — genre
+
+On side A, Cash links the traditional cowboy songs “I Ride an Old Paint” and “Streets of Laredo.” The railway medley on side B, from “Hey Porter” to “Orange Blossom Special,” changes rhythms and characters while staying on the road.
+
 #### Джерела та подальше читання
 
+- [Johnny Cash Official Site · Koncert V Praze](https://www.johnnycash.com/music/koncert-v-praze-prague-live/)
+- [Johnny Cash · Official chronology](https://www.johnnycash.com/timeline-milestones/)
 - [https://en.wikipedia.org/wiki/Koncert_v_Praze_(In_Prague_%E2%80%93_Live)](https://en.wikipedia.org/wiki/Koncert_v_Praze_(In_Prague_%E2%80%93_Live))
 
 ---
@@ -4048,7 +4942,7 @@ Written-By – A. P. Carter
 
 #### Дані саме вашого примірника
 
-- **Рік і дата релізу:** Feb 1, 2025
+- **Рік і дата релізу:** Feb 26, 2025
 - **Країна/ринок:** Ukraine
 - **Жанр / стиль:** Folk Rock, Prog Rock, Punk
 - **Формат:** Vinyl, LP, Album, Limited Edition, Numbered, Stereo
@@ -4059,39 +4953,35 @@ Written-By – A. P. Carter
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 5 / 5 (12 оцінок)
+- **Полиця за настроєм:** close-voices
 
-#### Коли створено оригінальний матеріал: 2024–2025
+#### Коли створено оригінальний матеріал: 2011
 
-Radio Afrodita повертає музику Мертвого Півня у новий вініловий контекст. У треклисті поруч живуть українська поезія, народні мелодії, Жадан і класика української естради — тому платівка працює як міст між львівським роком, фольклором і сучасним культурним пам’ятанням.
+У студійному альбомі 2011 року Мертвий Півень зіграв українські пісні ХХ століття так, ніби перемикав станції: фольклор, поезія, міська естрада й рок звучать в одному ефірі. Цей вініл повертає разом усю програму.
+
+#### Виконавець і його сцена
+
+«Мертвий Півень» постав 1989 року у Львові. Вокаліст Місько Барбара згадував, що майбутній гурт об’єднав студентів університету й консерваторії. Ще на першому альбомі вони співали Юрія Андруховича, а в «Радіо Афродиті» той самий інтерес до української поезії привів їх до «О, панно Інно» Павла Тичини.
 
 #### Розширена історія
 
-Radio Afrodita повертає музику Мертвого Півня в сучасний вініловий формат і працює як архів пам’яті. У треклисті співіснують українська поезія, фольклорні інтонації, Жадан, класика естради та львівська рокова традиція. Це не спроба відтворити один старий альбом, а радіостанція з різних культурних сигналів — звідси й назва.
+Назва студійного альбому відсилає до підпільної радіостанції «Афродита» часів Другої світової війни. В альбомі образ радіоефіру поєднує різні джерела: від естрадного «Минає день, минає ніч» до поетичного «О, панно Інно».
 
 #### Як створювали запис і що було складним
 
-Для такого релізу важлива не одна сесія, а редакторська робота: що поставити поруч, як звести різні періоди й тембри, як зберегти гостроту текстів у новому фізичному форматі. Публічних подробиць про кожен вихідний запис може бути менше, ніж про сучасне перевидання, тому варто розділяти історію Мертвого Півня та історію цієї компіляції. Вініл тут сам є жестом культурного повернення.
+Класичний склад гурту зібрав різні пісенні традиції в одній студійній програмі. Зіставте хоровий рух у «Ой, Марічко чичери» й стриманіший початок «Над морем», щоб почути, як через нове аранжування змінюється дистанція до знайомого тексту.
+
+#### Як звучить жанр
+
+У цьому роковому прочитанні української естради «Минає день, минає ніч» Миколи Мозгового закриває першу сторону, а «Над морем» Володимира Івасюка відкриває другу. Варто зіставити «Над морем» із версією гурту на «Шабадабаді» 1998 року. Повільніший темп нового запису дає мелодії більше простору.
 
 #### Ключові треки / на що звернути увагу
 
-«Ой Марічко, Чичері» показує фольклорний нерв гурту; «Панно Інно» переносить поезію в рокове тіло; «Я Помру Від Застуди» працює через чорний гумор і локальну конкретність. Слухайте, як змінюється мова між треками — саме в цьому полягає драматургія Radio Afrodita.
-
-**Короткий орієнтир:** Ой Марічко, Чичері; Панно Інно; Я Помру Від Застуди
+«Ой, Марічко чичери» відкриває платівку, а «Минає день, минає ніч» завершує першу сторону знайомим естрадним мотивом. На другій стороні «О, панно Інно» переводить увагу на вірш, а «Я помру від застуди» повертає іронію.
 
 #### Візуальний та архівний контекст
 
-Шукайте архівні фото Мертвого Півня, афіші львівських концертів, рукописи/видання текстів і сучасні фото оформлення TT Records. Тут особливо доречні колажі: вони передають логіку “радіо”, де різні голоси живуть в одному ефірі.
-
-**Фотографії саме цього видання:**
-
-- [Галерея Discogs: обкладинка, задня сторона, розворот, етикетки, inner sleeve та інші secondary-фото](https://www.discogs.com/release/33448796-Martvyj-Piven-Radio-Afrodita/image/SW1hZ2U6MTIzNTUzMjE3)
-- [Пошук оформлення й деталей видання у Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Martvyj%20Piven%27%2A%20Radio%20Afrodita%20artwork%20inner%20sleeve%20back%20cover&title=Special:MediaSearch&type=image)
-
-**Атмосфера епохи з інших джерел:**
-
-- [Фото виконавця відповідного періоду — Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Martvyj%20Piven%27%2A%202024%E2%80%932025%20portrait%20photo&title=Special:MediaSearch&type=image)
-- [Студійні, концертні та архівні фото — Wikimedia Commons](https://commons.wikimedia.org/w/index.php?search=Martvyj%20Piven%27%2A%20Radio%20Afrodita%20recording%20studio%20session%202024%E2%80%932025&title=Special:MediaSearch&type=image)
-- [Відео сесій, телеефірів і live-виступів — YouTube](https://www.youtube.com/results?search_query=Martvyj%20Piven%27%2A%20Radio%20Afrodita%20recording%20studio%20session%202024%E2%80%932025)
+ТІЛЬКИТАК Records вказує, що чорний нумерований LP має тираж 299 примірників. У комплекті є буклет і вкладка. Варто зіставити надрукований порядок пісень із самою ідеєю радіоефіру, яку закладено в назві альбому.
 
 #### Повний треклист конкретного пресингу
 
@@ -4138,8 +5028,21 @@ Music By – Григорій Гурійович Верьовка
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+On their 2011 studio album, Mertvyi Piven play twentieth-century Ukrainian songs as though tuning a radio through folk melody, poetry, urban pop and rock. The vinyl brings that complete programme back into circulation.
+
+#### English — artist
+
+Mertvyi Piven formed in Lviv in 1989. Singer Misko Barbara recalled that the band brought together students from the university and conservatory. Their debut already set poems by Yuri Andrukhovych to music, and the same interest in Ukrainian poetry led them to Pavlo Tychyna’s ‘O, panno Inno’ on Radio Afrodita.
+
+#### English — genre
+
+In this rock reading of Ukrainian popular song, Mykola Mozhovyi’s ‘Mynaie den, mynaie nich’ closes side one and Volodymyr Ivasiuk’s ‘Nad morem’ opens side two. Compare ‘Nad morem’ with the band’s own version on 1998’s Shabadabada. The slower tempo gives the melody more room to breathe.
+
 #### Джерела та подальше читання
 
+- [ТІЛЬКИТАК Records · Радіо Афродита і трекліст LP](https://tt-records.com.ua/mertvii-piven-radio-afrodita)
 - [https://www.discogs.com/release/33448796-Martvyj-Piven-Radio-Afrodita](https://www.discogs.com/release/33448796-Martvyj-Piven-Radio-Afrodita)
 
 ---
@@ -4164,10 +5067,15 @@ Music By – Григорій Гурійович Верьовка
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.2 / 5 (54 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 1988
 
 Young Man Running продовжує м’який синт-поп/soft-rock період Corey Hart після «Sunglasses at Night». На відміну від найбільших хітів, альбом цікавий тим, як артист намагається розсунути підлітковий поп-образ у бік дорослішої, дорожньої пісні.
+
+#### Виконавець і його сцена
+
+Корі Гарт входить в альбом із «Don’t Take Me To The Racetrack», де короткі вокальні фрази щільно лягають на ритм. У «Chippin’ Away» він дає голосу більше часу на кожне слово, і фінальний повтор набуває сили завдяки поступовій зміні інтонації.
 
 #### Розширена історія
 
@@ -4176,6 +5084,10 @@ Young Man Running — альбом Corey Hart після першої хвилі
 #### Як створювали запис і що було складним
 
 У 1988 році поп-продакшн уже був дуже акуратним, тому головна проблема — не зробити альбом стерильним. Hart балансує гітарні партії, синтезатори та барабанний звук, щоб зберегти людське тепло. Відсутність одного безперечного мегахіта може бути недоліком для чартів, але перевагою для слухача: альбом розкривається як послідовність настроїв, а не як сингл із наповнювачем.
+
+#### Як звучить жанр
+
+У «In Your Soul» клавішні й рівний біт підтримують м’яку, майже розмовну подачу в куплетах. Коли приходить приспів, фрази стають довшими, і пісня набирає рокового розмаху без істотної зміни пульсу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -4224,8 +5136,21 @@ B5		Chippin' Away	3:40
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Corey Hart's Young Man Running belongs to the expansive production world of late-eighties pop rock. Vocal presence and carefully shaped arrangements guide the album.
+
+#### English — artist
+
+Corey Hart opens the album with “Don’t Take Me To The Racetrack,” fitting short vocal lines closely to the beat. On “Chippin’ Away,” he gives each word more time, so the final repetitions gain force from the gradual changes in his delivery.
+
+#### English — genre
+
+In “In Your Soul,” the keyboards and steady beat support the soft, almost conversational delivery of the verses. The lines lengthen at the chorus, giving the song the sweep of a rock ballad while keeping much the same pulse.
+
 #### Джерела та подальше читання
 
+- [Museum of Canadian Music · Young Man Running](https://citizenfreak.com/titles/282684-corey-hart-young-man-running)
 - [https://en.wikipedia.org/wiki/Corey_Hart](https://en.wikipedia.org/wiki/Corey_Hart)
 
 ---
@@ -4250,10 +5175,15 @@ B5		Chippin' Away	3:40
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.17 / 5 (12 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 1969–1972 записи; 1990 компіляція
 
 Мелодійний USSR-реліз-компіляція, а не новий альбом Deep Purple. Він показує, як західний hard rock циркулював у пізньорадянському просторі через ліцензійні й напівофіційні збірки; червоні лейбли та позначка unofficial — частина його історії.
+
+#### Виконавець і його сцена
+
+У «Strange Kind Of Woman» вміння Deep Purple вести діалог особливо помітне у фразах Ієна Ґіллана й гітарних відповідях Річі Блекмора. У «Fireball» барабанщик Ієн Пейс сам задає швидкість ще до появи головного рифу, і весь гурт входить у вже сформований рух.
 
 #### Розширена історія
 
@@ -4262,6 +5192,10 @@ B5		Chippin' Away	3:40
 #### Як створювали запис і що було складним
 
 Оригінальні треки мають різні студійні контексти: Deep Purple змінювали склад, продюсерів і спосіб запису між Mk II та іншими періодами. «Smoke on the Water» пов’язана з пожежею в Montreux Casino, але запис — не репортаж: гурт перетворив конкретну катастрофу на рифову міфологію. «Child in Time» показує Gillan у екстремальному вокальному режимі, а «Highway Star» — механічну концертну швидкість.
+
+#### Як звучить жанр
+
+«Black Night» тримається на пружному повторі, який легко впізнати навіть під органом і вокалом. У «Space Truckin’» схожа опора стає важчою за рахунок спільних акцентів гітари, баса й ударних, а приспів перетворює цей натиск на вигук, який легко підхопити.
 
 #### Ключові треки / на що звернути увагу
 
@@ -4305,8 +5239,21 @@ B4		Дым Над Водой = Smoke On The Water	5:37
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+A Soviet-era Deep Purple compilation, catalogued as an unofficial release. Alongside the music, this copy records a particular history of access, repackaging and circulation.
+
+#### English — artist
+
+In “Strange Kind Of Woman,” Deep Purple’s knack for musical conversation comes through in Ian Gillan’s lines and Ritchie Blackmore’s guitar replies. On “Fireball,” Ian Paice sets the pace before the main riff arrives, and the rest of the band enters a rhythm that is already in motion.
+
+#### English — genre
+
+“Black Night” hangs on a springy repeating figure that remains easy to follow beneath the organ and voice. “Space Truckin’” gets more weight from the guitar, bass and drums hitting together, and the chorus turns that force into a shout the listener can join.
+
 #### Джерела та подальше читання
 
+- [Rock & Roll Hall of Fame · Deep Purple](https://rockhall.com/inductees/deep-purple/)
 - [https://en.wikipedia.org/wiki/Deep_Purple](https://en.wikipedia.org/wiki/Deep_Purple)
 
 ---
@@ -4331,10 +5278,15 @@ B4		Дым Над Водой = Smoke On The Water	5:37
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.41 / 5 (268 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: 1988
 
 Delicate Sound Of Thunder — концертний документ туру A Momentary Lapse of Reason, де Pink Floyd знову працювали як великий сценічний ансамбль. Для радянського білого-лейблового пресингу важлива подвійність: глобальний стадіонний рок і локальна історія розповсюдження Мелодії.
+
+#### Виконавець і його сцена
+
+У «Learning To Fly» Девід Ґілмор співає рівним, спокійним голосом над рухливою ритм-секцією, а беквокал розширює приспів. У «On The Turning Away» він довше тримає слова, залишаючи ансамблю місце для поступового наростання.
 
 #### Розширена історія
 
@@ -4343,6 +5295,10 @@ Delicate Sound of Thunder — концертний Pink Floyd після A Momen
 #### Як створювали запис і що було складним
 
 Тур вимагав складної реконструкції Pink Floyd-звуку: кілька клавішників, саксофон, хор і додаткові гітари мали відтворити студійні шари наживо. Відсутність Waters змінює акцент — менше концептуальної оповіді, більше простору для гітарного тембру Gilmour і великих кульмінацій. Ваш радянський/мелодіївський пресинг додає ще один сюжет: глобальний стадіонний спектакль пройшов через локальну систему виробництва.
+
+#### Як звучить жанр
+
+У «One Of These Days» повторювана басова фігура тримає композицію, навіть коли поверх неї накладаються гітарні шуми та ударні. На початку «Sorrow» звук гітари сам заповнює простір, і вступ ритм-секції змінює відчуття масштабу. Так на одному концерті працюють два різні способи створити стадіонне звучання.
 
 #### Ключові треки / на що звернути увагу
 
@@ -4398,8 +5354,21 @@ D3		Run Like Hell	7:06
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Pink Floyd](https://en.wikipedia.org/wiki/Pink_Floyd)
 
+#### English summary
+
+Delicate Sound of Thunder presents Pink Floyd's late-eighties live sound across two records. This Soviet pressing has its own label and sleeve characteristics, distinct from the original concert release.
+
+#### English — artist
+
+David Gilmour’s steady, unhurried vocal rides over the active rhythm section in “Learning To Fly,” and the backing voices broaden the chorus. In “On The Turning Away,” he holds the words longer, leaving the ensemble room to build around him.
+
+#### English — genre
+
+In “One Of These Days,” the repeating bass figure anchors the arrangement even as guitar noise and drums pile up. At the start of “Sorrow,” the guitar fills the space on its own, so the arrival of the rhythm section changes the scale. The two performances get to an arena-sized sound by different routes.
+
 #### Джерела та подальше читання
 
+- [Pink Floyd · Delicate Sound Of Thunder](https://www.pinkfloyd.com/albums/delicate-sound-of-thunder/)
 - [https://en.wikipedia.org/wiki/Delicate_Sound_of_Thunder](https://en.wikipedia.org/wiki/Delicate_Sound_of_Thunder)
 
 ---
@@ -4424,10 +5393,15 @@ D3		Run Like Hell	7:06
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.67 / 5 (3 оцінок)
+- **Полиця за настроєм:** swing
 
 #### Коли створено оригінальний матеріал: 18 березня 1965
 
 Це запис історичного празького концерту Louis Armstrong у Lucerna — гастролі за Залізною завісою, що мали величезний культурний резонанс. Оригінальний LP з’явився пізніше, тому рік вашого чехословацького repress не слід плутати з датою виступу.
+
+#### Виконавець і його сцена
+
+У празькій «Люцерні» Луї Армстронґ веде ансамбль All Stars і трубою, і голосом. Його «When It’s Sleepy Time Down South» звучить на початку й повертається наприкінці другого боку, тож на платівці чути, як одна й та сама тема вітає зал і прощається з ним.
 
 #### Розширена історія
 
@@ -4437,11 +5411,13 @@ Lucerna~1965 — документ концерту Louis Armstrong у Празі
 
 Концертний запис не треба міряти стандартами багатоканальної студії. Його сила — у реакції залу, тембрі труби, розмовних вставках і здатності Armstrong перетворити стандарт на подію. Оригінальний виступ і пізніше чехословацьке перевидання — різні дати історії; саме тому в картці розділено дату концерту та рік вашого примірника.
 
+#### Як звучить жанр
+
+У «Struttin’ with Some Barbecue» чути, як ансамбль дає окремим інструментам вийти вперед і знову сходиться на темі. Армстронґ записав цю композицію Ліл Гардін Армстронґ із Hot Five ще 1927 року, а празька версія дає почути, як довго ранній джаз лишався частиною його живого репертуару.
+
 #### Ключові треки / на що звернути увагу
 
-«Hello, Dolly!» показує пізнього Armstrong як майстра хіта й контакту; «Mack the Knife» — театральна оповідь із фірмовою усмішкою; «When the Saints Go Marchin' In» перетворює фінал на колективний ритуал. Найцікавіше слухати, як він переходить від інтимної фрази до святкового крику.
-
-**Короткий орієнтир:** Hello Dolly; Mack The Knife; When The Saints Come Marchin' In
+«Hello, Dolly!» і «When the Saints Go Marchin’ In» завершують перший бік. На другому після «Mack the Knife» ансамбль розгортає «Struttin’ with Some Barbecue», а наприкінці повертається до «When It’s Sleepy Time Down South», з якої почався запис.
 
 #### Візуальний та архівний контекст
 
@@ -4507,8 +5483,21 @@ Written-By – C. Muse*, L. Rene*, O. Rene*
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Louis Armstrong's Prague performance preserves a meeting between an international jazz figure and a local concert audience. Listen for the interplay of trumpet, voice and the live ensemble.
+
+#### English — artist
+
+At Prague’s Lucerna Hall, Louis Armstrong leads the All Stars with both his trumpet and his voice. “When It’s Sleepy Time Down South” opens the LP and returns at the end of side B, giving the same theme the job of greeting the room and saying goodbye.
+
+#### English — genre
+
+In “Struttin’ with Some Barbecue,” individual instruments come forward before the group comes together on the theme again. Armstrong first recorded Lil Hardin Armstrong’s tune with the Hot Five in 1927, and the Prague performance shows how long early jazz stayed in his live repertoire.
+
 #### Джерела та подальше читання
 
+- [Smithsonian · Jazz discography and listening resources](https://amhistory.si.edu/jazz/education/Resources-Bibliography-Discography.pdf#page=3)
 - [https://www.louisarmstronghouse.org/virtual-exhibits/hallo-satchmo-60th-anniversary-celebration-of-louis-armstrongs-1965-tour-of-prague/](https://www.louisarmstronghouse.org/virtual-exhibits/hallo-satchmo-60th-anniversary-celebration-of-louis-armstrongs-1965-tour-of-prague/)
 - [https://vltava.rozhlas.cz/louis-armstrong-zive-v-praze-zaznam-koncertu-od-nehoz-uplynulo-60-let-9428618](https://vltava.rozhlas.cz/louis-armstrong-zive-v-praze-zaznam-koncertu-od-nehoz-uplynulo-60-let-9428618)
 
@@ -4534,10 +5523,15 @@ Written-By – C. Muse*, L. Rene*, O. Rene*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.5 / 5 (145 оцінок)
+- **Полиця за настроєм:** neon
 
 #### Коли створено оригінальний матеріал: 2022–2023
 
 Dead Club City — концептуальний поп-рок про вигадане місто й життя всередині нього. Nothing But Thieves тут розширюють гітарний звук синтезаторами та поп-структурами; «Welcome To The DCC» працює як вступний титр до всієї платівки.
+
+#### Виконавець і його сцена
+
+У «City Haunts» Конор Мейсон співає фальцетом, і його короткі фрази перегукуються з ритмом гітари. У тихішій «Green Eyes :: Siena» він розтягує мелодію, а паузи між рядками стають такими ж помітними, як сам голос.
 
 #### Розширена історія
 
@@ -4546,6 +5540,10 @@ Dead Club City — концептуальний альбом Nothing But Thieves
 #### Як створювали запис і що було складним
 
 Альбом вимагає продакшну, здатного з’єднати гітарний гурт і вигаданий медіа-світ. Тому синтезатори та вокальні ефекти часто звучать як міські екрани, тоді як барабани тримають живу фізичність. Головна трудність концепту — не дозволити текстам стати лише лором; пісні повинні працювати окремо, навіть якщо слухач не читає весь сюжет. У цьому сенсі «Welcome to the DCC» функціонує як вступний титр.
+
+#### Як звучить жанр
+
+«Pop The Balloon» починається з важкого рифу й далі кілька разів змінює щільність звучання, залишаючи ритм-секції простір для зміщених акцентів. Фінал поєднує різкість альтернативного року з фанковою роботою баса й прогресивною увагою до зміни форми.
 
 #### Ключові треки / на що звернути увагу
 
@@ -4592,8 +5590,21 @@ B5		Pop The Balloon
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Dead Club City frames Nothing But Thieves' alternative rock through a fictional urban setting. Synthesizers and dance-oriented rhythms bring a new texture to the band's sound.
+
+#### English — artist
+
+Conor Mason sings in falsetto on “City Haunts,” letting his short phrases play off the guitar rhythm. On the quieter “Green Eyes :: Siena,” he stretches the melody out, and the space between lines becomes as noticeable as the voice.
+
+#### English — genre
+
+“Pop The Balloon” starts with a heavy riff and changes density several times, making room for the rhythm section to move its accents around. The closer combines the edge of alternative rock with a funk approach to the bass and a progressive approach to musical form.
+
 #### Джерела та подальше читання
 
+- [Sony Music Canada · Dead Club City](https://www.sonymusic.ca/press_release/nothing-but-thieves-release-new-album-dead-club-city)
 - [https://en.wikipedia.org/wiki/Dead_Club_City](https://en.wikipedia.org/wiki/Dead_Club_City)
 
 ---
@@ -4618,10 +5629,15 @@ B5		Pop The Balloon
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.69 / 5 (3134 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 1970–1971
 
 Ваш європейський 180-грамовий ремастер — сучасне перевидання безіменного четвертого альбому Led Zeppelin. Основу записували в Headley Grange з Rolling Stones Mobile Studio; барабани «When The Levee Breaks» стали хрестоматійним прикладом великого room-sound.
+
+#### Виконавець і його сцена
+
+У «The Battle Of Evermore» Сенді Денні співає у відповідь Робертові Планту, і зміна голосів перетворює баладу на оповідь із двох перспектив. Мандоліна тримає швидкий дрібний пульс, поки вокальні партії розгортаються значно ширшими фразами.
 
 #### Розширена історія
 
@@ -4630,6 +5646,10 @@ B5		Pop The Balloon
 #### Як створювали запис і що було складним
 
 Частину альбому почали на Island Studios, але головний характер народився в Headley Grange, старому маєтку, де Rolling Stones Mobile Studio дозволила записувати поза традиційною студією. Великий простір допоміг барабанам John Bonham: room-sound «When the Levee Breaks» став одним із найвпізнаваніших ударних звуків в історії року. «Stairway» збиралася поступово — від тихої гітари й флейти до важкої кульмінації; різниця між секціями є її драматургічним двигуном.
+
+#### Як звучить жанр
+
+У «Four Sticks» відчуття важкості виникає з того, як барабани й гітара пересувають акценти всередині повтору. Наступна «Going To California» дає рухові іншу опору. Перебори акустичної гітари й мандоліни тримають пульс, над яким голос може сповільнюватися й поспішати.
 
 #### Ключові треки / на що звернути увагу
 
@@ -4695,8 +5715,21 @@ Written-By – Page*, Bonham*, Jones*, Memphis Minnie, Plant*
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Led Zeppelin](https://en.wikipedia.org/wiki/Led_Zeppelin)
 
+#### English summary
+
+Led Zeppelin's untitled fourth album balances hard rock, acoustic passages and folk-inflected atmosphere. This 2014 remaster presents the familiar sequence in a heavyweight gatefold edition.
+
+#### English — artist
+
+Sandy Denny sings in answer to Robert Plant in “The Battle Of Evermore,” and the switch between voices gives the ballad two points of view. The mandolin keeps a quick, fine-grained pulse while both vocal parts unfold in much longer phrases.
+
+#### English — genre
+
+In “Four Sticks,” much of the weight comes from the way drums and guitar move their accents within a repeating figure. The following “Going To California” finds a different footing. Picked acoustic guitar and mandolin hold the pulse, giving the voice room to slow down or hurry ahead.
+
 #### Джерела та подальше читання
 
+- [Led Zeppelin · Fourth album archive](https://discography.ledzeppelin.com/lz4)
 - [https://www.ledzeppelin.com/event/january-11-1971](https://www.ledzeppelin.com/event/january-11-1971)
 - [https://en.wikipedia.org/wiki/Led_Zeppelin_IV](https://en.wikipedia.org/wiki/Led_Zeppelin_IV)
 
@@ -4722,10 +5755,15 @@ Written-By – Page*, Bonham*, Jones*, Memphis Minnie, Plant*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.53 / 5 (668 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 2012–2013
 
 AM зібрав у компактний формат блюзові рифи, хіп-хопову повторюваність бітів і нічну атмосферу раннього рок-н-ролу. «Do I Wanna Know?» та «R U Mine?» стали не просто синглами, а новою сценічною ідентичністю Arctic Monkeys.
+
+#### Виконавець і його сцена
+
+У «Knee Socks» сухі фрази Алекса Тернера стоять близько до ритму, а поява беквокалу Джоша Гоммі додає відстані між голосами. У фінальній «I Wanna Be Yours» Тернер перетворює вірш Джона Купера Кларка на повільну пісню, і повтори надають буденним порівнянням інтимності.
 
 #### Розширена історія
 
@@ -4734,6 +5772,10 @@ AM — альбом, на якому Arctic Monkeys перестали звуч�
 #### Як створювали запис і що було складним
 
 У студії важливим стало не ускладнити пісні, а знайти правильний groove. «Do I Wanna Know?» будується на повільному рифі, який не поспішає до приспіву; барабани й бас залишають навколо нього багато простору. Запрошені музиканти й бек-вокал додають відчуття клубної кімнати, але продакшн не втрачає живої гітарної атаки. Це приклад того, як гурт змінив метод, не втративши обличчя.
+
+#### Як звучить жанр
+
+«One For The Road» будує приспів на відповідях високих голосів, тоді як коротка гітарна фігура й барабани тримають повторюваний рисунок. У «No. 1 Party Anthem» цей підхід поступається повільній баладі. Фортепіано й вільніший вокал дають альбомові перепочинок посеред щільних ритмів.
 
 #### Ключові треки / на що звернути увагу
 
@@ -4787,8 +5829,21 @@ B6		I Wanna Be Yours	3:04
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Arctic Monkeys](https://en.wikipedia.org/wiki/Arctic_Monkeys)
 
+#### English summary
+
+AM centres on weighty, repeating riffs, close rhythms and contrasting vocal layers. Arctic Monkeys give the album a consistent late-night atmosphere without making every song behave the same way.
+
+#### English — artist
+
+In “Knee Socks,” Alex Turner’s dry phrasing sits close to the beat, while Josh Homme’s backing vocal opens up space between the voices. On the closing “I Wanna Be Yours,” Turner makes a slow song out of a John Cooper Clarke poem, using repetition to draw intimacy out of its everyday comparisons.
+
+#### English — genre
+
+“One For The Road” builds its refrain around high backing voices answering the lead, with a short guitar figure and the drums holding a repeating pattern. “No. 1 Party Anthem” takes the slower shape of a ballad. Piano and a looser vocal give the album a breather amid its tighter beats.
+
 #### Джерела та подальше читання
 
+- [Under the Radar · Alex Turner on making AM](https://undertheradarmag.com/interviews/arctic_monkeys1)
 - [https://en.wikipedia.org/wiki/AM_(Arctic_Monkeys_album)](https://en.wikipedia.org/wiki/AM_(Arctic_Monkeys_album))
 
 ---
@@ -4813,10 +5868,15 @@ B6		I Wanna Be Yours	3:04
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.3 / 5 (67 оцінок)
+- **Полиця за настроєм:** swing
 
 #### Коли створено оригінальний матеріал: 1958
 
 Come Fly With Me задуманий як музична подорож світом: Billy May аранжує пісні так, щоб кожна зупинка мала свій колір і ритм. Ваш синій європейський reissue — сучасний артефакт, але матеріал належить до золотого Capitol-періоду Sinatra.
+
+#### Виконавець і його сцена
+
+Френк Сінатра записав титульну пісню Семмі Кана й Джиммі Ван Г’юзена з оркестром Біллі Мея. Після жвавого запрошення в «Come Fly with Me» поставте «Around the World» і послухайте, як співак подовжує фрази, коли мідні поступаються струнним.
 
 #### Розширена історія
 
@@ -4826,11 +5886,13 @@ Come Fly With Me — платівка, задумана як музична по
 
 Запис із великим оркестром вимагав точного балансу між баритоном Sinatra, духовими ударами Billy May і ритм-секцією. May писав аранжування з відчуттям руху: навіть коли пісня повільна, вона ніби має пункт призначення. Альбом важливий і як форматний об’єкт — у 1958 році LP уже міг бути довшою, концептуальною програмою, а не просто носієм кількох хітів.
 
+#### Як звучить жанр
+
+У цій програмі свінг сусідить із баладою та бразильською піснею. У «Brazil» мідні й перкусія підкреслюють танцювальні синкопи, а наступна «Blue Hawaii» сповільнює хід другого боку й дає голосу розгорнути мелодію.
+
 #### Ключові треки / на що звернути увагу
 
-«Come Fly with Me» — ідеальний титульний джингл подорожі; «I've Got You Under My Skin» показує, як Sinatra тримає довгу фразу поверх рухомої оркестровки; «Chicago» — фінальний/міський жест із гумором і swagger. Слухайте, як May створює “вітер” навколо голосу.
-
-**Короткий орієнтир:** Come Fly With Me; I've Got You Under My Skin; Chicago
+Перший бік відкриває рухливий бігбендовий «Come Fly with Me», а «Moonlight in Vermont» дає почути, як Сінатра тримає довгу фразу над струнними. На другому боці «Brazil» і «Blue Hawaii» змінюють темп і оркестрові барви. «Chicago» закриває цей синій пресинг як бонус після оригінальної програми.
 
 #### Візуальний та архівний контекст
 
@@ -4881,8 +5943,21 @@ B8		Chicago	2:15
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra)
 
+#### English summary
+
+Come Fly With Me turns travel imagery into a sequence of orchestral songs. Sinatra's phrasing moves within the arrangements with conversational ease. This collection holds a blue-vinyl reissue.
+
+#### English — artist
+
+Frank Sinatra recorded the Sammy Cahn and Jimmy Van Heusen title song with Billy May’s orchestra. Follow the brisk invitation of “Come Fly with Me” with “Around the World” and hear Sinatra lengthen his phrases as strings take over from brass.
+
+#### English — genre
+
+This program places swing alongside ballads and Brazilian song. In “Brazil,” the brass and percussion bring out the dance syncopations, and the following “Blue Hawaii” slows the pace of side B and gives the voice room to stretch the melody.
+
 #### Джерела та подальше читання
 
+- [Jazz Lines Publications · Billy May’s original Come Fly With Me arrangement](https://www.ejazzlines.com/wp-files/2/jlp9551.pdf#page=1)
 - [https://en.wikipedia.org/wiki/Come_Fly_with_Me_(Frank_Sinatra_album)](https://en.wikipedia.org/wiki/Come_Fly_with_Me_(Frank_Sinatra_album))
 
 ---
@@ -4907,24 +5982,31 @@ B8		Chicago	2:15
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.75 / 5 (8 оцінок)
+- **Полиця за настроєм:** jukebox
 
-#### Коли створено оригінальний матеріал: 1950-ті
+#### Коли створено оригінальний матеріал: 25 червня 1968
 
-Збірка хітів Bill Haley & His Comets працює як короткий вступ до масового rock'n'roll: танцювальна четвірка, саксофон, slapback-відчуття й пісні, що перетворили молодіжну культуру на окремий ринок. Югославський пресинг додає східноєвропейський маршрут розповсюдження.
+Білл Гейлі та The Comets повернулися до своїх рок-н-рольних хітів на стокгольмській сесії 1968 року. Югославське видання PGP RTB 1983 року відтворює програму шведського Grand Prix GP-9945.
+
+#### Виконавець і його сцена
+
+Білл Гейлі переніс у The Comets досвід із кантрі та вестерн-свінгу. На цій платівці гурт повертається до знайомих пісень у стокгольмському записі 1968 року, тож «Rock Around the Clock» цікаво зіставити з версією Decca 1954-го.
 
 #### Розширена історія
 
-Biggest Hits Bill Haley & His Comets — компіляція раннього rock'n'roll, де важливе не лише ім’я Haley, а й механіка нового масового звуку: slapback-відлуння, саксофон, контрабас/бас, ритм для танцю й дуже короткі, запам’ятовувані приспіви. Югославський пресинг додає історію маршруту, яким американський рок доходив до Східної Європи.
+Програма Biggest Hits походить із сесії Білла Гейлі та The Comets у Стокгольмі 25 червня 1968 року. Grand Prix видав її того ж року у Швеції, а цей югославський LP PGP RTB відтворює ту саму програму в 1983-му.
 
 #### Як створювали запис і що було складним
 
-Ранні записи Haley стоять між country, western swing, jump blues і новою молодіжною культурою. Студія не приховує ансамбль: удари й відлуння створюють відчуття, що платівка вже готова для танцювального залу. Компіляція змішує різні сесії, тому її цікаво слухати як монтаж розвитку формули, а не як одну “сесію хітів”.
+На стокгольмській сесії гурт знову зіграв «Rock Around the Clock», «Rock the Joint» і «See You Later Alligator» через роки після ранніх синглів. У тих самих записах він звернувся до «Love Letters in the Sand», де рівний танцювальний натиск змінюється м’якшим попзвучанням.
+
+#### Як звучить жанр
+
+У «See You Later Alligator» короткі репліки й відповіді тримають танцювальний рух, а «Flip Flop and Fly» переводить його в блюзовий шафл. Між цими номерами й фіналом другого боку звучить «Love Letters in the Sand», де той самий гурт змінює хід на м’якший поп.
 
 #### Ключові треки / на що звернути увагу
 
-«Rock Around the Clock» — пісня, яка стала символом цілого покоління через фільм Blackboard Jungle. «Shake, Rattle and Roll» тримається на блюзовому шаблоні, а «See You Later, Alligator» показує більш легку, майже комедійну сторону Comets. Разом вони пояснюють, чому rock'n'roll був і бунтом, і розвагою.
-
-**Короткий орієнтир:** Rock Around The Clock; See You Later Alligator; Shake, Rattle & Roll
+Платівку відкриває стокгольмська версія «Rock Around the Clock». Після перевертання диска «See You Later Alligator» і «Flip Flop and Fly» зберігають швидкий танцювальний рух, а фінальна «Shake, Rattle & Roll» повертає до блюзового коріння репертуару.
 
 #### Візуальний та архівний контекст
 
@@ -4964,8 +6046,26 @@ B5		Shake, Rattle & Roll
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Bill Haley and the Comets revisited their rock-and-roll hits at a 1968 session in Stockholm. This 1983 Yugoslav PGP RTB edition follows the program of Sweden’s Grand Prix GP-9945.
+
+#### Original material in English
+
+June 25, 1968
+
+#### English — artist
+
+Bill Haley brought his country and western swing experience into the Comets. This LP revisits familiar songs in a Stockholm recording from 1968, making its “Rock Around the Clock” worth comparing with the 1954 Decca version.
+
+#### English — genre
+
+Short vocal calls and answers keep “See You Later Alligator” moving, while “Flip Flop and Fly” turns to a blues shuffle. Before the side ends, “Love Letters in the Sand” shows the same band shifting its weight toward softer pop.
+
 #### Джерела та подальше читання
 
+- [Bill Haley discography · Stockholm session and Grand Prix GP-9945](https://countrydiscoghraphy2.blogspot.com/2016/10/bill-haley-part-2.html)
+- [Bill Haley sessionography · Stockholm, June 25, 1968](https://countrydiscoghraphy2.blogspot.com/2016/10/bill-haley-part-2.html)
 - [https://en.wikipedia.org/wiki/Bill_Haley_%26_His_Comets](https://en.wikipedia.org/wiki/Bill_Haley_%26_His_Comets)
 
 ---
@@ -4990,10 +6090,15 @@ B5		Shake, Rattle & Roll
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 3.88 / 5 (26 оцінок)
+- **Полиця за настроєм:** after-hours
 
 #### Коли створено оригінальний матеріал: 1982–1983
 
 Wish You Were Here Tonight — альбом Ray Charles пізнього періоду, що поєднує soul, country-pop і дорослий contemporary pop. Югославське видання цікаве як локальний пресинг матеріалу американського артиста, а не як нова міжнародна версія альбому.
+
+#### Виконавець і його сцена
+
+Рей Чарльз звернувся до кантрі ще на Modern Sounds in Country and Western Music 1962 року. Через два десятиліття він уклав контракт із нешвіллським підрозділом Columbia, і на Wish You Were Here Tonight його соулове фразування знову зустрілося з кантрі-авторською піснею.
 
 #### Розширена історія
 
@@ -5002,6 +6107,10 @@ Wish You Were Here Tonight — Ray Charles у пізнішій фазі, де so
 #### Як створювали запис і що було складним
 
 Пізній Ray Charles часто працював із дуже точним студійним аранжуванням, де рояль і голос є центром, а струнні/бек-вокал створюють широкий радійний простір. Югославський реліз — локальна історія цього міжнародного матеріалу. Публічних подробиць про конкретні дублі не так багато, тому корисніше простежити, як аранжування переводять його фразування в 1980-ті.
+
+#### Як звучить жанр
+
+Відкрийте перший бік із «3/4 Time». Вальсовий розмір задає рівний крок, а голос Чарльза розтягує й стискає фрази поверх нього. Далі «I Wish You Were Here Tonight» переводить ту саму інтонацію в ліричну кантрі-баладу.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5053,8 +6162,21 @@ B5		Shakin' Your Head
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Ray Charles](https://en.wikipedia.org/wiki/Ray_Charles)
 
+#### English summary
+
+Wish You Were Here Tonight places Ray Charles's expressive voice within early-eighties production. His phrasing remains the centre of the record's changing musical settings.
+
+#### English — artist
+
+Ray Charles turned to country as early as 1962’s Modern Sounds in Country and Western Music. Two decades later he signed with Columbia’s Nashville division, and Wish You Were Here Tonight brings his soul phrasing into contact with country songwriting again.
+
+#### English — genre
+
+Start side A with “3/4 Time.” The waltz meter sets a steady pace as Charles stretches and compresses the vocal phrases above it. “I Wish You Were Here Tonight” carries that same inflection into a lyrical country ballad.
+
 #### Джерела та подальше читання
 
+- [Country Music Hall of Fame and Museum · Ray Charles](https://countrymusichalloffame.org/hall-of-fame/ray-charles)
 - [https://en.wikipedia.org/wiki/Ray_Charles](https://en.wikipedia.org/wiki/Ray_Charles)
 
 ---
@@ -5079,10 +6201,15 @@ B5		Shakin' Your Head
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.64 / 5 (6672 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 1991
 
 Nevermind записували в Sound City із Butch Vig, а зводив Andy Wallace. Dave Grohl приніс на альбом іншу вагу ударних, а рішення зробити «Smells Like Teen Spirit» максимально контрастним між тихим куплетом і вибуховим приспівом допомогло гранжу вийти в мейнстрим.
+
+#### Виконавець і його сцена
+
+У «Lounge Act» Кріст Новоселіч починає з рухливої басової лінії, яка лишається виразною навіть тоді, коли гітара ущільнює звук. Курт Кобейн посилює вокальну атаку в пізніх куплетах, і знайомий басовий рисунок дає змогу почути, як гурт змінює напруження без зміни основи пісні.
 
 #### Розширена історія
 
@@ -5091,6 +6218,10 @@ Nevermind — альбом, який вивів Nirvana з андеграунд�
 #### Як створювали запис і що було складним
 
 Nirvana самі хотіли працювати з Butch Vig і записували основні сесії у Sound City у травні–червні 1991. Знаменитий Neve-консоль і барабанна кімната дали великий звук; Vig використовував double-tracking вокалу та гітар, а Andy Wallace зробив мікс яскравішим і радійнішим. Cobain пізніше був не цілком задоволений цією поліровкою, але саме контраст між шепотом і вибухом допоміг «Smells Like Teen Spirit» пробити поп-ефір. «Polly» зберегла більш stripped-down дух попередніх сесій.
+
+#### Як звучить жанр
+
+«Drain You» має виразну попмелодію, але посередині дає їй зникнути за шумами й наростанням ударних. Коли гурт повертає головний риф, його простота стає ще помітнішою. У цьому переході добре чути, як Nirvana поєднували панковий натиск із відчуттям попформи.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5140,6 +6271,18 @@ Cello – Kirk Canning
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Nevermind combines abrasive guitar energy with sharply defined melodic writing. Contrasts between restrained verses and explosive releases are central to its physical impact.
+
+#### English — artist
+
+Krist Novoselic opens “Lounge Act” with a mobile bass line that stays audible as the guitar thickens the sound. Kurt Cobain sings with more force in the later verses, and the familiar bass figure lets you hear the rise in tension while the song’s foundation stays in place.
+
+#### English — genre
+
+“Drain You” has a clear pop melody, then lets it disappear halfway through behind noises and a drum buildup. When the main riff returns, its simplicity stands out all the more. The transition catches the way Nirvana could fit punk force into an ear for pop form.
+
 #### Джерела та подальше читання
 
 - [https://www.loc.gov/static/programs/national-recording-preservation-board/documents/Nevermind.pdf](https://www.loc.gov/static/programs/national-recording-preservation-board/documents/Nevermind.pdf)
@@ -5167,10 +6310,15 @@ Cello – Kirk Canning
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.82 / 5 (71 оцінок)
+- **Полиця за настроєм:** guitar
 
 #### Коли створено оригінальний матеріал: 2021–2022
 
 Patient Number 9 — пізній Ozzy, побудований як all-star-альбом: Jeff Beck, Eric Clapton, Tony Iommi, Mike McCready, Zakk Wylde й Taylor Hawkins з’являються в різних ролях. Це не просто гостьовий список, а спосіб показати різні грані його гітарної історії.
+
+#### Виконавець і його сцена
+
+На «One Of Those Days» Оззі Осборн співає довгі мелодійні фрази, а Ерік Клептон використовує проміжки між ними для коротких блюзових відповідей. У «Nothing Feels Right» гітара Закка Вайлда додає приспіву ваги й забирає передній план, коли голос стихає.
 
 #### Розширена історія
 
@@ -5179,6 +6327,10 @@ Patient Number 9 — пізній Ozzy Osbourne як all-star-альбом і р
 #### Як створювали запис і що було складним
 
 Гостьовий склад — Jeff Beck, Eric Clapton, Tony Iommi, Mike McCready, Zakk Wylde, Taylor Hawkins та інші — створює виробничу складність: потрібно залишити голос Ozzy центром, не перетворивши платівку на набір cameo. На «No Escape from Now» Iommi повертає важкість Black Sabbath; Jeff Beck додає іншу, майже сюрреалістичну гітарну мову. Записи 2021–22 відбувалися в період, коли здоров’я Ozzy робило кожен вокальний дубль важливішим.
+
+#### Як звучить жанр
+
+«Degradation Rules» поєднує важкий риф Тоні Айоммі з губною гармонікою, що виразно підкреслює блюзове коріння металу. Завершальна «Darkside Blues» гасить масштаб аранжування, залишаючи короткий блюзовий епілог, у якому голос і мелодійна фраза звучать майже наодинці.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5323,8 +6475,21 @@ Written-By – Andrew Wotman, John Osbourne*
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Ozzy Osbourne](https://en.wikipedia.org/wiki/Ozzy_Osbourne)
 
+#### English summary
+
+Patient Number 9 surrounds Ozzy Osbourne's distinctive voice with an expansive cast of rock musicians. The blue-and-yellow split double-vinyl edition adds a strong visual identity.
+
+#### English — artist
+
+On “One Of Those Days,” Ozzy Osbourne sings in long melodic phrases and Eric Clapton uses the gaps for short blues replies. In “Nothing Feels Right,” Zakk Wylde’s guitar gives the chorus weight and takes the foreground as the vocal recedes.
+
+#### English — genre
+
+“Degradation Rules” sets harmonica against a heavy Tony Iommi riff, bringing the blues roots of the metal arrangement to the surface. The closing “Darkside Blues” reduces the scale to a short blues epilogue, with little between the voice and the answering melodic phrase.
+
 #### Джерела та подальше читання
 
+- [Ozzy Osbourne · Patient Number 9 and guest credits](https://www.ozzy.com/es/archives/music/patient-number-9)
 - [https://en.wikipedia.org/wiki/Patient_Number_9](https://en.wikipedia.org/wiki/Patient_Number_9)
 
 ---
@@ -5349,10 +6514,15 @@ Written-By – Andrew Wotman, John Osbourne*
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.55 / 5 (181 оцінок)
+- **Полиця за настроєм:** after-hours
 
 #### Коли створено оригінальний матеріал: 1954–1955
 
 Оригінальний альбом записували в Capitol Studio C з аранжуваннями Nelson Riddle; це один із перших великих концептуальних LP про самотність і нічне слухання. Sinatra міг зупинити дубль після кількох нот, якщо відчував, що голос звучить не так, як має — така вимогливість чутна в інтимності платівки.
+
+#### Виконавець і його сцена
+
+У Френка Сінатри діапазон тут працює на зміст пісні. У «What Is This Thing Called Love?» Коула Портера він опускається до низького мі, а в «Last Night When We Were Young» той самий край діапазону робить спогад особливо крихким.
 
 #### Розширена історія
 
@@ -5361,6 +6531,10 @@ In the Wee Small Hours — один із перших великих concept-alb
 #### Як створювали запис і що було складним
 
 Сесії проходили в Capitol Studio C, меншій кімнаті для камерних ансамблів; це важливо для близькості платівки. Riddle не перевантажував аранжування: струнні й дерев’яні духові оточують голос, залишаючи йому простір для дихання. Sinatra був надзвичайно вимогливим до фрази й міг зупинити дубль, якщо настрій не складався. Сам формат LP теж був новим: Capitol ще випробовував, як довгу програму балад розкладати на 12-дюймовий диск.
+
+#### Як звучить жанр
+
+На цьому альбомі оркестрова балада часом наближається до камерного джазу. У «Dancing on the Ceiling» невеликий склад залишає голосу місце між короткими інструментальними репліками. Поруч із повнішими оркестровками платівки цей простір відчувається особливо виразно.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5453,8 +6627,21 @@ Written-By – Harold Arlen, Ted Koehler
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra)
 
+#### English summary
+
+In the Wee Small Hours builds a remarkably consistent nocturnal mood. Sinatra's measured phrasing and the restrained arrangements give quiet details unusual emotional force.
+
+#### English — artist
+
+Frank Sinatra uses his vocal range to serve the words. He drops to a low E in Cole Porter’s “What Is This Thing Called Love?,” and that same edge of his range makes the memory in “Last Night When We Were Young” sound especially fragile.
+
+#### English — genre
+
+Orchestral balladry shades into chamber jazz on this album. A small group leaves the voice room between short instrumental replies in “Dancing on the Ceiling.” That space is especially noticeable against the fuller orchestral arrangements elsewhere on the record.
+
 #### Джерела та подальше читання
 
+- [Everything Jazz · Frank Sinatra, In the Wee Small Hours](https://www.everythingjazz.com/story/frank-sinatra-in-the-wee-small-hours/)
 - [https://en.wikipedia.org/wiki/In_the_Wee_Small_Hours](https://en.wikipedia.org/wiki/In_the_Wee_Small_Hours)
 - [https://www.soundonsound.com/techniques/classic-tracks-frank-sinatra-got-you-under-my-skin](https://www.soundonsound.com/techniques/classic-tracks-frank-sinatra-got-you-under-my-skin)
 
@@ -5480,10 +6667,15 @@ Written-By – Harold Arlen, Ted Koehler
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.6 / 5 (20 оцінок)
+- **Полиця за настроєм:** after-hours
 
 #### Коли створено оригінальний матеріал: 1980–1981
 
 Eva Olmerová — одна з найвиразніших чеських джазових співачок; тут її підтримує JOČR під керуванням Michael Kocáb. Репертуар поєднує чеські тексти з міжнародними стандартами, а аранжування балансують між soul-jazz, chanson і великим біг-бендом.
+
+#### Виконавець і його сцена
+
+Ева Олмерова прийшла до театру Semafor на заміну Еві Піларовій, а згодом записувалася з Traditional Jazz Studio. Співпраця з Міхаелом Коцабом дала два альбоми поспіль, «Zahraj i pro mne» і «Vítr rváč». На першому з них її супроводжує джазовий оркестр Чехословацького радіо.
 
 #### Розширена історія
 
@@ -5492,6 +6684,10 @@ Zahraj I Pro Mne — реліз Eva Olmerová з JOČR під керування
 #### Як створювали запис і що було складним
 
 Великий оркестр може легко накрити вокал, особливо в повільній баладі; тут цікаво слухати, як аранжування залишає Olmerová місце для тембрової шорсткості й затримок. Michael Kocáb працює не лише як акомпаніатор, а як режисер контрастів: духові можуть бути широкими, але куплет лишається майже камерним. Важливий і локальний контекст — запис фіксує чехословацьку спробу говорити мовою міжнародного джазу без копіювання американського оригіналу.
+
+#### Як звучить жанр
+
+Дві пісні першої сторони показують різні можливості джазового стандарту. У «Sonny Boy» із чеським текстом Роналда Крауса голос Олмерової відтінює вібрафон Карела Велебного. «Ja-Da», рання американська пісня Боба Карлтона, переносить увагу на легший свінговий рух і короткі вокальні фрази.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5575,8 +6771,21 @@ Music By – Michael Kocáb
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Eva Olmerová's expressive singing meets an orchestra directed by Michael Kocáb. Listen for the balance between the personality of the voice and the colours of the ensemble.
+
+#### English — artist
+
+Eva Olmerová came to the Semafor theatre to fill in for Eva Pilarová and went on to record with the Traditional Jazz Studio. Her collaboration with Michael Kocáb produced two successive albums, Zahraj i pro mne and Vítr rváč. On the first, the Czechoslovak Radio Jazz Orchestra backs her.
+
+#### English — genre
+
+Two songs on side one show different possibilities for a jazz standard. In ‘Sonny Boy’, with Czech words by Ronald Kraus, Karel Velebný’s vibraphone sets off Olmerová’s voice. Bob Carleton’s early American song ‘Ja-Da’ shifts the focus to a lighter swing and short vocal phrases.
+
 #### Джерела та подальше читання
 
+- [Czech Radio Vltava · Eva Olmerová and the Michael Kocáb collaboration](https://vltava.rozhlas.cz/pribeh-hlasu-a-odvahy-zivotopis-jazzove-ikony-evy-olmerove-5011332)
 - [https://en.wikipedia.org/wiki/Eva_Olmerov%C3%A1](https://en.wikipedia.org/wiki/Eva_Olmerov%C3%A1)
 
 ---
@@ -5601,10 +6810,15 @@ Music By – Michael Kocáb
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.8 / 5 (10 оцінок)
+- **Полиця за настроєм:** long-play
 
 #### Коли створено оригінальний матеріал: барокові твори XVIII ст.; оркестровка Stokowski — XX ст.
 
 Leopold Stokowski відомий сміливими оркестровими транскрипціями Bach: він переносить клавішну/органну поліфонію у великий симфонічний масштаб. Česká Filharmonie на чехословацькому клубному виданні робить цей контраст особливо відчутним.
+
+#### Виконавець і його сцена
+
+Леопольд Стоковський роками диригував Філадельфійським оркестром, з яким записував власні транскрипції Баха задовго до цього LP. Робота з оркестром також привела його до співпраці з Волтом Діснеєм над «Fantasia». У вересні 1972 року він привіз свої бахівські аранжування до Праги й диригував Чеською філармонією.
 
 #### Розширена історія
 
@@ -5613,6 +6827,10 @@ Transkripce Skladeb J. S. Bacha — зіткнення двох епох: бар
 #### Як створювали запис і що було складним
 
 Трудність транскрипції — зберегти незалежність голосів, коли вони переходять із органа/клавесина до великого оркестру. Stokowski використовує темброве розподілення як монтаж: тема може перейти від струнних до дерев’яних, а кульмінація вирости майже органним валом. Це спірний, але чесний художній жест — він не намагається прикинутися “оригінальним Bach”, а показує, як XX століття його чує.
+
+#### Як звучить жанр
+
+Посеред великих органних форм Стоковський ставить коротку духовну пісню зі збірника Шемеллі, BWV 486, і хоральну прелюдію BWV 680. У першій можна стежити за однією співучою лінією, а в другій — за рухом кількох голосів. Так простіше почути, скільки різних барокових жанрів охоплює оркестрова програма.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5654,8 +6872,21 @@ B3		Passacaglia A Fuga C Moll, BWV 582
 
 Вбудовано одну головну обкладинку; інші фотографії відкриваються через тематичні галереї та архівні джерела вище, щоб не дублювати обкладинку й не підміняти фото видання мініатюрами відео.
 
+#### English summary
+
+Bach's music is reimagined through Leopold Stokowski's orchestral transcriptions. The Czech Philharmonic gives the counterpoint a different scale, colour and sense of space.
+
+#### English — artist
+
+Leopold Stokowski spent many years conducting the Philadelphia Orchestra, recording his own Bach transcriptions with them long before this LP. His work with the orchestra also led to his collaboration with Walt Disney on Fantasia. In September 1972 he brought his Bach arrangements to Prague and conducted the Czech Philharmonic.
+
+#### English — genre
+
+Between the large organ works, Stokowski places a short sacred song from Schemelli’s songbook, BWV 486, and the chorale prelude BWV 680. Follow a single singing line in the first, then the movement of several voices in the second. These smaller pieces show how many kinds of Baroque music the orchestral programme draws on.
+
 #### Джерела та подальше читання
 
+- [Library of Congress · Orchestrator and conductor Leopold Stokowski](https://blogs.loc.gov/music/2021/03/orchestrator-and-conductor-leopold-stokowski/)
 - [https://en.wikipedia.org/wiki/Leopold_Stokowski](https://en.wikipedia.org/wiki/Leopold_Stokowski)
 
 ---
@@ -5680,18 +6911,27 @@ B3		Passacaglia A Fuga C Moll, BWV 582
 - **Додано до колекції:** —
 - **Орієнтовні ціни Discogs:** мін. —, медіана —, макс. —
 - **Середня оцінка Discogs:** 4.67 / 5 (6 оцінок)
+- **Полиця за настроєм:** close-voices
 
-#### Коли створено оригінальний матеріал: 10–11 січня 1990
+#### Коли створено оригінальний матеріал: 11 січня 1990
 
-Це не студійний альбом, а віднайдений і змонтований радіозапис концертів Karel Kryl у Plzeň після повернення до Чехословаччини. Оригінальні магнітні стрічки були моно; для LP 2023 року свідомо не робили штучне стерео, зберігши документальність запису.
+Plzeň ’90 зберігає радіозапис концерту Карела Крила 11 січня 1990 року, одного з перших після його повернення до Чехословаччини. Для видання 2023 року зберегли монофонічний характер оригінальних стрічок.
+
+#### Виконавець і його сцена
+
+Карел Крил починав із пісень, які записувало остравське радіо й поширювала програма «Houpačka». В еміграції у Мюнхені він працював на Радіо Свобода і вів власну музичну передачу. Між піснями на пльзенському записі Крил розповідає й декламує власні вірші.
 
 #### Розширена історія
 
-Plzeň '90 — документ повернення Karel Kryl до Чехословаччини після років еміграції й заборон. Концерти 10–11 січня 1990 року відбулися вже після Оксамитової революції, але в них чутно не лише політичну перемогу: є втома, недовіра, гумор і потреба перевірити, чи пам’ятає аудиторія старі пісні. Це альбом-подія, а не просто live-запис.
+Після Оксамитової революції Крил повернувся до Чехословаччини й зіграв у Пльзені 10 та 11 січня 1990 року. В основу цієї платівки ліг другий із тих концертів. Стежте за тим, як репліки між піснями змінюють сприйняття текстів, які зал пам’ятав із попередніх десятиліть.
 
 #### Як створювали запис і що було складним
 
 Оригінальні магнітні стрічки були монофонічними; для сучасного LP не стали штучно створювати стерео, зберігши документальний характер. Така чесність важлива: шум залу, нерівна динаміка й голос між піснями передають історичну температуру краще за косметичне “покращення”. Kryl повернувся як автор, якого багато хто знав через записи, що циркулювали неофіційно; живий концерт тому має майже ритуальну функцію впізнавання.
+
+#### Як звучить жанр
+
+Крилів фолк тримається на голосі, акустичній гітарі й точній вимові. Наприкінці платівки «Děkuji» наближається до молитви. Одна й та сама формула подяки повертається навіть у строфах про біль і слабкість.
 
 #### Ключові треки / на що звернути увагу
 
@@ -5744,8 +6984,25 @@ B6		Děkuji	3:27
 
 - [Сторінка з описом, авторством і ліцензією цього фото: Karel Kryl](https://en.wikipedia.org/wiki/Karel_Kryl)
 
+#### English summary
+
+Plzeň ’90 preserves the radio recording of Karel Kryl’s concert on 11 January 1990, shortly after his return to Czechoslovakia. The 2023 LP retains the mono sound of the original tapes.
+
+#### Original material in English
+
+January 11, 1990
+
+#### English — artist
+
+Karel Kryl first reached listeners through recordings made by Ostrava radio and played on the programme Houpačka. In exile in Munich, he worked for Radio Free Europe and presented his own music programme. The Plzeň recording catches another side of his work with the voice as he tells stories and recites his own poems between songs.
+
+#### English — genre
+
+Kryl’s folk rests on voice, acoustic guitar and precise diction. At the end of the record, ‘Děkuji’ takes on the character of a prayer, returning to the same words of thanks even in verses about pain and weakness. After the satire and political imagery of the earlier songs, it makes for a personal ending.
+
 #### Джерела та подальше читання
 
+- [Czech Radio and Radioservis · Plzeň ’90 LP notes](https://www.supraphonline.cz/album/746864-plzen-90/lp?trackId=6742055)
 - [https://svet.rozhlas.cz/vit-vavrina-pozadi-vzniku-alba-karel-kryl-plzen-90-9340097](https://svet.rozhlas.cz/vit-vavrina-pozadi-vzniku-alba-karel-kryl-plzen-90-9340097)
 - [https://www.radioteka.cz/detail/crohudba-861639-karel-kryl-plzen-90](https://www.radioteka.cz/detail/crohudba-861639-karel-kryl-plzen-90)
 
@@ -5754,3 +7011,1045 @@ B6		Děkuji	3:27
 ## Примітка про джерела
 
 Технічні поля, треклисти, конкретні країни/дати/формати, зображення та особисті оцінки взяті зі сторінок Discogs, які були доступні у вашій авторизованій сесії. Історичні нотатки звірені з офіційними сторінками артистів/лейблів, радіоархівами, музеями, Abbey Road, Library of Congress та іншими посиланнями в окремих картках. Для фото використовуйте ліцензійні умови конкретного джерела; обкладинки Discogs у файлі подані як довідкові посилання.
+
+---
+
+### 59. Nirvana — MTV Unplugged In New York
+
+![Обкладинка: Nirvana — MTV Unplugged In New York](https://i.discogs.com/fSW95hAKWdE85wcoW1ntGdLXVwx8KeVhuG189m8zsC0/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyOTAz/MDQwLTE3Mzk1NDM5/NzUtNzA2My5qcGVn.jpeg)
+
+**Discogs:** [https://www.discogs.com/release/32903040](https://www.discogs.com/release/32903040)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/22433)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 2024
+- **Країна/ринок:** US
+- **Жанр / стиль:** Acoustic, Grunge
+- **Формат:** Vinyl, LP, Album, Reissue, Opaque Purple, Obi
+- **Лейбл і каталожний номер:** Geffen Records – 0720642472712 / Geffen Records – 602577307591
+- **Моя оцінка:** 5 / 5
+- **Стан медіа / конверта:** Mint (M) / Mint (M)
+- **Полиця за настроєм:** close-voices
+
+#### Коли створено оригінальний матеріал: 1993 · альбом 1994
+
+Записаний для MTV у листопаді 1993-го концерт вийшов альбомом наступного року. У камерних аранжуваннях Nirvana віолончель і акордеон змінюють знайомі пісні, а кавери ведуть від The Vaselines і Девіда Бові до Meat Puppets та Ліда Беллі.
+
+#### Виконавець і його сцена
+
+Курт Кобейн, Кріст Новоселіч і Дейв Ґрол записали цей концерт після виходу In Utero, під час північноамериканського туру. До них приєдналися гастрольний гітарист Пет Смір та віолончелістка Лорі Ґолдстон, чию партію особливо добре чути в «Dumb».
+
+#### Розширена історія
+
+Nirvana зіграли в Sony Studios у Нью-Йорку 18 листопада 1993 року, а MTV показав концерт 16 грудня. У листопаді 1994-го, через кілька місяців після смерті Кобейна, DGC видав запис як перший концертний альбом гурту. Альбом умістив усі 14 номерів, зокрема «Something In The Way» і «Oh Me», які не увійшли до першого телеефіру.
+
+#### Як створювали запис і що було складним
+
+Продюсер телепрограми Алекс Колетті згадував, що приніс Ґролу щітки й легші барабанні палички, щоб той міг грати тихіше. У «Jesus Doesn’t Want Me For A Sunbeam» Новоселіч відклав бас і зіграв на акордеоні. Запис концерту для альбому звів Скотт Літт.
+
+#### Як звучить жанр
+
+Камерний альтернативний рок тут сусідить із фолком і блюзом. Брати Керт і Кріс Кірквуди з Meat Puppets вийшли на сцену для трьох власних пісень поспіль, від «Plateau» до «Lake Of Fire». Фінальна «Where Did You Sleep Last Night» спирається на версію старої народної пісні, яку записав Лід Беллі.
+
+#### Ключові треки / на що звернути увагу
+
+Між «Pennyroyal Tea», яку Кобейн виконує сам під гітару, і наступною «Dumb» особливо відчутна зміна масштабу, коли вступає віолончель. У фіналі «Where Did You Sleep Last Night» голос набирає сили з кожним повтором, а пауза перед останньою фразою на мить зупиняє весь рух.
+
+#### Візуальний та архівний контекст
+
+Американське перевидання Geffen Records 2024 року для Target відпресовано на непрозорому фіолетовому вінілі. Номер 602577307591 надруковано на картонній смузі Target, корінці та звороті конверта, а 0720642472712 — на етикетках платівки. На одному LP умістилися всі 14 номерів альбому.
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	About A Girl	3:37
+A2	Come As You Are	4:14
+A3	Jesus Doesn't Want Me For A Sunbeam	4:37
+A4	The Man Who Sold The World	4:20
+A5	Pennyroyal Tea	3:40
+A6	Dumb	2:52
+A7	Polly	3:16
+B1	On A Plain	3:44
+B2	Something In The Way	4:01
+B3	Plateau	3:38
+B4	Oh Me	3:26
+B5	Lake Of Fire	2:55
+B6	All Apologies	4:23
+B7	Where Did You Sleep Last Night	5:07
+```
+
+#### English summary
+
+Taped for MTV in November 1993, the concert became a live album the following year. Cello and accordion reshape Nirvana’s sound, while the covers trace a line from The Vaselines and David Bowie to the Meat Puppets and Lead Belly.
+
+#### Original material in English
+
+1993 · album 1994
+
+#### English — artist
+
+Kurt Cobain, Krist Novoselic and Dave Grohl taped the concert during their North American tour after In Utero came out. Touring guitarist Pat Smear joined them, as did cellist Lori Goldston, whose playing comes through especially clearly on “Dumb”.
+
+#### English — history
+
+Nirvana played Sony Studios in New York on 18 November 1993, and MTV aired the performance on 16 December. DGC issued it in November 1994, several months after Cobain’s death, as the band’s first live album. The album gathered all 14 songs, including “Something In The Way” and “Oh Me”, which were omitted from the original telecast.
+
+#### English — making
+
+MTV producer Alex Coletti recalled bringing Grohl brushes and lighter sticks so he could soften his touch. On “Jesus Doesn’t Want Me For A Sunbeam”, Novoselic set down his bass and played accordion. Scott Litt mixed the concert recording for the album.
+
+#### English — genre
+
+The intimate alternative-rock arrangements sit alongside folk and blues. Curt and Cris Kirkwood of the Meat Puppets joined the band for three of their own songs in a row, from “Plateau” through “Lake Of Fire”. The closing “Where Did You Sleep Last Night” takes its cue from Lead Belly’s recording of an older folk song.
+
+#### English — listening
+
+Listen to the change in scale from “Pennyroyal Tea”, with Cobain alone on voice and guitar, to “Dumb”, as the cello comes in. In “Where Did You Sleep Last Night”, the voice gathers force each time through, and the pause before the last phrase brings the entire performance to a standstill.
+
+#### English — edition
+
+Geffen Records issued this US Target exclusive in 2024 on opaque purple vinyl. The number 602577307591 appears on the Target obi, spine and back cover, and 0720642472712 appears on the labels. The single LP holds all 14 songs from the album.
+
+#### Джерела та подальше читання
+
+- [Discogs · 2024 Target reissue](https://www.discogs.com/release/32903040)
+- [Rock & Roll Hall of Fame · Recording date and credits](https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200019052)
+- [Apple Music · Album notes with Alex Coletti](https://music.apple.com/us/album/mtv-unplugged-in-new-york-live-acoustic/1440892370)
+- [The Ringer · Oral history with the musicians and crew](https://www.theringer.com/2018/11/14/music/nirvana-unplugged-oral-history-kurt-cobain)
+- [Nirvana · Where Did You Sleep Last Night](https://www.youtube.com/watch?v=hEMm7gxBYSc)
+- [PressPick · 2024 Geffen pressing and runouts](https://www.presspick.co/fr/pressing/nirvana-mtv-unplugged-in-new-york-geffen-records-2024)
+- [Target · Opaque purple vinyl and side sequence](https://www.target.com/p/-/A-78140099)
+
+---
+
+### 60. Michael Bublé — Christmas
+
+![Обкладинка: Michael Bublé — Christmas](https://i.discogs.com/HA6SWL2nzZJDtc9jPyed7rWgmpj7CT_p9LrEjvTVVLw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyOTA4/NzMtMTQxNTcxMjEy/My04MDY2LmpwZWc.jpeg)
+
+**Discogs:** [https://www.discogs.com/release/6290873](https://www.discogs.com/release/6290873)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/385504)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** Oct 21, 2014
+- **Країна/ринок:** USA & Europe
+- **Жанр / стиль:** Easy Listening, Swing, Holiday
+- **Формат:** Vinyl, LP, Album, Limited Edition, Reissue, Red, 180 Gram
+- **Лейбл і каталожний номер:** Reprise Records – 9362-49349-9
+- **Моя оцінка:** 5 / 5
+- **Стан медіа / конверта:** Mint (M) / Mint (M)
+- **Полиця за настроєм:** winter
+
+#### Коли створено оригінальний матеріал: 2011
+
+Різдвяний альбом Майкла Бубле 2011 року поєднує свінг, оркестрові балади й поп, від «Jingle Bells» із The Puppini Sisters до двомовного дуету з Талією. Це вінілове перевидання Reprise 2014 року.
+
+#### Виконавець і його сцена
+
+Канадський співак Майкл Бубле випустив свій однойменний дебют на Reprise 2003 року. У його репертуарі відтоді сусідять американські стандарти й авторські поппісні. На Christmas обидва напрями сходяться в добірці, де «Silent Night» звучить поруч із його власною «Cold December Night».
+
+#### Розширена історія
+
+Christmas вийшов 24 жовтня 2011 року після Crazy Love. Бубле згадував, що під час літніх сесій у Лос-Анджелесі студію прикрасили різдвяними гірляндами. У 2012 році платівка здобула канадську премію JUNO як альбом року.
+
+#### Як створювали запис і що було складним
+
+Основні сесії пройшли в Capitol Recording Studios у Голлівуді та The Warehouse Studio у Ванкувері. Альбом спродюсували Девід Фостер, Боб Рок і Умберто Ґатіка. Ґатіка також записав і звів дует із Талією «Mis Deseos / Feliz Navidad», де дві пісні складаються в один номер.
+
+#### Як звучить жанр
+
+У «Jingle Bells» вокальні гармонії The Puppini Sisters відсилають до The Andrews Sisters. «All I Want for Christmas Is You» у виконанні Бубле стає неквапливою оркестровою баладою. Обидві пісні на одному боці платівки показують, скільки різних темпів і манер уміщує його різдвяний поп.
+
+#### Ключові треки / на що звернути увагу
+
+Поставте «Jingle Bells» і наступну «White Christmas» поспіль. У першій Бубле обмінюється короткими репліками з вокальним тріо, у другій веде дует із Шанаєю Твейн. На другому боці «Mis Deseos / Feliz Navidad» з Талією додає до цих вокальних діалогів перехід між іспанською й англійською.
+
+#### Візуальний та архівний контекст
+
+Reprise 9362-49349-9 — лімітоване перевидання від 21 жовтня 2014 року на червоному 180-грамовому вінілі для США та Європи. На двох боках по вісім доріжок, і після дуету з Талією платівку завершує коротке «Michael’s Christmas Greeting».
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	It's Beginning To Look A Lot Like Christmas
+A2	Santa Claus Is Coming To Town
+A3	Jingle Bells
+A4	White Christmas
+A5	All I Want For Christmas Is You
+A6	Holly Jolly Christmas
+A7	Santa Baby
+A8	Have Yourself A Merry Little Christmas
+B1	Christmas (Baby Please Come Home)
+B2	Silent Night
+B3	Blue Christmas
+B4	Cold December Night
+B5	I'll Be Home For Christmas
+B6	Ave Maria
+B7	Mis Deseos / Feliz Navidad
+B8	Michael's Christmas Greeting
+```
+
+#### English summary
+
+Michael Bublé’s 2011 holiday album moves between swing, orchestral ballads and pop, from “Jingle Bells” with the Puppini Sisters to a bilingual duet with Thalía. This is the 2014 Reprise vinyl reissue.
+
+#### English — artist
+
+Canadian singer Michael Bublé released his self-titled Reprise debut in 2003. American standards and original pop songs have shared space in his repertoire ever since. Both sides of his work meet on Christmas, with “Silent Night” alongside his own “Cold December Night.”
+
+#### English — history
+
+Christmas was released on October 24, 2011, following Crazy Love. Bublé recalled putting up Christmas lights in the studio during the summer sessions in Los Angeles. The record won the Canadian JUNO for Album of the Year in 2012.
+
+#### English — making
+
+The sessions took place mainly at Capitol Recording Studios in Hollywood and The Warehouse Studio in Vancouver. David Foster, Bob Rock and Humberto Gatica produced the album. Gatica also recorded and mixed “Mis Deseos / Feliz Navidad,” the duet with Thalía that combines two songs in a single track.
+
+#### English — genre
+
+The Puppini Sisters’ harmonies in “Jingle Bells” look back to the Andrews Sisters. Bublé turns “All I Want for Christmas Is You” into an unhurried orchestral ballad. Both tracks sit on the same side of the LP, a measure of how much variety he makes room for within holiday pop.
+
+#### English — listening
+
+Play “Jingle Bells” and the following “White Christmas” back to back. In the first, Bublé trades short lines with a vocal trio. In the second, he duets with Shania Twain. On side B, “Mis Deseos / Feliz Navidad” with Thalía adds a movement between Spanish and English to those exchanges.
+
+#### English — edition
+
+Reprise 9362-49349-9 is a limited red 180-gram reissue, released on October 21, 2014 for the US and Europe. Each side contains eight tracks, with a brief “Michael’s Christmas Greeting” following the duet with Thalía.
+
+#### Джерела та подальше читання
+
+- [Discogs · Reprise 9362-49349-9](https://www.discogs.com/release/6290873)
+- [Michael Bublé · 2011 release announcement and recording credits](https://www.michaelbuble.com/news/have-yourself-very-buble-christmas-34606)
+- [JUNO Awards · Christmas, 2012 Album of the Year](https://junoawards.ca/awards/past-winners-nominees/page/294/?search_year_=&sort=ASC&sortby=name)
+- [Hal Leonard · Jingle Bells arrangement](https://www.halleonard.com/product/116871/jingle-bells)
+- [PressPick · Christmas vinyl editions](https://www.presspick.co/album/michael-buble-christmas)
+- [TotemTanz · Reprise 9362-49349-9 track list](https://www.totemtanz.com/musica/vinilo-nuevo/jazz-easy-listening/michael-buble-christmas?limit=75)
+
+---
+
+### 61. Віктор Морозов — Скриня
+
+![Обкладинка: Віктор Морозов — Скриня](https://st.violity.com/auction/big/auctions/19/68/52/4/196852415.jpg)
+
+**Discogs:** [https://www.discogs.com/release/2397207](https://www.discogs.com/release/2397207)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/0)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1989
+- **Країна/ринок:** USSR
+- **Жанр / стиль:** Acoustic, Sung Poetry
+- **Формат:** Vinyl, LP, Album
+- **Лейбл і каталожний номер:** Мелодия – С60 29101 002
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** close-voices
+
+#### Коли створено оригінальний матеріал: 1988
+
+Віктор Морозов співає під гітару українську поезію, від Павла Тичини й Ліни Костенко до Олега Лишеги, Віктора Неборака та Юрія Андруховича. «Скриню» записали 1988 року й видали на «Мелодії» 1989-го.
+
+#### Виконавець і його сцена
+
+Віктор Морозов був співзасновником львівської «Арніки», співав у «Смерічці» й заснував театр-кабаре «Не журись!». У 1989 році він здобув першу премію «Червоної рути» в категорії авторської пісні. На «Скрині» він сам написав музику, співає й акомпанує собі на гітарі.
+
+#### Розширена історія
+
+Назва нагадує про львівський самвидавний альманах «Скриня», до якого Морозов долучився на початку 1970-х. За опубліковані там вірші він зазнав переслідувань і мусив перервати навчання. На платівці є «Так багато суперзірок» на слова Олега Лишеги, іншого учасника цього літературного кола.
+
+#### Як створювали запис і що було складним
+
+Альбом записали 1988 року зі звукорежисером Юрієм Вінником. Морозов згадував, що в різні роки написав музику до двох віршів Ліни Костенко, «Шукайте цензора в собі» та «О, не взискуй гіркого меду слави». Для платівки він поєднав їх в один мініцикл на першому боці.
+
+#### Як звучить жанр
+
+Це співана поезія, у якій мелодія виростає з інтонації тексту. Морозов згадував, що фраза для «О, панно Інно» на вірш Тичини знайшлася одного вечора, коли він сидів із гітарою й дивився, як за вікном падає сніг. В іншому ключі звучить «Джульбарс» Неборака, де спів наближається до театрального монологу.
+
+#### Ключові треки / на що звернути увагу
+
+Почніть із «О, панно Інно», а на другому боці послухайте «Джульбарса». У «Джульбарсі» Морозов тихо починає рядки й різко підкреслює їхні закінчення, а до гітарних акордів поступово додає голосове наслідування собачого виття. Після цього «Трубач» відкриває ще один голос львівської сцени — вірш Юрія Андруховича.
+
+#### Візуальний та архівний контекст
+
+«Мелодія» С60 29101 002 — стерео-LP, датований 1989 роком. Шість доріжок на першому боці й п’ять на другому включають спільну доріжку для двох віршів Ліни Костенко. На лицьовій обкладинці під українським заголовком є англійський напис «Victor Morozov Sings Ukrainian Poetry».
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Український Лев	3:13
+A2	О, Панно Інно...	4:30
+A3	Так Багато Суперзірок	2:01
+A4	Не Від Того Я Помру	2:29
+A5	О, Не Взискуй... Шукайте Цензора В Собі	4:42
+A6	Напучування Сільського Вчителя	3:08
+B1	Джульбарс	5:10
+B2	Трубач	3:47
+B3	Біла Квітка	5:19
+B4	Метелик	2:16
+B5	День Злодія	2:52
+```
+
+#### English summary
+
+Viktor Morozov sings settings of Ukrainian poetry to his own guitar, from Pavlo Tychyna and Lina Kostenko to Oleh Lysheha, Viktor Neborak and Yuri Andrukhovych. Recorded in 1988, Skrynia appeared on Melodiya in 1989.
+
+#### English — artist
+
+Viktor Morozov co-founded the Lviv band Arnika, sang with Smerichka and founded the cabaret theater Ne Zhurys! In 1989 he won first prize for singer-songwriters at the Chervona Ruta festival. On Skrynia he composed the settings, sang and accompanied himself on guitar.
+
+#### English — history
+
+The title recalls Skrynia, an underground literary almanac Morozov contributed to in Lviv in the early 1970s. The authorities persecuted him over poems that appeared in it, forcing him to interrupt his studies. The LP includes “Tak bahato superzirok,” a setting of a poem by Oleh Lysheha, another member of that literary circle.
+
+#### English — making
+
+The album was recorded in 1988 with sound engineer Yurii Vinnyk. Morozov recalled setting two Lina Kostenko poems in different years, “Shukaite tsenzora v sobi” and “O, ne vzyskui hirkoho medu slavy.” For the LP, he brought them together as a short cycle on side A.
+
+#### English — genre
+
+This is sung poetry in which melody grows out of speech. Morozov recalled finding the first melodic phrase for Tychyna’s “O, panno Inno” one evening while sitting with his guitar and watching snow fall. Neborak’s “Dzhulbars” takes a more theatrical direction, with the song delivered almost as a monologue.
+
+#### English — listening
+
+Start with “O, panno Inno,” then turn the record over for “Dzhulbars.” Morozov starts the lines of “Dzhulbars” quietly and gives their endings a sudden edge, eventually bringing the sound of a dog’s howl into the spare guitar setting. The next song, “Trubach,” brings in another voice from the Lviv scene, the poet Yuri Andrukhovych.
+
+#### English — edition
+
+Melodiya С60 29101 002 is a stereo LP dated 1989. There are six tracks on side A and five on side B, with both Lina Kostenko settings indexed together. The front sleeve pairs the Ukrainian title with the English subtitle “Victor Morozov Sings Ukrainian Poetry.”
+
+#### Джерела та подальше читання
+
+- [Discogs · Мелодия С60 29101 002](https://www.discogs.com/release/2397207)
+- [Encyclopedia of Modern Ukraine · Віктор Морозов](https://esu.com.ua/article-68460)
+- [Ukrainian People · Interview with Viktor Morozov](https://ukrainianpeople.us/%D1%86%D0%B5%D0%B9-%D1%88%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9-%D1%88%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9-%D1%88%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9-%D0%B2%D1%96%D0%BA%D1%82%D0%BE%D1%80-%D0%BC%D0%BE/)
+- [WikiSpiv · Скриня, vinyl tracks and recording credits](https://www.wikispiv.com/wiki/Album:Skrynia_(Viktor_Morozov))
+- [Українська естрада · Скриня LP transfer](https://www.youtube.com/watch?v=A5cYrh1Y_Bc)
+- [Ukrainian Catholic University · Analysis of sung poetry](https://er.ucu.edu.ua/server/api/core/bitstreams/5b43e5e4-0f2b-491e-b8db-46d4cde7c0d2/content#page=44)
+
+---
+
+### 62. Altın Gün — Aşk
+
+![Обкладинка: Altın Gün — Aşk](https://rockers.de/wp-content/uploads/2023/04/Altin-Guen-Ask-LP-Vinyl-1.jpg)
+
+**Discogs:** [https://www.discogs.com/release/26595347](https://www.discogs.com/release/26595347)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/3021632)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** Mar 31, 2023
+- **Країна/ринок:** Europe
+- **Жанр / стиль:** Funk, Disco, Folk, Psychedelic, Anatolian Rock
+- **Формат:** Vinyl, LP, Album
+- **Лейбл і каталожний номер:** Glitterbeat – GBLP 138
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** crossroads
+
+#### Коли створено оригінальний матеріал: 2023
+
+На Aşk амстердамські Altın Gün знову грають разом у студії й записуються на стрічку. Електричний саз і жива ритм-секція поєднують анатолійські мелодії з психоделічним роком, а фінал альбому виходить на територію диско.
+
+#### Виконавець і його сцена
+
+Амстердамський гурт зібрав басист Яспер Верхюлст, який зацікавився анатолійським роком 1970-х під час поїздки до Стамбула. На Aşk голоси Мерве Дашдемір та Ердинча Еджевіта задають різний характер пісням, а електричний саз Еджевіта веде мелодію нарівні з гітарою й клавішними.
+
+#### Розширена історія
+
+Перші альбоми Altın Gün, On (2018) і Gece (2019), виросли з анатолійського фолк-року, тоді як домашні записи Yol і Âlem (2021) тяжіли до синтезаторного попу. На Aşk гурт узявся за деякі з тих самих мелодій знову. «Badi Sabah Olmadan», знайома з Âlem, тут починається дробом малого барабана і розгортається у стрімкий психоделічний рок.
+
+#### Як створювали запис і що було складним
+
+Музиканти розробляли аранжування разом у репетиційній кімнаті й повернулися до живого запису на магнітну стрічку. У вихідних даних зазначено Schenk Studio і Timmion Recording Studios, а зведення в Tone Boutique зробив Яспер Гелюк. У «Badi Sabah Olmadan» чути, як слайд-гітара Тейса Елзінги підхоплює фрази електричного саза.
+
+#### Як звучить жанр
+
+Альбом поєднує народні мелодії з піснями відомих авторів. Поруч із традиційною «Su Sızıyor» звучить «Leylim Ley» Зюльфю Ліванелі, а фолкова «Güzelliğin On Para Etmez» походить із репертуару Ашика Вейселя. Повторювані басові рисунки й синтезаторні тембри ведуть ці мелодії від психоделічного року до танцювальних аранжувань.
+
+#### Ключові треки / на що звернути увагу
+
+Після різкого старту «Badi Sabah Olmadan» послухайте «Rakıya Su Katamam» на початку другої сторони. Бас довго тримає один ритмічний рисунок, поки над ним розходяться гітара й клавішні. У фінальній «Doktor Civanım» пружний танцювальний ритм і короткі синтезаторні фрази завершують альбом зовсім іншим звуком.
+
+#### Візуальний та архівний контекст
+
+Європейський LP Glitterbeat GBLP 138 вийшов 31 березня 2023 року. Optimal Media GmbH виготовила лакер і відпресувала цю версію на чорному вінілі. На сторонах по п’ять треків, а друга відкривається «Rakıya Su Katamam».
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Badi Sabah Olmadan	4:43
+A2	Su Siziyor	4:04
+A3	Leylim Ley	4:14
+A4	Dere Geliyor	3:46
+A5	Çit Çit Çedene	4:05
+B1	Rakiya Su Katamam	3:40
+B2	Canim Oy	3:23
+B3	Kalk Gidelim	4:32
+B4	Güzelliğin On Para Etmez	3:46
+B5	Doktor Civanim	3:55
+```
+
+#### English summary
+
+On Aşk, Amsterdam’s Altın Gün get back in the same room and record to tape. Electric saz and live percussion bring Anatolian melodies into psychedelic rock, with a final turn toward disco.
+
+#### English — artist
+
+Bassist Jasper Verhulst put the Amsterdam band together after discovering 1970s Anatolian rock on a trip to Istanbul. On Aşk, Merve Daşdemir and Erdinç Ecevit bring distinct voices to the songs, and Ecevit’s electric saz carries the melody alongside the guitar and keyboards.
+
+#### English — history
+
+The band’s early records On (2018) and Gece (2019) grew out of Anatolian folk-rock, while the home-recorded Yol and Âlem (2021) leaned into synth-pop. Aşk revisits some of that material. The new take on Âlem’s “Badi Sabah Olmadan” opens with a snare roll and takes off into fast-moving psychedelic rock.
+
+#### English — making
+
+The musicians worked out arrangements together in a rehearsal room and returned to recording live to tape. The credits list Schenk Studio and Timmion Recording Studios, with Jasper Geluk mixing the record at Tone Boutique. On the opener, you can hear Thijs Elzinga’s slide guitar answer the electric saz.
+
+#### English — genre
+
+The repertoire puts folk standards alongside songs by named writers. The traditional “Su Sızıyor” shares side A with Zülfü Livaneli’s “Leylim Ley”, and the lilting “Güzelliğin On Para Etmez” comes from Aşık Veysel. Repeating bass figures and synth textures carry those melodies through psychedelic rock and into dance music.
+
+#### English — listening
+
+After the sharp entrance of “Badi Sabah Olmadan”, try “Rakıya Su Katamam” at the start of side B. The bass keeps returning to the same figure as the guitar and keyboards spread out over it. The closing “Doktor Civanım” ends the album in a different register, with a brisk dance beat and short, curling synth phrases.
+
+#### English — edition
+
+Glitterbeat released this European LP, GBLP 138, on 31 March 2023. Optimal Media GmbH cut the lacquer and pressed this edition on black vinyl. There are five tracks on each side, with “Rakıya Su Katamam” opening side B.
+
+#### Джерела та подальше читання
+
+- [Discogs · Glitterbeat GBLP 138](https://www.discogs.com/release/26595347)
+- [Altın Gün · About](https://altingunband.com/about/)
+- [Altın Gün and ATO Records · Aşk](https://altingun.bandcamp.com/album/a-k)
+- [Glitterbeat · Release catalogue](https://glitterbeat.com/releases/)
+- [Dork · Credits and pressings](https://readdork.com/album/altin-gun-a-k)
+- [3345 Record Store · GBLP 138](https://3345.nl/products/altin-gun-ask-1)
+- [Bigoût Records · Black vinyl LP](https://www.bigoutrecords.com/produit/altin-gun-ask-vinyl-lp-black/)
+
+---
+
+### 63. Various — Staropražské Písničky
+
+![Обкладинка: Various — Staropražské Písničky](https://www.phono.cz/vimage/1000x1000/data/image/zbozi/various-artists-staroprazske-pisnicky.jpg)
+
+**Discogs:** [https://www.discogs.com/release/7460489](https://www.discogs.com/release/7460489)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/1104601)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1983
+- **Країна/ринок:** Czechoslovakia
+- **Жанр / стиль:** Folk, Cabaret
+- **Формат:** Vinyl, LP, Stereo
+- **Лейбл і каталожний номер:** Supraphon – 1113 3226
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** close-voices
+
+#### Коли створено оригінальний матеріал: 1983
+
+Шістнадцять пісень зі старих празьких кабаре й танцювальних залів у записах 1983 року. У цих куплетах легко впізнати місто за назвами районів, шинків і навіть трамваєм.
+
+#### Виконавець і його сцена
+
+Ладіслава Коздеркова та Їржі Брудер відкривають платівку разом із хором Павела Кюна. Далі склад міняється від пісні до пісні. Йозеф Дворжак співає «Libeňský plynojem», а Франтішек і Павліна Філіповські зустрічаються в «Od čtyř do sedmi».
+
+#### Розширена історія
+
+В оригінальному коментарі Ярослав Навратіл згадує, як Йозеф Шваб-Малостранський продавав друковані куплети зі своєї книгарні на Малій Страні. Інший автор із платівки, Йозеф Валтнер, 1911 року відкрив кабаре Montmartre на вулиці Ржетезова. У таких залах пісні підхоплювала публіка, а деякі з них, як «Má roztomilá Baruško», з часом увійшли до народного репертуару.
+
+#### Як створювали запис і що було складним
+
+Богуміл Лепіч аранжував пісні й керував студійним оркестром. За даними Supraphon, «Točte se, pardálové» записували в Театрі Сметани, а «Já mám tramway novou» — у празькому Mozarteum. Обидва записи завершили 11 лютого 1983 року.
+
+#### Як звучить жанр
+
+Збірка поєднує міський фольклор, кабаретні куплети й танцювальні пісні. У «Já mám tramway novou» Шваб-Малостранський поклав новий текст на чеську народну мелодію. «Majzl polka» дає інший приклад того, як танцювальна форма вміщує жартівливий текст, який легко підхопити.
+
+#### Ключові треки / на що звернути увагу
+
+Почніть із «Točte se, pardálové», де двоє солістів співають разом із хором, і порівняйте її із сольною «Majzl polka» Коздеркової наприкінці тієї ж сторони. На другій стороні назви «Pod Libeňským mostem» і «Na Marjánce» ведуть від Лібеньського мосту до танців у Бржевнові.
+
+#### Візуальний та архівний контекст
+
+Supraphon видав цю чехословацьку збірку 1983 року під номером 1113 3226. На кожній стороні по вісім пісень. «Majzl polka» завершує першу сторону, а «Pod Libeňským mostem» відкриває другу.
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Jiří Bruder, Ladislava Kozderková A Sbor Pavla Kühna — Točte Se, Pardálové	2:50
+A2	Josef Zíma, Ladislava Kozderková A Sbor Pavla Kühna — U Zvonu Je Candrbál	3:10
+A3	Josef Dvořák — Libeňský Plynojem	1:37
+A4	Josef Zíma A Sbor Pavla Kühna — Nalej Mi, Šenkýřko, Nalej	2:24
+A5	František Filipovský, Pavlína Filipovská A Sbor Pavla Kühna — Od Čtyř Do Sedmi	2:22
+A6	Josef Zíma A Svatava Černá — Letěli Holuby	2:08
+A7	Jiří Bruder A Sbor Pavla Kühna — K Šusterovům Do Karlína	3:56
+A8	Ladislava Kozderková — Majzl Polka	3:16
+B1	Svatava Černá, Alena Rychetská A Sbor Pavla Kühna — Pod Libeňským Mostem	2:26
+B2	František Filipovský A Sbor Pavla Kühna — Má Roztomilá Baruško	2:54
+B3	Jiří Bruder A Sbor Pavla Kühna — Otevři, Šenkýři, Okenice	2:14
+B4	František Filipovský — Já Mám Tramway Novou	2:02
+B5	Josef Zíma A Sbor Pavla Kühna — Dědeček, Co Si Bral Babičku	3:45
+B6	Ladislava Kozderková A Sbor Pavla Kühna — Pražská Frajerka	2:31
+B7	Josef Dvořák — Tydlitát	3:27
+B8	Josef Zíma A Sbor Pavla Kühna — Na Marjánce	1:59
+```
+
+#### English summary
+
+Sixteen songs from old Prague’s cabarets and dance halls in 1983 studio recordings. Neighbourhoods, taverns and even a tram give these comic songs their unmistakably Prague setting.
+
+#### English — artist
+
+Ladislava Kozderková and Jiří Bruder open the record with Pavel Kühn’s choir. The vocal cast changes from song to song. Josef Dvořák sings ‘Libeňský plynojem’, while František and Pavlína Filipovský appear together on ‘Od čtyř do sedmi’.
+
+#### English — history
+
+In his original sleeve notes, Jaroslav Navrátil recalls Josef Šváb-Malostranský selling printed songs from his bookshop in Malá Strana. Another writer on the record, Josef Waltner, opened the Montmartre cabaret on Řetězová Street in 1911. Audiences in halls like these sang along, and some numbers, including ‘Má roztomilá Baruško’, eventually passed into the folk repertoire.
+
+#### English — making
+
+Bohumil Lepič arranged the songs and conducted the studio orchestra. Supraphon’s track credits place ‘Točte se, pardálové’ at the Smetana Theatre and ‘Já mám tramway novou’ at Prague’s Mozarteum. The label dates the completion of both recordings to 11 February 1983.
+
+#### English — genre
+
+The collection brings together urban folk song, cabaret couplets and dance music. For ‘Já mám tramway novou’, Šváb-Malostranský put new words to a Czech folk tune. ‘Majzl polka’ is another example of a dance form carrying a comic text that an audience could readily pick up.
+
+#### English — listening
+
+Start with ‘Točte se, pardálové’, where two soloists sing with the choir, and compare it with Kozderková on her own in ‘Majzl polka’ at the end of the same side. On side two, the titles ‘Pod Libeňským mostem’ and ‘Na Marjánce’ take you from the Libeň Bridge to a dance in Břevnov.
+
+#### English — edition
+
+Supraphon issued this Czechoslovak compilation in 1983 under catalogue number 1113 3226. There are eight songs on each side. ‘Majzl polka’ closes side one, and ‘Pod Libeňským mostem’ opens side two.
+
+#### Джерела та подальше читання
+
+- [Discogs · Supraphon 1113 3226](https://www.discogs.com/release/7460489)
+- [Supraphon · Original sleeve notes by Jaroslav Navrátil](https://www.supraphonline.cz/album/236510-staroprazske-pisnicky)
+- [Supraphon · Točte se, pardálové and Smetana Theatre credits](https://www.supraphonline.cz/album/236510-staroprazske-pisnicky?trackId=2813118)
+- [Supraphon · Já mám tramway novou and Mozarteum credits](https://www.supraphonline.cz/album/236510-staroprazske-pisnicky?trackId=2813129)
+- [Czech Theatre Encyclopedia · Cabaret Montmartre](https://encyklopedie.idu.cz/index.php?Itemid=281&id=3842%3Amontmartre-2&lang=cs&option=com_content&view=article)
+- [Gramodesky · 1983 pressing and LP track positions](https://www.gramodesky.cz/album/various-staroprazske-pisnicky-1983-124267)
+
+---
+
+### 64. Marta Kubišová A Bratři Ebenové — Adventní Písně A Koledy
+
+![Обкладинка: Marta Kubišová A Bratři Ebenové — Adventní Písně A Koledy](https://www.phono.cz/vimage/1000x1000/data/image/zbozi/marta-kubisova-a-bratri-ebenove-adventni-pisne-a-koledy.jpg)
+
+**Discogs:** [https://www.discogs.com/release/6766666](https://www.discogs.com/release/6766666)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/1387159)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1990
+- **Країна/ринок:** Czechoslovakia
+- **Жанр / стиль:** Folk, Vocal, Holiday
+- **Формат:** Vinyl, LP, Album
+- **Лейбл і каталожний номер:** Supraphon – 11 1279-1 311
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** winter
+
+#### Коли створено оригінальний матеріал: 1990
+
+Один із перших записів Марти Кубішової після повернення до студії. Брати Ебени поєднали чеські адвентові пісні й колядки з камерним супроводом і чоловічим хором Schola Gregoriana Pragensis.
+
+#### Виконавець і його сцена
+
+У 1960-х Марта Кубішова співала в тріо Golden Kids із Геленою Вондрачковою та Вацлавом Нецкаржем. Марек, Давід і Криштоф Ебени дебютували як тріо 1984 року з альбомом «Malé písně do tmy». Давід також заснував Schola Gregoriana Pragensis, чоловічий ансамбль, який співає на цій платівці.
+
+#### Розширена історія
+
+У 1970 році комуністична влада заборонила Кубішовій виступати, а в роки вимушеної перерви вона стала підписанткою й речницею «Хартії 77». Співачка повернулася до студії після Оксамитової революції 1989 року. Спільну платівку з Ебенами видали вже наступного року.
+
+#### Як створювали запис і що було складним
+
+Запис завершили 17 вересня 1990 року в студії Dandy. Музику писав Марек Ебен, а з аранжуванням допомагали Давід і Криштоф. Серед запрошених музикантів були цимбаліст Далібор Штрунц, Інгеборг Жадна з віолончеллю й віолою да гамба та Петр Гапка з колісною лірою.
+
+#### Як звучить жанр
+
+Це камерна різдвяна програма, у якій чеська пісенна традиція зустрічається з церковним співом. Посилання на Євангелія від Луки й Матвія допомагають простежити драматургію платівки від Благовіщення до народження Христа й появи волхвів.
+
+#### Ключові треки / на що звернути увагу
+
+Перші дві пісні, «Panno blahoslavená» та «Z nebe posel vychází», відсилають до тих самих віршів про Благовіщення. Послухайте їх поспіль, щоб почути, як змінюється інтонація однієї сцени. На початку другої сторони «Ježíš náš spasitel» тримається на повторюваній ритмічній фігурі, крізь яку виразно проступає чеська декламація.
+
+#### Візуальний та архівний контекст
+
+Цей чехословацький LP вийшов на Supraphon у 1990 році під номером 11 1279-1 311. Вісім пісень першої сторони завершуються «Veselými hlasy», а сім пісень другої — «Nastal nám den veselý». Саме цю програму Supraphon згодом відтворив у цифровому виданні з треклістом оригінальної платівки.
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Panno Blahoslavená	2:40
+A2	Z Nebe Posel Vychází	2:25
+A3	Byla Cesta Ušlapaná	3:15
+A4	Velebí Má Duše	1:30
+A5	Ó Narození Předivné	2:18
+A6	Šla Maria Do Ráje	3:43
+A7	Syn Boží Se Nám Narodil	3:00
+A8	Veselými Hlasy	1:35
+B1	Ježíš Náš Spasitel	2:47
+B2	V Půlnoční Hodinu	2:55
+B3	Poslouchejte Křesťané	2:10
+B4	Prorokovali Proroci	3:40
+B5	Chvalme Boha Vesele	1:45
+B6	Narodil Se Syn Boží	3:22
+B7	Nastal Nám Den Veselý	2:08
+```
+
+#### English summary
+
+One of Marta Kubišová’s early recordings after her return to the studio. The Eben brothers bring together Czech Advent songs and carols, chamber accompaniment and the male voices of Schola Gregoriana Pragensis.
+
+#### English — artist
+
+In the 1960s, Marta Kubišová sang in Golden Kids with Helena Vondráčková and Václav Neckář. By 1990, Marek, David and Kryštof Eben had already released their debut as a trio, Malé písně do tmy (1984). David also founded Schola Gregoriana Pragensis, the male vocal ensemble heard on this record.
+
+#### English — history
+
+The communist authorities banned Kubišová from performing in 1970. During the interruption she became a signatory and spokesperson for Charter 77. She returned to the studio after the Velvet Revolution of 1989, and the album with the Ebens came out the following year.
+
+#### English — making
+
+The recording was completed at Dandy Studio on 17 September 1990. Marek Eben wrote the music, with David and Kryštof helping shape the arrangements. Guests included Dalibor Štrunc on cimbalom, Ingeborg Žádná on cello and viola da gamba, and Petr Hapka on hurdy-gurdy.
+
+#### English — genre
+
+Czech song and church singing meet in a chamber-scale Christmas programme. The references to the Gospels of Luke and Matthew trace the record’s progression from the Annunciation to Christ’s birth and the arrival of the Magi.
+
+#### English — listening
+
+The first two songs, ‘Panno blahoslavená’ and ‘Z nebe posel vychází’, point to the same verses about the Annunciation. Play them together to hear the change in tone between two treatments of the same scene. At the start of side two, ‘Ježíš náš spasitel’ uses a recurring rhythm that still gives the stresses of the Czech words room to tell the story.
+
+#### English — edition
+
+Supraphon released this Czechoslovak LP in 1990 as 11 1279-1 311. Side one ends with ‘Veselými hlasy’, the eighth song, and side two ends with ‘Nastal nám den veselý’, the seventh on that side. Supraphon later used the same fifteen-track programme for a digital edition explicitly based on the original LP.
+
+#### Джерела та подальше читання
+
+- [Discogs · Supraphon 11 1279-1 311](https://www.discogs.com/release/6766666)
+- [Supraphon · Album notes and original LP sequence](https://www.supraphonline.cz/album/849540-adventni-pisne-a-koledy/hi-res)
+- [Supraphon · Studio date and performance credits](https://www.supraphonline.cz/album/715092-adventni-pisne-a-koledy/lp?trackId=6558534)
+- [Supraphon · Marta Kubišová](https://www.supraphonline.cz/umelec/52-marta-kubisova?profile=1)
+- [Bratři Ebenové · Band biography](https://www.bratriebenove.cz/index.php?page=biografie)
+- [Schola Gregoriana Pragensis · Ensemble history](https://www.gregoriana.cz/cs)
+- [Marcel Pastirčák · Contemporary reception and arrangement analysis](https://theses.cz/id/m0046h/DISERTACE_Pastircak.pdf#page=349)
+- [Phono · Original LP sides and catalogue number](https://www.phono.cz/en/christmas-vinyl-records-lps/marta-kubisova-a-bratri-ebenove-adventni-pisne-a-koledy)
+
+---
+
+### 65. Count Basie — Count Basie
+
+![Обкладинка: Count Basie — Count Basie](https://antikchimera.cz/wp-content/uploads/2024/02/count-basie-lp-deska-ifr-ufz.jpg)
+
+**Discogs:** [https://www.discogs.com/release/2754465](https://www.discogs.com/release/2754465)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/991738)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1978
+- **Країна/ринок:** Czechoslovakia
+- **Жанр / стиль:** Jazz, Big Band, Swing
+- **Формат:** Vinyl, LP, Compilation, Repress
+- **Лейбл і каталожний номер:** Supraphon – 1 15 2308 / Polydor – 1 15 2308
+- **Моя оцінка:** 5 / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** swing
+
+#### Коли створено оригінальний матеріал: 1962–1965
+
+Празька збірка Supraphon 1978 року зводить на одному LP три програми оркестру Каунта Бейсі, записані для Verve в 1962–1965 роках. Бігбенд грає музику Біллі Баєрса й Ніла Гефті та береться за «Watermelon Man» Гербі Генкока.
+
+#### Виконавець і його сцена
+
+Каунт Бейсі сформував свій перший знаменитий оркестр у Канзас-Сіті. На початку 1950-х він знову зібрав бігбенд, який дістав назву New Testament Band. На цих записах музиканти тримають пульс навколо коротких фортепіанних реплік Бейсі, а гітара Фредді Ґріна підтримує рух навіть у паузах між фразами духових.
+
+#### Розширена історія
+
+Станіслав Тітцл уклав добірку з трьох програм Verve: Basie Land, Basie Picks the Winners і On My Way & Shoutin’ Again! Порядок на LP веде від Біллі Баєрса через популярні пісні до музики Ніла Гефті, записаної раніше за інші композиції збірки.
+
+#### Як створювали запис і що було складним
+
+Чотири початкові номери походять із сесій Basie Land у Нью-Йорку. Середина збірки переносить оркестр до Лос-Анджелеса січня 1965 року, а завершальний блок повертає до нью-йоркських сесій листопада 1962-го з Нілом Гефті. У тому складі за контрабасом був Бадді Кетлетт, за ударними — Сонні Пейн.
+
+#### Як звучить жанр
+
+Бейсі тримається бігбендового свінгу навіть там, де репертуар тягнеться в інший бік. У «Watermelon Man» джазова тема Гербі Генкока переходить від невеликого ансамблю оригіналу до оркестрових секцій. Поряд опиняються «My Kind of Town» із кіно та «I’m Walkin’», відома за записом Фетса Доміно.
+
+#### Ключові треки / на що звернути увагу
+
+Зіставте «Basie Land» і «Instant Blues» на початку першого боку. У першій короткі фрази духових штовхають музику вперед, а в другій спокійніший темп дає їм час розгорнутися. На другому боці «I’m Shoutin’ Again» повертає відчуття невпинного руху ще до вступу наступного номера.
+
+#### Візуальний та архівний контекст
+
+Supraphon видав цю стереозбірку 1978 року в Празі за ліцензією Polydor International. Номер на обкладинці — 1 15 2308 ZD. Чеські назви поруч з англійськими зберігають початкове оформлення видання, зокрема «Země Basieho» для «Basie Land».
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Země Basieho = Basie Land	2:15
+A2	Blues Této Chvíle = Instant Blues	4:50
+A3	Řeč Chátry = Rabble Rouser	3:05
+A4	Sassy	3:20
+A5	Prodavač Melounů = Watermelon Man	3:10
+A6	Město Podle Mého Gusta = My Kind Of Town	2:40
+A7	Jdu Si = I'am Walkin'	3:35
+B1	Ptačí Nářečí = Oh, Lonesome Me	3:00
+B2	Kus Pro Johnnyho = Jump For Johnny	3:15
+B3	A Není To Tak? = Ain't That Right	2:50
+B4	Znovu Spolu = Together Again	2:40
+B5	Už Zase Křičím = I'm Shoutin' Again	3:45
+B6	Okouzlen Šanghají = Shanghaied	3:30
+B7	E D = Eee Dee	3:00
+```
+
+#### English summary
+
+Supraphon’s 1978 Prague compilation draws on three Verve programs recorded by Count Basie and his orchestra in 1962–65. The big band plays music by Billy Byers and Neal Hefti and takes on Herbie Hancock’s “Watermelon Man.”
+
+#### English — artist
+
+Count Basie formed his first celebrated orchestra in Kansas City. In the early 1950s he rebuilt the big band, subsequently known as the New Testament Band. On these recordings the players keep a steady pulse around Basie’s short piano phrases, with Freddie Green’s guitar carrying the beat through the gaps in the horns.
+
+#### English — history
+
+Stanislav Titzl compiled the record from three Verve programs, Basie Land, Basie Picks the Winners and On My Way & Shoutin’ Again! The sequence moves from Billy Byers through popular songs and then back in time to the Neal Hefti sessions.
+
+#### English — making
+
+The opening four numbers come from the New York sessions for Basie Land. The middle of the compilation takes the orchestra to Los Angeles in January 1965, and the final stretch returns to the November 1962 New York sessions with Neal Hefti. Buddy Catlett played bass on those dates and Sonny Payne played drums.
+
+#### English — genre
+
+Basie keeps the big-band swing feel even when he reaches into other repertoires. “Watermelon Man” moves Herbie Hancock’s tune from the small group of the original recording into the sections of a full orchestra. Alongside it are the film song “My Kind of Town” and “I’m Walkin’,” familiar from Fats Domino’s recording.
+
+#### English — listening
+
+Compare “Basie Land” and “Instant Blues” at the start of side A. The short horn figures of the opener push the music along, while the more relaxed pace of “Instant Blues” lets them stretch out. On side B, “I’m Shoutin’ Again” brings back the feeling of forward motion.
+
+#### English — edition
+
+Supraphon issued this stereo compilation in Prague in 1978 under license from Polydor International. The sleeve number is 1 15 2308 ZD. The original layout gives Czech titles alongside the English ones, including “Země Basieho” for “Basie Land.”
+
+#### Джерела та подальше читання
+
+- [Discogs · Supraphon 1 15 2308](https://www.discogs.com/release/2754465)
+- [Swiss JazzOrama · LP, personnel and track list](https://www.jazzdaten.ch/de/album.php?Album=101293)
+- [Antikvariát Chiméra · Supraphon sleeve and license](https://antikchimera.cz/produkt/count-basie/)
+- [Count Basie at Rutgers · Discography](https://countbasie.rutgers.edu/discography/)
+- [National Endowment for the Arts · Count Basie](https://www.arts.gov/honors/jazz/william-count-basie)
+- [Verve session discography · 1962 New York sessions](https://www.jazzdisco.org/verve-records/discography-1962/)
+- [Supraphon sleeve credits and Czech track titles](https://skameikin.blogspot.com/2020/02/count-basie-count-basie-1978.html)
+
+---
+
+### 66. Jakub Jan Ryba · Czech Philharmonic Chorus and Orchestra, Lubomír Mátl — Česká Mše Vánoční = Czech Christmas Mass
+
+![Обкладинка: Jakub Jan Ryba · Czech Philharmonic Chorus and Orchestra, Lubomír Mátl — Česká Mše Vánoční = Czech Christmas Mass](https://www.lpcd.de/18/L4529_01.jpg)
+
+**Discogs:** [https://www.discogs.com/release/11019307](https://www.discogs.com/release/11019307)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/344420)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1983
+- **Країна/ринок:** Czechoslovakia
+- **Жанр / стиль:** Classical, Holiday
+- **Формат:** Vinyl, LP, Reissue
+- **Лейбл і каталожний номер:** Supraphon – 1112 3144
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** winter
+
+#### Коли створено оригінальний матеріал: 1796 · запис 1982
+
+Чеська різдвяна меса Якуба Яна Риби 1796 року в записі Любоміра Матла з Чеською філармонією. Історію пастухів, які вирушають до Вифлеєма, розповідають чотири солісти, хор, орган і оркестр.
+
+#### Виконавець і його сцена
+
+Якуб Ян Риба був композитором і сільським учителем, який працював у Рожміталі-под-Тршемшінем. Він написав і музику, і чеський текст меси. У цьому записі Любомір Матл, тодішній керівник Празького філармонічного хору, диригує хором і Чеською філармонією.
+
+#### Розширена історія
+
+Риба написав месу 1796 року для церкви в Рожміталі. Вона поширилася чеськими землями в рукописних копіях, на яких ґрунтуються сучасні видання партитури. Твір увійшов до чеської різдвяної традиції, і Чеська філармонія неодноразово поверталася до нього у своїх святкових програмах.
+
+#### Як створювали запис і що було складним
+
+Supraphon записав це виконання 5–9 квітня 1982 року у студії празького Рудольфінуму, тоді відомого як Дім митців. Солісти — Дагмар Машкова (сопрано), Гана Єдлічкова (альт), Йозеф Осладіл (тенор) і Вратіслав Вініцький (бас). На органі грає Ярослав Тврзський. За музичну режисуру відповідав Ярослав Крчек, за звук — Вацлав Роубал.
+
+#### Як звучить жанр
+
+Це пасторальна меса доби класицизму. Назви частин зберігають літургійну форму, а чеський текст розгортає різдвяну оповідь про пастухів. Уже в Kyrie звертання «Hej, mistře!» звучить як репліка живого діалогу.
+
+#### Ключові треки / на що звернути увагу
+
+На початку Kyrie орган і щипки струнних готують діалог двох пастухів, яких співають тенор і бас. Послухайте, як їхні голоси сходяться в дуеті. Між сторонами змінюється сцена. Після заклику поспішати до Вифлеєма в Credo настає Offertorium, де пастухи вже готуються вклонитися біля ясел.
+
+#### Візуальний та архівний контекст
+
+Чехословацьке видання Supraphon 1983 року має каталожний номер 1112 3144. На першій стороні чотири частини від Kyrie до Credo. На другій — п’ять, від Offertorium до завершального Communio.
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Kyrie	5:45
+A2	Gloria	5:40
+A3	Graduale	3:18
+A4	Credo	6:05
+B5	Offertorium	7:28
+B6	Sanctus	2:03
+B7	Benedictus	3:36
+B8	Agnus Dei	3:26
+B9	Communio	2:46
+```
+
+#### English summary
+
+Jakub Jan Ryba’s 1796 Czech Christmas Mass in Lubomír Mátl’s recording with the Czech Philharmonic. Four soloists, choir, organ and orchestra tell the story of shepherds setting out for Bethlehem.
+
+#### Original material in English
+
+1796 · recorded 1982
+
+#### English — artist
+
+Jakub Jan Ryba was a composer and village schoolmaster who worked in Rožmitál pod Třemšínem. He wrote both the music and the Czech words of the Mass. On this recording, Lubomír Mátl, then head of the Prague Philharmonic Choir, conducts the choir and the Czech Philharmonic.
+
+#### English — history
+
+Ryba composed the Mass in 1796 for the church in Rožmitál. Handwritten copies spread through the Czech lands and form the basis of modern score editions. The work became a Czech Christmas tradition, and the Czech Philharmonic has returned to it repeatedly in its holiday programmes.
+
+#### English — making
+
+Supraphon recorded this performance from 5 to 9 April 1982 in its studio at Prague’s Rudolfinum, then known as the House of Artists. The soloists are Dagmar Mašková (soprano), Hana Jedličková (alto), Josef Osladil (tenor) and Vratislav Vinický (bass). Jaroslav Tvrzský plays organ. Jaroslav Krček directed the recording, and Václav Roubal engineered it.
+
+#### English — genre
+
+This is a Classical-era pastoral mass. The movement headings follow liturgical form while the Czech words tell the Christmas story through the shepherds. The opening call of ‘Hej, mistře!’ in the Kyrie already sounds like the first line of a conversation.
+
+#### English — listening
+
+At the start of the Kyrie, organ and plucked strings set up the shepherds’ conversation. Listen for the tenor and bass coming together in a duet. After the call to hurry to Bethlehem in the Credo, turn the record over for the Offertorium, where the shepherds prepare to kneel at the manger.
+
+#### English — edition
+
+The 1983 Czechoslovak Supraphon LP bears catalogue number 1112 3144. Side one has four movements, from the Kyrie through the Credo. Side two has five, from the Offertorium to the closing Communio.
+
+#### Джерела та подальше читання
+
+- [Discogs · Supraphon 1112 3144](https://www.discogs.com/release/11019307)
+- [Supraphon · Lubomír Mátl recording and soloist credits](https://www.supraphonline.cz/album/2564-ryba-ceska-mse-vanocni)
+- [Czech Philharmonic · Notes on Ryba’s Christmas Mass](https://www.ceskafilharmonie.cz/en/event/27398-czech-philharmonic-christmas-concert/)
+- [Prague Philharmonic Choir · Choir history](https://prazskyfilharmonickysbor.cz/historie-sboru/)
+- [Bärenreiter Praha · Score history and movement list](https://nase-noty.cz/ceska-mse-vanocni)
+- [Muzeum hudby Tábor · LP sides and production credits](https://www.muzeum-hudby.cz/vinyl-detail/jakub-jan-ryba-czech-philharmonic-chorus-and-orchestra-lubomir-matl-6/)
+- [Czech Television · Czech libretto and voice parts](https://decko.ceskatelevize.cz/cms/porad-ceska-mse-vanocni-data/docs/text_rybovky.pdf)
+
+---
+
+### 67. The Shorts — Comment Ça Va
+
+![Обкладинка: The Shorts — Comment Ça Va](https://images-1.cdn.hhv.de/items/images/generated/1000x1000/01108/1108269/1-the-shorts-comment-ca-va.webp)
+
+**Discogs:** [https://www.discogs.com/release/13289122](https://www.discogs.com/release/13289122)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/255667)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1984
+- **Країна/ринок:** Bulgaria
+- **Жанр / стиль:** Chanson, Europop, Schlager
+- **Формат:** Vinyl, LP, Album, Stereo
+- **Лейбл і каталожний номер:** Балкантон – ВТА 11392
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** neon
+
+#### Коли створено оригінальний матеріал: 1983
+
+Французький приспів «Comment Ça Va» зробив нідерландський підлітковий квартет The Shorts відомим за межами країни. Однойменний альбом вийшов 1983 року, а болгарська платівка «Балкантона» зберегла його одинадцять пісень із російськими перекладами назв на етикетках.
+
+#### Виконавець і його сцена
+
+Едді й Денні де Гери познайомилися з чотирма юними музикантами на конкурсі талантів 1977 року. Ганс ван Вонделен співав і грав на гітарі, Ерік де Вілдт — на клавішних, Ганс Стоккерманс — на басі, Пітер Везенбек — на барабанах. Перш ніж назватися The Shorts, вони виступали як De Bliksemafleiders.
+
+#### Розширена історія
+
+Сингл «Don’t Wanna Do It» 1981 року не потрапив до нідерландського Top 40. Із «Comment Ça Va» допомогли піратські радіостанції, які ставили пісню ще до того, як її взяло в ротацію суспільне радіо. У червні 1983-го сингл очолив нідерландський Top 40, і того ж року вийшов однойменний альбом.
+
+#### Як створювали запис і що було складним
+
+Едді де Гер спершу написав «Comment Ça Va» англійською. EMI погодилася видати пісню в нідерландській версії, яку підготував і спродюсував Джек де Нейс. Її записали в Stone Sound у Розендалі, зберігши французькі фрази, на яких тримається приспів.
+
+#### Як звучить жанр
+
+У заголовному треку поєдналися ранній європоп і легка естрадна мелодика. Короткі фрази клавішних та рівний танцювальний біт залишають досить місця для багатоголосого приспіву. «Je Suis, Tu Es» знову робить французьку фразу опорою мелодії, а в «Springtime» і «Annabelle» чути м’якший бік гурту.
+
+#### Ключові треки / на що звернути увагу
+
+У «Comment Ça Va» послухайте, як голос переходить від майже розмовного куплету до приспіву, який підхоплює весь гурт. Перша сторона закінчується розлогішою «I’m A Musician», а після перевертання платівки «Je Suis, Tu Es» повертає до короткої форми синглу.
+
+#### Візуальний та архівний контекст
+
+Цей болгарський LP випустив «Балкантон» 1984 року під номером ВТА 11392. На першій стороні шість пісень, на другій — п’ять. Етикетки подають російські переклади назв, зокрема «Как дела» для «Comment Ça Va» і «Я музыкант» для «I’m A Musician».
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Comment Ça Va = Как Дела	3:30
+A2	One Pair = Партнеры	3:24
+A3	Een Beetje Vuur = Дай Закурить	3:41
+A4	Ik Zing = Пою	3:55
+A5	Springtime = Весна	2:37
+A6	I'm A Musician = Я Музыкант	4:42
+B1	Je Suis, Tu Es = Я, Ты	3:35
+B2	Subway Love = Любимая Из Метро	4:15
+B3	I'm Saving = Храню Любовь Для Тебя	3:25
+B4	Annabelle = Анабел	3:46
+B5	Goodbye, Don't Cry = До Свиданья, Не Плачь	4:21
+```
+
+#### English summary
+
+The French refrain of “Comment Ça Va” carried Dutch teenage quartet The Shorts beyond their home market. Their 1983 album reached Bulgaria on Balkanton the following year, with Russian translations of the eleven song titles on the labels.
+
+#### English — artist
+
+Eddy and Danny de Heer met the four young musicians at a talent contest in 1977. Hans van Vondelen sang and played guitar, Erik de Wildt played keyboards, Hans Stokkermans played bass, and Peter Wezenbeek played drums. They started out as De Bliksemafleiders before taking the name The Shorts.
+
+#### English — history
+
+The group’s 1981 single “Don’t Wanna Do It” missed the Dutch Top 40. Pirate stations picked up “Comment Ça Va” before Dutch public radio put it into rotation. The single reached No. 1 on the Dutch Top 40 in June 1983, and the album of the same name appeared that year.
+
+#### English — making
+
+Eddy de Heer first wrote “Comment Ça Va” in English. EMI agreed to issue a Dutch-language version, which Jack de Nijs adapted and produced. It was recorded at Stone Sound in Roosendaal, with the French phrases still at the heart of the refrain.
+
+#### English — genre
+
+The title track blends early-1980s Europop with the light melodic touch of a schlager single. Short keyboard figures and a steady dance beat leave room for the voices to join in the refrain. “Je Suis, Tu Es” builds another tune around a French phrase, while “Springtime” and “Annabelle” give the record a softer turn.
+
+#### English — listening
+
+In “Comment Ça Va”, hear how the lead voice moves from an almost conversational verse to a chorus the rest of the group can pick up. The longer “I’m A Musician” closes side A, and the flip to “Je Suis, Tu Es” brings the album back to the compact shape of a single.
+
+#### English — edition
+
+Balkanton released this Bulgarian LP in 1984 as ВТА 11392. There are six songs on side A and five on side B. The labels give Russian translations of the titles, such as “Как дела” for “Comment Ça Va” and “Я музыкант” for “I’m A Musician”.
+
+#### Джерела та подальше читання
+
+- [Discogs · Балкантон ВТА 11392](https://www.discogs.com/release/13289122)
+- [Nederlandse Top 40 · The Shorts reach No. 1](https://www.top40.nl/overig-nieuws-top-40-classic-the-shorts-verbazen-op-nummer-1)
+- [TopPop · Comment Ça Va broadcast and production notes](https://www.youtube.com/watch?v=ZHDt9fKFfOY)
+- [Universal Music · Comment Ça Va](https://www.youtube.com/watch?v=I7vBCQ0Mu1Q)
+- [HHV · Balkanton 1984 pressing and scans](https://www.hhv.de/en-IL/records/item/archive/the-shorts-comment-ca-va-1108269)
+- [Austrian Charts · Original album track list](https://austriancharts.at/album/the-shorts/comment-ca-va-24)
+
+---
+
+### 68. Pete Lamm, The New York Rhythm Ensemble — A Tribute To Nat King Cole
+
+![Обкладинка: Pete Lamm, The New York Rhythm Ensemble — A Tribute To Nat King Cole](https://popmaster.pl/environment/cache/images/productGfx_63602_0_0/Pete-Lamm%2C-The-New-York-Rhythm-Ensemble-%E2%80%8E-A-Tribute-To-Nat-King-Cole-Summit-%E2%80%8E-ATL-4149.webp)
+
+**Discogs:** [https://www.discogs.com/release/9020930](https://www.discogs.com/release/9020930)
+**Оригінальний альбом / master:** [Discogs](https://www.discogs.com/master/0)
+
+#### Дані саме вашого примірника
+
+- **Рік і дата релізу:** 1965
+- **Країна/ринок:** UK
+- **Жанр / стиль:** Pop, Vocal
+- **Формат:** Vinyl, LP, Compilation, Mono
+- **Лейбл і каталожний номер:** Summit (3) – ATL 4149
+- **Моя оцінка:** — / 5
+- **Стан медіа / конверта:** — / —
+- **Полиця за настроєм:** after-hours
+
+#### Коли створено оригінальний матеріал: 1965
+
+Одинадцять пісень із репертуару Нета Кінґа Коула у виконанні Піта Ламма та The New York Rhythm Ensemble. Британський монофонічний LP Summit 1965 року починається з «Route 66» і завершується «Paper Moon».
+
+#### Виконавець і його сцена
+
+Піт Ламм і The New York Rhythm Ensemble вказані як виконавці цієї платівки. На обкладинці зображено Нета Кінґа Коула, якому присвячене видання. Коул здобув популярність як джазовий піаніст і лідер King Cole Trio, а згодом став одним із найвпізнаваніших голосів американської естради.
+
+#### Розширена історія
+
+Summit випустив збірку 1965 року, того самого року, коли помер Коул. Добірка охоплює пісні, пов’язані з різними етапами його кар’єри: «Sweet Lorraine» була в репертуарі тріо, а «Mona Lisa» стала попхітом 1950 року.
+
+#### Як створювали запис і що було складним
+
+На першому боці шість номерів, від «Route 66» до «Christmas Song», на другому п’ять, від «Mona Lisa» до «Paper Moon». Такий порядок ставить найвідомішу баладу на початок другого боку, а після неї дає місце менш очевидним для триб’юту пісням, зокрема «Can’t See for Looking» і «There Goes My Heart».
+
+#### Як звучить жанр
+
+У центрі добірки американська популярна пісня, тісно пов’язана з вокальним джазом. Дорожній стандарт «Route 66», кінобалада «Mona Lisa» та різдвяна пісня Мела Торме й Боба Веллса представляють три різні частини репертуару, який Коул зробив упізнаваним.
+
+#### Ключові треки / на що звернути увагу
+
+Почніть із «Route 66» і «Sweet Lorraine» на першому боці. Обидві пісні Коул записував зі своїм тріо, тож їх можна зіставити з версіями на цьому диску й почути, як змінюються акценти тієї самої мелодії. Після перевертання платівки зверніть увагу на перехід від «Mona Lisa» до «Can’t See for Looking».
+
+#### Візуальний та архівний контекст
+
+Summit ATL 4149 — британська монофонічна вінілова збірка 1965 року. Позначка «Monaural» стоїть у верхній смузі обкладинки поряд із логотипом Summit.
+
+#### Повний треклист конкретного пресингу
+
+```text
+A1	Route 66
+A2	Sweet Lorraine
+A3	That's My Girl
+A4	Red Sails In The Sunset
+A5	What Can I Say Dear?
+A6	Christmas Song
+B1	Mona Lisa
+B2	Can't See For Looking
+B3	There Goes My Heart
+B4	Darling Je Vous Aime Beaucoup
+B5	Paper Moon
+```
+
+#### English summary
+
+Pete Lamm and the New York Rhythm Ensemble revisit eleven songs from Nat King Cole’s repertoire. This 1965 British mono LP on Summit opens with “Route 66” and closes with “Paper Moon.”
+
+#### English — artist
+
+Pete Lamm and the New York Rhythm Ensemble are the credited performers. The portrait on the sleeve is of Nat King Cole, the subject of their tribute. Cole first made his name as a jazz pianist and leader of the King Cole Trio before becoming one of the most recognizable voices in American pop.
+
+#### English — history
+
+Summit issued the compilation in 1965, the year Cole died. The selection reaches across his career, from “Sweet Lorraine,” a staple of his trio, to “Mona Lisa,” a pop hit in 1950.
+
+#### English — making
+
+Six tracks run from “Route 66” to “Christmas Song” on side A, and five run from “Mona Lisa” to “Paper Moon” on side B. Giving that famous ballad the first slot after the flip makes room for less obvious tribute choices such as “Can’t See for Looking” and “There Goes My Heart” in the same stretch.
+
+#### English — genre
+
+The selections come from American popular song as it intersects with vocal jazz. The road song “Route 66,” the film ballad “Mona Lisa” and Mel Tormé and Bob Wells’s holiday standard represent three strands of the repertoire Cole made recognizable.
+
+#### English — listening
+
+Start with “Route 66” and “Sweet Lorraine” on side A. Cole recorded both with his trio, so his versions offer a point of comparison for how the same melodies are phrased here. After the flip, listen to the shift from “Mona Lisa” to “Can’t See for Looking.”
+
+#### English — edition
+
+Summit ATL 4149 is a 1965 British mono compilation LP. The top strip of the front sleeve carries the “Monaural” marking beside the Summit logo.
+
+#### Джерела та подальше читання
+
+- [Discogs · Summit ATL 4149](https://www.discogs.com/release/9020930)
+- [Popmaster · Summit ATL 4149 sleeve and track list](https://popmaster.pl/Pete-Lamm%2CThe-New-York-Rhythm-Ensemble-A-Tribute-To-Nat-King-Cole-Summit-ATL-4149)
+- [Nat King Cole · Official biography](https://natkingcole.com/pages/about)
+- [Rock & Roll Hall of Fame Library and Archives · The Nat King Cole Story](https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200003465)
+- [Library of Congress · The Christmas Song](https://www.loc.gov/static/programs/national-recording-preservation-board/documents/The-Christmas-Song_Torme.pdf)
+
+---

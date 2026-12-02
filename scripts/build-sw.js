@@ -1,8 +1,11 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { catalogueAssets } from './catalogue-assets.js';
 const files=await readdir('dist',{recursive:true,withFileTypes:true});
-const urls=files.filter(f=>f.isFile()&&f.name!=='sw.js').map(f=>'./' + `${f.parentPath}/${f.name}`.replace(/^dist\//,''));
-const hash=createHash('sha256');hash.update(await readFile('scripts/build-sw.js'));for(const url of urls)hash.update(await readFile('dist/'+url.replace(/^\.\//,'')));
+const paths=files.filter(f=>f.isFile()&&f.name!=='sw.js').map(f=>`${f.parentPath}/${f.name}`.replace(/^dist\//,''));
+const catalogue=catalogueAssets('dist');
+const urls=paths.map(path=>'./'+(catalogue[path]||path));
+const hash=createHash('sha256');hash.update(await readFile('scripts/build-sw.js'));for(const path of paths)hash.update(await readFile('dist/'+path));
 const version='warm-grooves-'+hash.digest('hex').slice(0,12);
 await writeFile('dist/sw.js',`const CACHE=${JSON.stringify(version)};
 const ASSETS=${JSON.stringify(['./',...urls])};

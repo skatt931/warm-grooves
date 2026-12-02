@@ -1,9 +1,16 @@
 async page => {
  const assert=(v,m)=>{if(!v)throw Error(m);};
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='warning')errors.push(m.text());});
+ const catalogue=await (await page.request.get('http://127.0.0.1:5173/collection.json')).json();
+ const startIndex=catalogue.findIndex(record=>record.id===773190);
+ await page.addInitScript(randomStart=>{
+  localStorage.setItem('vinyl-language','en');
+  localStorage.setItem('vinyl-motion','on');
+  localStorage.removeItem('vinyl-last-start');
+  Math.random=()=>randomStart;
+ },(startIndex+.5)/catalogue.length);
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('http://127.0.0.1:5173/');
- await page.evaluate(()=>{localStorage.setItem('vinyl-language','en');localStorage.setItem('vinyl-motion','on');});
- await page.emulateMedia({reducedMotion:'no-preference'});await page.reload();
  await page.setViewportSize({width:1440,height:1000});
  await page.getByRole('heading',{name:'I Robot',exact:true}).waitFor();
  await page.waitForFunction(()=>document.documentElement.dataset.lighting==='/covers/19.jpg');
@@ -42,7 +49,7 @@ async page => {
  await page.locator('.transfer-layer').waitFor({state:'visible'});await page.locator('#detail-dialog').waitFor({state:'hidden'});
  await page.getByRole('button',{name:'Record room',exact:true}).click();
  assert(await page.locator('body').evaluate(el=>el.classList.contains('record-room')),'Room entered');
- assert(await page.getByRole('button',{name:'Exit record room ×',exact:true}).isVisible(),'Persistent room exit');
+ assert(await page.getByRole('button',{name:'Exit record room',exact:true}).isVisible(),'Persistent room exit');
  await page.evaluate(()=>document.activeElement.blur());await page.mouse.move(40,350);await page.waitForFunction(()=>document.body.classList.contains('room-idle'));assert(await page.locator('.room-exit').isVisible(),'Idle mode keeps exit visible');await page.mouse.move(70,370);assert(!await page.locator('body').evaluate(el=>el.classList.contains('room-idle')),'Movement reveals controls');await page.screenshot({path:'output/playwright/record-room.png'});
  await page.locator('.room-exit').click();assert(!await page.locator('body').evaluate(el=>el.classList.contains('record-room')),'Room exits');
  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();

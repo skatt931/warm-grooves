@@ -1,6 +1,6 @@
 # Vinyl collection
 
-A local, mobile-first vinyl collection built from `vinyl_collection.md`: 58 releases and 316 locally bundled photographs. The landing page focuses on the animated record stack, with a charcoal, copper and ivory palette.
+A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline galleries. The landing page focuses on the animated record stack, with a charcoal, copper and ivory palette.
 
 ## Run locally
 
@@ -30,6 +30,7 @@ The development server intentionally does not register a service worker. Use the
 - Click the sleeve or the turntable action to open a release.
 - The grid button opens all matching records; the shuffle button picks a different record.
 - The search icon (or `/`) reveals search, genre, format, and sorting controls.
+- Choose **By mood** under sorting to open the collection as nine radio stations. Each pressing belongs to one station, and each station is ordered by artist for arranging a physical shelf. Use the mood filter to browse one station at a time.
 - Change between Ukrainian and English using the header controls. The choice is remembered.
 - Release galleries support thumbnails, previous/next buttons, swiping, and a full-size viewer. Use left/right arrows in the full-size viewer and Escape to close it.
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
@@ -44,7 +45,7 @@ npm test
 npm run build
 ```
 
-The Node tests check all 58 source headings, catalogue integrity, local assets, English summaries, tracklist parsing, filters, sorting, navigation, safe rendering, and PWA metadata.
+The Node tests check source headings, catalogue integrity, local assets, bilingual notes, tracklist parsing, exclusive mood assignments, filters, sorting, navigation, safe rendering, and PWA metadata.
 
 Browser regression checks use Playwright CLI. Start both local servers in separate terminals before running:
 
@@ -52,16 +53,15 @@ Browser regression checks use Playwright CLI. Start both local servers in separa
 npm run test:browser
 ```
 
-They cover both languages, all 58 release dialogs, search/filter/reset/empty states, wheel and keyboard navigation, five viewport widths (320–1440 px), deep links, history, photo galleries, the full-size viewer, touch swipes, reduced motion, and production offline reload. Screenshots are saved under `output/playwright/`. A Chrome installation is required by the browser checks; use `npx playwright-cli install-browser` if the CLI reports a missing browser.
+They cover both languages, every release dialog, mood stations, search, filters, five viewport widths (320–1440 px), navigation, galleries, touch gestures, reduced motion and production offline reload. Screenshots are saved under `output/playwright/`. A Chrome installation is required by the browser checks. Use `npx playwright-cli install-browser` if the CLI reports a missing browser.
 
 ## Content and updating
 
-- `vinyl_collection.md`: the original supplied catalogue, preserved.
+- `vinyl_collection.md`: source catalogue reconciled with the December 2, 2026 Discogs export. This is where the pressing metadata, mood, Ukrainian and English notes, and sources are edited.
 - `public/collection.json`: parsed catalogue and tracklists.
 - `public/tracklist-supplements.json`: four missing single tracklists obtained from their exact Discogs releases.
-- `src/english.js`: English editorial summaries adapted from the supplied Ukrainian notes. Longer original notes remain available in Ukrainian mode; proper titles and release metadata retain their original wording.
-- `public/covers/`: all 58 local cover images.
-- `public/gallery.json` and `public/gallery/`: 316 photographs of the exact pressings, with source URLs. These include sleeves, gatefolds, inserts, labels and other release photographs; they are not invented historical images.
+- `public/covers/`: local front covers for all 68 editions.
+- `public/gallery.json` and `public/gallery/`: local pressing photos and artwork with source URLs. The number of available photographs varies by edition.
 
 To regenerate metadata after editing the source:
 
@@ -75,7 +75,7 @@ Release information and images come from the supplied catalogue and Discogs cont
 
 ### Artist archives
 
-The galleries also include **68 distinct archival images across 51 releases**: artist and band portraits, live performances, publicity photos and period documents. The dedicated “Artist archive” strip opens the same full-size viewer, with photograph dates, authors, licenses and links to the original Commons file pages. All images are bundled locally and included in the offline cache.
+The galleries also include **75 distinct archival images across 58 releases**, including artist portraits, live performances, publicity photos and period documents. The “Artist archive” strip opens the full-size viewer with photograph dates, authors, licenses and links to the original Commons file pages. All images are bundled locally and included in the offline cache.
 
 Dates describe the photograph, not the album. Some images show a different point in the artist's career; they are not presented as recording-session photographs. Releases without a reviewed archival source retain their complete pressing galleries.
 

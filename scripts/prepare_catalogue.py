@@ -4,6 +4,14 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT/'vinyl_collection.md').read_text()
+story_headings = {
+    'artist': 'Виконавець і його сцена',
+    'history': 'Розширена історія',
+    'making': 'Як створювали запис і що було складним',
+    'genre': 'Як звучить жанр',
+    'listening': 'Ключові треки / на що звернути увагу',
+    'edition': 'Візуальний та архівний контекст',
+}
 records=[]
 for match in re.finditer(r'^### (\d+)\. (.*?) — (.*?)\n(.*?)(?=^### \d+\.|\Z)', source, re.M|re.S):
     number, artist, title, body = match.groups()
@@ -31,7 +39,38 @@ for match in re.finditer(r'^### (\d+)\. (.*?) — (.*?)\n(.*?)(?=^### \d+\.|\Z)'
             else:
                 track_title=' '.join(p.strip() for p in parts[1:] if p.strip() and p.strip()!=duration)
             tracks.append({'position':position,'duration':duration,'title':track_title})
-    records.append({'id':int(re.search(r'/release/(\d+)',url).group(1)), 'number':int(number),'artist':artist.rstrip('*'), 'title':title, 'cover':f'/covers/{number}.jpg','coverSource':cover,'url':url,'date':fields.get('Рік і дата релізу','—'),'country':fields.get('Країна/ринок','—'),'genres':fields.get('Жанр / стиль','').split(', '),'format':fields.get('Формат',''), 'label':fields.get('Лейбл і каталожний номер','—'),'rating':fields.get('Моя оцінка','—'),'condition':fields.get('Стан медіа / конверта','—'),'community':fields.get('Середня оцінка Discogs','—'),'original':original.split(': ',1)[-1],'summaryUk':sections.get(original,''),'sectionsUk':{k:v for k,v in sections.items() if k in ['Розширена історія','Як створювали запис і що було складним','Ключові треки / на що звернути увагу','Візуальний та архівний контекст']},'tracks':tracks,'gallery':next(iter(re.findall(r'\]\((https://www.discogs.com/release/[^\s)]+/image/[^)]+)\)',body)),url+'/images'), 'sources':list(dict.fromkeys([url for label,url in re.findall(r'^- \[(.*?)\]\((.*)\)$',sections.get('Джерела та подальше читання',''),re.M)]))})
+    sources = re.findall(r'^- \[(.*?)\]\((.*)\)$', sections.get('Джерела та подальше читання', ''), re.M)
+    gallery = re.search(r'\]\((https://www.discogs.com/release/[^\s)]+/image/[^)]+)\)', body)
+    record = {
+        'id': int(re.search(r'/release/(\d+)', url).group(1)),
+        'number': int(number),
+        'artist': artist.rstrip('*'),
+        'title': title,
+        'cover': f'/covers/{number}.jpg',
+        'coverSource': cover,
+        'url': url,
+        'date': fields.get('Рік і дата релізу', '—'),
+        'country': fields.get('Країна/ринок', '—'),
+        'genres': fields.get('Жанр / стиль', '').split(', '),
+        'format': fields.get('Формат', ''),
+        'label': fields.get('Лейбл і каталожний номер', '—'),
+        'rating': fields.get('Моя оцінка', '—'),
+        'condition': fields.get('Стан медіа / конверта', '—'),
+        'community': fields.get('Середня оцінка Discogs', '—'),
+        'original': original.split(': ', 1)[-1],
+        'mood': fields.get('Полиця за настроєм', ''),
+        'summaryUk': sections.get(original, ''),
+        'sectionsUk': {key: sections[heading] for key, heading in story_headings.items() if heading in sections},
+        'tracks': tracks,
+        'gallery': gallery.group(1) if gallery else url+'/images',
+        'sources': list(dict.fromkeys(link for _, link in sources)),
+        'summaryEn': sections.get('English summary', ''),
+        'sectionsEn': {key: sections[f'English — {key}'] for key in story_headings if f'English — {key}' in sections},
+        'sourceTitles': {link: label for label, link in reversed(sources)},
+    }
+    if 'Original material in English' in sections:
+        record['originalEn'] = sections['Original material in English']
+    records.append(record)
 (ROOT/'public').mkdir(exist_ok=True)
 (ROOT/'public/covers').mkdir(exist_ok=True)
 def download(r):

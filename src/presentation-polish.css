@@ -24,3 +24,24 @@
   .full-photo{height:calc(100% - 155px);padding:8px}
   .photo-minimal .full-photo{padding:2vh 3vw}
 }
+
+.mood-group + .mood-group {
+  margin-top: 2rem;
+}
+
+.mood-group > h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mood-group > h2 small {
+  margin-inline-start: .4rem;
+  font-weight: normal;
+}
+
+.mood-group > p {
+  margin: .25rem 0 .85rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+}
