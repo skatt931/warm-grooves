@@ -45,3 +45,29 @@
   border-bottom: 1px solid var(--line);
   font-size: .82rem;
 }
+
+.header .search-toggle {
+  width: auto;
+  gap: .45rem;
+  padding-inline: .65rem .15rem;
+  font-size: .75rem;
+  color: #e7dbc8;
+}
+
+.mood-toggle {
+  min-height: 44px;
+  padding: 0 .7rem;
+  border: 1px solid #9c7858;
+  border-radius: 4px;
+  color: #f0c39b;
+  font-size: .75rem;
+  white-space: nowrap;
+}
+
+.mood-toggle:hover {
+  background: #e6ad801a;
+}
+
+.record-room .mood-toggle {
+  display: none;
+}

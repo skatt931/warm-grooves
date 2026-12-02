@@ -29,8 +29,8 @@ The development server intentionally does not register a service worker. Use the
 - Scroll over the record, swipe horizontally, use arrow keys, or use the previous/next buttons.
 - Click the sleeve or the turntable action to open a release.
 - The grid button opens all matching records; the shuffle button picks a different record.
-- The search icon (or `/`) reveals search, genre, format, and sorting controls.
-- Choose **By mood** under sorting to open the collection as nine radio stations. Each pressing belongs to one station, and each station is ordered by artist for arranging a physical shelf. Use the mood filter to browse one station at a time.
+- **Filters** in the header (or `/`) opens search, genre, format and sorting controls.
+- **By mood** above the record opens the nine radio stations and their filter in one step. Each pressing belongs to one station, with records ordered by artist for arranging a physical shelf.
 - Change between Ukrainian and English using the header controls. The choice is remembered.
 - Release galleries support thumbnails, previous/next buttons, swiping, and a full-size viewer. Use left/right arrows in the full-size viewer and Escape to close it.
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.

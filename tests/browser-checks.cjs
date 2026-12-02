@@ -3,6 +3,8 @@ async (page) => {
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:5173/');
  await page.locator('.record-title h2').waitFor();
+ await page.getByRole('button',{name:'За настроєм',exact:true}).waitFor();
+ assert((await page.getByRole('button',{name:'Пошук і фільтри',exact:true}).innerText()).includes('Фільтри'),'Filters have a visible label');
  await page.getByRole('button',{name:'ENG',exact:true}).click();
  assert(await page.locator('html').getAttribute('lang')==='en','English language');
  await page.reload();await page.locator('.record-title h2').waitFor();
@@ -47,8 +49,9 @@ async (page) => {
   assert(await page.locator('.unpacking-sleeve img').evaluate(img=>img.complete&&img.naturalWidth>0),'Local artwork '+id);
   await page.keyboard.press('Escape');
  }
- await page.getByRole('button',{name:'Search & filter',exact:true}).click();
- await page.locator('#sort').selectOption({label:'By mood'});
+ await page.getByRole('button',{name:'By mood',exact:true}).click();
+ assert(await page.locator('#sort').inputValue()==='mood','Mood shortcut sets the sorting choice');
+ assert(await page.getByLabel('All mood stations',{exact:true}).isVisible(),'Mood shortcut reveals the station filter');
  assert(await page.locator('.mood-group').count()===9,'Nine mood stations');
  const arranged=await page.locator('.mood-group .grid-record').evaluateAll(items=>items.map(item=>item.dataset.record));
  assert(arranged.length===ids.length&&new Set(arranged).size===ids.length,'Every release appears on exactly one shelf');
