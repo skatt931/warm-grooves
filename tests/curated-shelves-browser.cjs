@@ -39,5 +39,15 @@ async page=>{
  await page.locator('#detail-dialog').waitFor({state:'hidden'});
  await tram.waitFor();
  await page.waitForFunction(()=>location.hash==='#from-my-shelf'&&document.querySelector('#from-my-shelf').getBoundingClientRect().top<innerHeight/2);
- console.log('PASS three shelf routes, history, record context, focus and scroll position');
+ await page.reload();
+ await tram.waitFor();
+ await page.waitForFunction(()=>window.scrollY===0&&location.hash==='');
+ assert(new URL(page.url()).searchParams.get('shelf')==='last-tram','Reload keeps the chosen shelf without jumping to it');
+ await page.goto(base);
+ await page.locator('#from-my-shelf').scrollIntoViewIfNeeded();
+ assert(await page.evaluate(()=>window.scrollY>100),'Scrolled away from the player on the plain home URL');
+ await page.reload();
+ await page.locator('.front-sleeve').waitFor();
+ await page.waitForFunction(()=>window.scrollY===0);
+ console.log('PASS three shelf routes, history, record context, focus, scroll restoration and reload to player');
 }

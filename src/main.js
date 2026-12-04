@@ -274,12 +274,25 @@ window.addEventListener('popstate',()=>{
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;const button=document.querySelector('#install');if(button)button.hidden=false;});
 async function install(){if(!installEvent)return;await installEvent.prompt();await installEvent.userChoice;installEvent=null;document.querySelector('#install').hidden=true;}
 for(const event of ['online','offline'])window.addEventListener(event,()=>{document.querySelector('#connection').textContent=navigator.onLine?'':t('offline');});
+// Reloading the collection starts at the player. A fresh deep link or a
+// back/forward traversal still keeps its intended destination.
+const shelfAnchor='#from-my-shelf';
+const restartingAtPlayer=performance.getEntriesByType('navigation')[0]?.type==='reload'&&
+ (!location.hash||location.hash===shelfAnchor);
+if(restartingAtPlayer){
+ const restoration=history.scrollRestoration;
+ history.scrollRestoration='manual';
+ if(location.hash===shelfAnchor)history.replaceState(history.state,'',location.pathname+location.search);
+ window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+  history.scrollRestoration=restoration;
+ }),{once:true});
+}
 async function init(){try{const response=await fetchCatalogue('collection.json');if(!response.ok)throw Error('Catalogue unavailable');records=await response.json();try{const galleryResponse=await fetchCatalogue('gallery.json');if(galleryResponse.ok)galleries=await galleryResponse.json();}catch{/* A record's local cover remains available. */}try{const archiveResponse=await fetchCatalogue('archive.json');if(archiveResponse.ok)archives=await archiveResponse.json();}catch{/* Archives are optional when metadata is unavailable. */}filtered=records;
  const previousStart=read('vinyl-last-start','');
  const candidates=records.map((r,i)=>({id:String(r.id),index:i})).filter(r=>r.id!==previousStart);
  index=candidates.length?candidates[Math.floor(Math.random()*candidates.length)].index:0;
  if(records[index])save('vinyl-last-start',String(records[index].id));
- render();const deep=recordIdFromHash(location.hash);if(deep)openRecord(deep,false);else if(location.hash==='#from-my-shelf')requestAnimationFrame(()=>document.querySelector('#from-my-shelf')?.scrollIntoView());
+ render();const deep=recordIdFromHash(location.hash);if(deep)openRecord(deep,false);else if(location.hash===shelfAnchor)requestAnimationFrame(()=>document.querySelector(shelfAnchor)?.scrollIntoView());
  if(import.meta.env.PROD&&'serviceWorker' in navigator){navigator.serviceWorker.register(asset('/sw.js')).catch(error=>console.warn('Offline registration unavailable:',error));}
  }catch(error){app.innerHTML=`<div class="load-error"><h1>${t('brand')}</h1><p>${lang==='uk'?'Не вдалося завантажити колекцію. Оновіть сторінку.':'The collection could not load. Please reload the page.'}</p><button onclick="location.reload()">${lang==='uk'?'Спробувати ще':'Try again'}</button></div>`;console.error(error);}}
 init();
