@@ -6,10 +6,6 @@
   .record-stage .back-sleeve{max-width:min(435px,43svh);max-height:min(435px,43svh)}
 }
 
-/* One aligned room control, centered on the same visual rail as the record room. */
- .room-exit{display:inline-flex;align-items:center;justify-content:center;min-height:48px;line-height:1;right:max(4vw,calc((100vw - 1080px)/2));top:18px;padding:0 22px}
-@media (min-width:761px){.record-room .view-tools{margin-right:230px}}
-
 /* The minimal viewer preserves its existing album-coloured atmosphere. */
 #photo-dialog{perspective:1200px}
 .full-photo{touch-action:none;display:grid;place-items:center}
@@ -20,7 +16,6 @@
 .photo-minimal::backdrop{background:inherit!important}
 
 @media (max-width:760px){
-  .room-exit{right:12px;top:12px;min-height:42px;padding:0 15px}
   .full-photo{height:calc(100% - 155px);padding:8px}
   .photo-minimal .full-photo{padding:2vh 3vw}
 }
@@ -56,18 +51,16 @@
 
 .mood-toggle {
   min-height: 44px;
-  padding: 0 .7rem;
-  border: 1px solid #9c7858;
-  border-radius: 4px;
-  color: #f0c39b;
+  padding: 0 .55rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
   font-size: .75rem;
   white-space: nowrap;
 }
 
-.mood-toggle:hover {
-  background: #e6ad801a;
-}
-
-.record-room .mood-toggle {
-  display: none;
+.mood-toggle:hover,
+.mood-toggle:focus-visible {
+  color: var(--rust);
 }

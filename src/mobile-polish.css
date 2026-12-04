@@ -1,6 +1,4 @@
 .scroll-hint{width:1px;height:18px;opacity:0}
-.view-tools [data-action="room"]{width:auto;min-height:44px;gap:8px;padding:0 10px;font-size:10px}
-.view-tools [data-action="room"] svg{width:18px;height:18px}
 #filter-panel{isolation:isolate}
 @media(max-width:760px){
  #filter-panel{width:100%;margin:16px 0 24px;padding:12px}
@@ -13,8 +11,6 @@
  .player-top{height:auto;min-height:44px}
  .collection-player{min-width:0}
  #filter-panel:not([hidden]) + #record-area .record-stage{margin-top:30px}
- .record-room:has(#filter-panel:not([hidden])){overflow:auto}
- .record-room:has(#filter-panel:not([hidden])) .hero{height:auto;overflow:visible}
 }
 .record-title h2{min-height:60px;display:flex;align-items:flex-start;overflow-wrap:anywhere}
 .gallery-thumbnails{max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:none;touch-action:pan-x}
@@ -26,13 +22,4 @@
 .photo-minimal .full-photo img{max-height:96%;max-width:96%;object-fit:contain}
 .photo-minimal::backdrop{background:#0d0e0b}
 #photo-dialog{overflow-x:hidden}
-.record-room .hero{height:100dvh;min-height:100dvh;overflow:hidden}
-.record-room .collection-player{height:100%;width:100%;padding-left:0}
-.record-room .main-record{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);transform-style:flat}
-@media(max-width:760px){.record-title h2{min-height:66px;font-size:21px;line-height:1.18}.record-caption{gap:12px}.record-number{font-size:14px}.arrows{gap:4px}.round-button{width:34px;height:34px}.record-room .hero{display:block;min-height:100dvh}.record-room .collection-player{padding:0}.record-room .record-stage{height:58dvh}.record-room .main-record{width:min(76vw,320px);height:min(76vw,320px);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg)}.record-room .record-caption{padding-inline:4vw}}
-/* Room positioning is independent of the collection's negative margins and reveal transform. */
-.record-room .record-stage .main-record{margin:0;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);animation:room-sleeve-in .65s var(--ease) both}
-.record-room .record-stage .main-record:hover{transform:translate(-50%,-50%) rotate(-4deg)}
-@keyframes room-sleeve-in{from{opacity:0;transform:translate(-50%,calc(-50% + 24px)) rotate(-12deg) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) rotate(-7deg)}}
-@media(prefers-reduced-motion:reduce){.record-room .record-stage .main-record{animation:none}}
-html[data-motion="off"] .record-room .record-stage .main-record{animation:none}
+@media(max-width:760px){.record-title h2{min-height:66px;font-size:21px;line-height:1.18}.record-caption{gap:12px}.record-number{font-size:14px}.arrows{gap:4px}.round-button{width:34px;height:34px}}

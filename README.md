@@ -81,7 +81,7 @@ Dates describe the photograph, not the album. Some images show a different point
 
 The reviewed sources are preserved in `scripts/archive-sources.json`. Run `python3 scripts/prepare_archive.py` to restore any missing local archive assets from that manifest.
 
-### Physical interactions and record-room mode
+### Physical interactions
 
 - Drag a sleeve horizontally to reveal its neighbours. Longer, faster flicks carry farther through the crate; wheel and arrow navigation still work.
 - Album artwork supplies the ambient light color, which blends between releases.
@@ -90,6 +90,5 @@ The reviewed sources are preserved in `scripts/archive-sources.json`. Run `pytho
 - Hold the vinyl with a pointer or hold Space/Enter while it is focused to slow its rotation; release to restore its speed.
 - “Flip record” turns to the next documented side and shows its tracks. “All tracks” restores the complete tracklist.
 - Archive photographs appear as contact prints and lift into the full-size viewer.
-- The ⛶ button enters record-room mode. Controls fade when idle and return on movement, touch, or keyboard use; the exit remains visible. Fullscreen is used where the browser permits it, with an immersive layout as the fallback.
 
 All new motion respects the footer motion setting and the operating system's reduced-motion preference. The scene uses native browser animations and CSS transforms, with no WebGL dependency. The added browser regression suite covers the motion-enabled transitions and interactive controls as well as reduced motion.

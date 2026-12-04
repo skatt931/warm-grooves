@@ -12,7 +12,7 @@ export async function lightAlbum(src){
    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,24,24);
    const pixels=ctx.getImageData(0,0,24,24).data;let r=0,g=0,b=0,total=0;
    for(let i=0;i<pixels.length;i+=4){const max=Math.max(...pixels.slice(i,i+3)),min=Math.min(...pixels.slice(i,i+3));if(max<40||min>220)continue;const weight=1+(max-min)/24;r+=pixels[i]*weight;g+=pixels[i+1]*weight;b+=pixels[i+2]*weight;total+=weight;}
-   // A copper component keeps cooler sleeves within the room's warm lighting.
+   // A copper component keeps cooler sleeves within the stage's warm lighting.
    palettes.set(src,total?[Math.round(r/total*.75+60),Math.round(g/total*.75+33),Math.round(b/total*.75+18)]:[172,117,76]);
   }
   if(token!==lightingToken)return;
@@ -102,15 +102,3 @@ export function photoLift(dialog,origin){
  const target=image.getBoundingClientRect();if(origin&&origin.width){image.animate([{transform:`translate(${origin.left-target.left}px,${origin.top-target.top}px) scale(${origin.width/target.width}) rotate(-3deg)`,transformOrigin:'top left',opacity:.5},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});}
  else image.animate([{transform:'translateX(55px) rotate(2deg)',opacity:.2},{transform:'none',opacity:1}],{duration:450,easing:'ease-out'});
 }
-let roomTimer;
-export function wakeRoom(){document.body.classList.remove('room-idle');clearTimeout(roomTimer);if(document.body.classList.contains('record-room'))roomTimer=setTimeout(()=>{if(!document.querySelector('dialog[open]')&&!document.querySelector(':focus-visible'))document.body.classList.add('room-idle');},2600);}
-export async function toggleRoom(force){
- const active=force??!document.body.classList.contains('record-room');document.body.classList.toggle('record-room',active);document.body.classList.remove('room-idle');
- document.querySelector('[data-action="room"]')?.setAttribute('aria-pressed',String(active));document.querySelector('.room-exit').hidden=!active;
- if(active){window.scrollTo({top:0});try{await document.documentElement.requestFullscreen?.();}catch{/* Immersive layout remains available without Fullscreen API. */}wakeRoom();}
- else{clearTimeout(roomTimer);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});}
-}
-for(const event of ['pointermove','pointerdown','keydown','focusin'])document.addEventListener(event,wakeRoom,{passive:true});
-// The room is a UI mode of its own. Some mobile browsers emit a fullscreenchange
-// event even when their Fullscreen API request is ignored, so do not let that
-// browser event tear down the room unexpectedly.

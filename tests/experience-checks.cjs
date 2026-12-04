@@ -47,11 +47,6 @@ async page => {
  await page.screenshot({path:'output/playwright/interactive-turntable.png'});
  await page.keyboard.press('Escape');
  await page.locator('.transfer-layer').waitFor({state:'visible'});await page.locator('#detail-dialog').waitFor({state:'hidden'});
- await page.getByRole('button',{name:'Record room',exact:true}).click();
- assert(await page.locator('body').evaluate(el=>el.classList.contains('record-room')),'Room entered');
- assert(await page.getByRole('button',{name:'Exit record room',exact:true}).isVisible(),'Persistent room exit');
- await page.evaluate(()=>document.activeElement.blur());await page.mouse.move(40,350);await page.waitForFunction(()=>document.body.classList.contains('room-idle'));assert(await page.locator('.room-exit').isVisible(),'Idle mode keeps exit visible');await page.mouse.move(70,370);assert(!await page.locator('body').evaluate(el=>el.classList.contains('room-idle')),'Movement reveals controls');await page.screenshot({path:'output/playwright/record-room.png'});
- await page.locator('.room-exit').click();assert(!await page.locator('body').evaluate(el=>el.classList.contains('record-room')),'Room exits');
  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
  await page.locator('.transfer-layer').waitFor({state:'detached'});
  assert(await page.locator('#detail-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth),'Mobile turntable fits');
@@ -66,5 +61,5 @@ async page => {
  assert(errors.length===0,'Runtime errors: '+errors.join(';'));
  await page.keyboard.press('Escape');await page.emulateMedia({reducedMotion:'no-preference'});
  await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();await page.keyboard.press('Escape');await page.goto('http://127.0.0.1:5173/#record-12112689');await page.locator('#detail-title').waitFor();await page.locator('.transfer-layer').waitFor({state:'detached'});assert(await page.locator('#detail-dialog').isVisible(),'Interrupted close preserves new release');assert(await page.locator('#detail-title').textContent()==='Yeni Bir Gün','New release after interrupted transition');await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
- console.log('PASS: drag/inertia, adaptive light, forward/reverse transfer, sides/tracks, tonearm, braking, room, contact sheet, reduced motion and mobile.');
+ console.log('PASS: drag/inertia, adaptive light, forward/reverse transfer, sides/tracks, tonearm, braking, contact sheet, reduced motion and mobile.');
 }
