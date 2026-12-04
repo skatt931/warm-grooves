@@ -1,0 +1,7 @@
+.editorial-cue { display:block; margin:.48rem 0 .28rem; font-size:.76rem; font-weight:650; color:#4c4839 }
+.editorial-media { margin-top:.8rem; padding:.75rem 0 .6rem; border-top:1px solid #8e927e; line-height:1.42; overflow-wrap:anywhere }
+.editorial-media>a { display:inline-block; font-weight:650 }
+.editorial-media small { display:block; margin-top:.33rem; font-size:.74rem; color:#4c4839 }
+.editorial-sources { margin-top:.38rem; font-size:.78rem }
+.booklet-photo-open {display:block;text-align:start;padding:0;cursor:zoom-in}
+.booklet-photo-open:focus-visible {outline:2px solid #304d40;outline-offset:3px}

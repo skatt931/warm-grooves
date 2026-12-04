@@ -19,6 +19,10 @@ async (page) => {
  await page.keyboard.press('ArrowLeft');
  assert(await page.locator('.record-title h2').textContent()===openingTitle,'Keyboard previous');
  await page.locator('.record-stage').hover();await page.mouse.wheel(0,140);
+ await page.waitForFunction(()=>window.scrollY>0);
+ assert(await page.locator('.record-title h2').textContent()===openingTitle,'Vertical wheel scrolls the page');
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.locator('.record-stage').hover();await page.mouse.wheel(140,0);
  await page.waitForFunction(title=>document.querySelector('.record-title h2')?.textContent!==title,openingTitle);
  await page.getByRole('button',{name:'Search & filter',exact:true}).click();
  await page.getByRole('searchbox').fill('Pink Floyd');
@@ -31,10 +35,10 @@ async (page) => {
  await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
  assert(await page.locator('.tracklist li').count()===2,'Single tracklist');
  await page.keyboard.press('Escape');
- await page.getByRole('button',{name:'Clear filters',exact:true}).click();
+ await page.locator('#filter-panel').getByRole('button',{name:'Clear filters',exact:true}).click();
  await page.getByLabel('All genres',{exact:true}).selectOption('Prog Rock');
  assert((await page.locator('.record-tags').textContent()).includes('Prog Rock'),'Genre filter');
- await page.getByRole('button',{name:'Clear filters',exact:true}).click();
+ await page.locator('#filter-panel').getByRole('button',{name:'Clear filters',exact:true}).click();
  await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.getByRole('button',{name:'All records',exact:true}).click();
  assert(await page.locator('.grid-record').count()===68,'Grid has all 68 releases');
@@ -51,7 +55,7 @@ async (page) => {
  }
  await page.getByRole('button',{name:'By mood',exact:true}).click();
  assert(await page.locator('#sort').inputValue()==='mood','Mood shortcut sets the sorting choice');
- assert(await page.getByLabel('All mood stations',{exact:true}).isVisible(),'Mood shortcut reveals the station filter');
+ assert(await page.getByLabel('All mood stations',{exact:true}).isHidden(),'Mood shortcut opens the grouped grid without filter clutter');
  assert(await page.locator('.mood-group').count()===9,'Nine mood stations');
  const arranged=await page.locator('.mood-group .grid-record').evaluateAll(items=>items.map(item=>item.dataset.record));
  assert(arranged.length===ids.length&&new Set(arranged).size===ids.length,'Every release appears on exactly one shelf');
@@ -59,6 +63,7 @@ async (page) => {
  await firstMoodRecord.focus();
  await page.keyboard.press('ArrowDown');
  assert(await firstMoodRecord.evaluate(el=>document.activeElement===el),'Arrow scrolling preserves the focused grid card');
+ await page.getByRole('button',{name:'Search & filter',exact:true}).click();
  await page.locator('#sort').scrollIntoViewIfNeeded();
  await page.screenshot({path:'output/playwright/mood-stations-desktop.png'});
  await page.getByLabel('All mood stations',{exact:true}).selectOption('winter');
@@ -76,7 +81,7 @@ async (page) => {
  await page.screenshot({path:'output/playwright/mood-stations-mobile.png'});
  await page.setViewportSize({width:1440,height:1000});
  await page.getByRole('button',{name:'ENG',exact:true}).click();
- await page.getByRole('button',{name:'Clear filters',exact:true}).click();
+ await page.locator('#filter-panel').getByRole('button',{name:'Clear filters',exact:true}).click();
  await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.getByRole('button',{name:'Back to the collection',exact:true}).click();
  await page.getByRole('button',{name:'УКР',exact:true}).click();

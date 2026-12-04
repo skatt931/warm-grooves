@@ -28,7 +28,7 @@ async page=>{
   assert(!actual.overflow,'No horizontal overflow at '+width);
  }
  await page.locator('.mood-toggle').click();
- assert(await page.locator('#mood').isVisible(),'Mood filter still opens');
+ assert(await page.locator('#filter-panel').isHidden(),'Mood grouping does not auto-open filters');
  assert(await page.locator('#sort').inputValue()==='mood','Mood grouping still works');
  console.log('PASS: shelf contrast, type, borderless controls, mood behavior and 320/390/430/1440 layouts.');
 }

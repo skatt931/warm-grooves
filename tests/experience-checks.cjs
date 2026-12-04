@@ -26,7 +26,7 @@ async page => {
  assert(!await page.locator('#detail-dialog').isVisible(),'Drag does not open record');
  await page.waitForFunction(()=>document.documentElement.dataset.lighting==='/covers/20.jpg');
  assert(await page.locator('html').evaluate(el=>el.style.getPropertyValue('--album-light'))!==firstLight,'Album-specific light');
- await page.keyboard.press('ArrowLeft');await page.getByRole('heading',{name:'I Robot',exact:true}).waitFor();
+ await page.locator('#record-area .front-sleeve').focus();await page.keyboard.press('ArrowLeft');await page.getByRole('heading',{name:'I Robot',exact:true}).waitFor();
  await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
  assert(await page.locator('.transfer-layer').isVisible(),'Continuous transfer exists');
  await page.screenshot({path:'output/playwright/sleeve-transfer.png'});
@@ -40,6 +40,7 @@ async page => {
  const arm=page.getByRole('slider',{name:'Tonearm position'});await arm.focus();await page.keyboard.press('Home');
  assert(await page.locator('.turntable').evaluate(el=>el.classList.contains('paused')),'Park tonearm pauses');
  await page.keyboard.press('End');assert(!await page.locator('.turntable').evaluate(el=>el.classList.contains('paused')),'Lower tonearm resumes');
+ await arm.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
  const armBox=await arm.boundingBox();await page.mouse.move(armBox.x+armBox.width/2,armBox.y+armBox.height/2);await page.mouse.down();await page.mouse.move(armBox.x+armBox.width/2+80,armBox.y+armBox.height/2,{steps:8});await page.mouse.up();assert(Number(await arm.getAttribute('aria-valuenow'))<8,'Physical tonearm drag parks arm');await arm.focus();await page.keyboard.press('End');
  const disc=page.getByRole('button',{name:'Hold to slow the record'});await disc.focus();await page.keyboard.down('Space');
  await page.waitForFunction(()=>document.querySelector('.playing-disc').getAnimations().some(a=>a.animationName==='spin'&&a.playbackRate<.2));

@@ -11,13 +11,9 @@
 .full-photo{touch-action:none;display:grid;place-items:center}
 .full-photo img{--photo-tilt-x:0deg;--photo-tilt-y:0deg;transform:perspective(1000px) rotateX(var(--photo-tilt-x)) rotateY(var(--photo-tilt-y));transition:transform .18s ease-out,filter .25s ease-out;will-change:transform;box-shadow:0 22px 45px #0008}
 .full-photo:active img{filter:brightness(1.06) saturate(1.06)}
-.photo-minimal .full-photo{background:transparent!important;inset:0;position:absolute;padding:4vh 4vw}
-.photo-minimal .full-photo img{max-width:92vw;max-height:92dvh;object-fit:contain}
-.photo-minimal::backdrop{background:inherit!important}
 
 @media (max-width:760px){
   .full-photo{height:calc(100% - 155px);padding:8px}
-  .photo-minimal .full-photo{padding:2vh 3vw}
 }
 
 .mood-group + .mood-group {

@@ -13,3 +13,66 @@ test('only the I Robot pressing receives a bilingual booklet with sourced conten
   assert.match(en, /The Voice/);
   assert.match(en, /the-alan-parsons-project\.com\/i-robot/);
 });
+
+test('editorial pilots have distinct visual references, bilingual hooks and one direct contextual link', async () => {
+  const {editorialFor,genericMediaSearch}=await import('../src/booklet.js');
+  const expected=[
+    [773190,0,'studio-audio','B1'], [5581620,1,'archive','A5'],
+    [943336,1,'studio-audio','B1'], [26595347,0,'live-video','A2'],
+    [13980605,0,'archive','A1']
+  ];
+  for (const [id,index,kind,position] of expected) for(const lang of ['uk','en']){
+    const entry=editorialFor({id},lang);
+    assert.ok(entry.hook.length>20);
+    assert.ok(entry.albumKey);
+    assert.equal(entry.visual.galleryIndex,index);
+    assert.equal(entry.media.kind,kind);
+    assert.equal(entry.cue.position,position);
+    assert.ok(entry.media.context);
+    assert.equal(new URL(entry.media.url).protocol,'https:');
+    assert.equal(genericMediaSearch(entry.media.url),false);
+    const markup=bookletMarkup({id},lang,'<img src="local.jpg" alt="">');
+    assert.equal((markup.match(/data-editorial-media=/g)||[]).length,1);
+    assert.doesNotMatch(markup, /iframe|autoplay/);
+    assert.match(markup, /<figcaption>/);
+    assert.match(markup, /noopener noreferrer/);
+  }
+  assert.notEqual(editorialFor({id:5581620},'en').media.url,editorialFor({id:943336},'en').media.url);
+  assert.notEqual(editorialFor({id:5581620},'en').albumKey,editorialFor({id:943336},'en').albumKey);
+  assert.equal(editorialFor({id:12112689},'en'),undefined);
+});
+
+test('legacy generic YouTube and Commons searches disappear without eating direct sources or notes', async () => {
+ const {genericMediaSearch,stripGenericMediaSearch}=await import('../src/booklet.js');
+ const search='https://www.youtube.com/results?search_query=demo';
+ const commons='https://commons.wikimedia.org/w/index.php?search=demo&title=Special%3AMediaSearch&type=image';
+ const doc='https://commons.wikimedia.org/wiki/File%3ADemo.jpg';
+ const track='https://www.youtube.com/watch?v=8RqihklMmMs';
+ const text=`Keep this note.\n\n**Фотографії:**\n\n- [Direct](${doc})\n- [Commons search](${commons})\n\n**Атмосфера епохи з інших джерел:**\n\n- [Watch search](${search})`;
+ assert.ok(genericMediaSearch(search));
+ assert.ok(genericMediaSearch(commons));
+ assert.ok(genericMediaSearch('https://commons.wikimedia.org/wiki/Special:MediaSearch?search=demo'));
+ assert.equal(genericMediaSearch(doc),false);
+ assert.equal(genericMediaSearch(track),false);
+ assert.equal(genericMediaSearch('https://example.com/results?search_query=demo'),false);
+ assert.equal(stripGenericMediaSearch(text),`Keep this note.\n\n**Фотографії:**\n\n- [Direct](${doc})`);
+});
+
+test('pressing-specific figures and needle cues reference real bundled records', async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {editorialFor,validEditorialMedia}=await import('../src/booklet.js');
+ const read=(file)=>readFile(new URL('../public/'+file,import.meta.url),'utf8').then(JSON.parse);
+ const [catalogue,gallery]=await Promise.all([read('collection.json'),read('gallery.json')]);
+ for (const id of [773190,5581620,943336,26595347,13980605]){
+  const record=catalogue.find(x=>x.id===id);
+  const dossier=editorialFor(record,'en');
+  assert.ok(gallery[id][dossier.visual.galleryIndex].src);
+  const track=record.tracks.find(x=>x.position===dossier.cue.position);
+  const normalized=title=>title.toLowerCase().replaceAll('’',"'").replaceAll('ı','i').normalize('NFD').replace(/\p{M}/gu,'');
+  assert.equal(normalized(track.title),normalized(dossier.cue.track));
+ }
+ assert.equal(validEditorialMedia({kind:'live-video',url:'https://www.youtube.com/watch?v=8RqihklMmMs&autoplay=1'}),false);
+ assert.equal(validEditorialMedia({kind:'studio-audio',url:'https://www.youtube.com/results?search_query=test'}),false);
+ assert.equal(validEditorialMedia({kind:'archive',url:'https://commons.wikimedia.org/%E0%A4%A'}),false);
+ assert.equal(validEditorialMedia({kind:'archive',url:'http://example.test/recording'}),false);
+});

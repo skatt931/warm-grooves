@@ -20,9 +20,13 @@ try{
  run(['run-code','--filename','tests/browser-checks.cjs'],'browser-regression');
  run(['run-code','--filename','tests/gallery-checks.cjs'],'gallery-regression');
  run(['run-code','--filename','tests/booklet-browser.cjs'],'sleeve-booklet');
+ run(['run-code','--filename','tests/editorial-browser.cjs'],'editorial-booklets');
  run(['run-code','--filename','tests/cinema-shelf-browser.cjs'],'cinema-shelf-mobile');
  run(['run-code','--filename','tests/shelf-visual-browser.cjs'],'shelf-visual');
  run(['run-code','--filename','tests/shelf-simplification-browser.cjs'],'shelf-simplification');
+ run(['run-code','--filename','tests/curated-shelves-browser.cjs'],'curated-shelves');
+ run(['run-code','--filename','tests/navigation-browser.cjs'],'navigation-flow');
+ run(['run-code','--filename','tests/interrupted-transfer.cjs'],'interrupted-transfer');
  run(['run-code','--filename','tests/mobile-search.cjs'],'mobile-search');
  run(['run-code','--filename','tests/experience-checks.cjs'],'physical-experience');
  run(['run-code','--filename','tests/presentation-regressions.cjs'],'presentation-regressions');

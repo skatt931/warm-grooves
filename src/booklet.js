@@ -1,38 +1,109 @@
-const notes = {
- uk: {
-  label: 'Вкладка з конверта · 1977', title: 'Голос машини', open: 'Розгорнути буклет',
-  look: '01 / Роздивись конверт',
-  coverStory: 'Спочатку на обкладинці бачиш людей на ескалаторах аеропорту Шарль-де-Голль. Потім помічаєш голову машини, що накладається на цю буденну сцену. Задум Еріка Вулфсона й дизайн Hipgnosis працюють саме на цьому контрасті: майбутнє вже тут, але не всі його помітили.',
-  studio: '02 / Зазирни за лаштунки',
-  aside: 'Спочатку задум відштовхувався від книжки Азімова, але права на неї вже були продані. Замість прямої адаптації вийшла ширша історія про людей і машини. І не всі її зерна були фантастичними: за спогадом Парсонса, Пол Маккартні відповів йому «Some other time, Alan», коли той попросив прочитати рядок для попереднього альбому. Вулфсон почув у цій фразі майбутню пісню.',
-  story: 'Уяви, що студія Abbey Road сама стала інструментом. У «The Voice» Алан Парсонс пропускає голос крізь вокодер. Це не просто футуристичний ефект: серед звичайних голосів раптом з’являється ще один, і йому наче не треба дихати.',
-  cue: '03 / Постав голку', listen: 'Постав «The Voice» і почуй, як людська фраза переходить у рівний, металевий тембр. Далі на тій самій стороні хор у «Total Eclipse» звучить уже майже як сигнал тривоги.',
-  artwork: 'Оформлення конверта: задум Еріка Вулфсона, дизайн Hipgnosis.', source: 'Історія та кредити альбому', track: 'Слухати «The Voice»'
- },
- en: {
-  label: 'From inside the sleeve · 1977', title: 'The voice of the machine', open: 'Unfold the booklet',
-  look: '01 / Look at the sleeve',
-  coverStory: 'First you see people on the escalators at Paris Charles de Gaulle Airport. Then you spot the head of a machine superimposed on the ordinary scene. Eric Woolfson’s concept and Hipgnosis’s design work because of that contrast: the future is already here, but not everybody has noticed.',
-  studio: '02 / Go behind the sessions',
-  aside: 'The starting point was Asimov’s book, but its rights had already been sold. What began as an adaptation became a wider story about humans and machines. Not every idea was science fiction. Parsons recalls asking Paul McCartney to read a line for their previous album. McCartney’s reply, “Some other time, Alan”, gave Woolfson the idea for a song.',
-  story: 'Imagine Abbey Road as an instrument in its own right. On “The Voice”, Alan Parsons runs a voice through a vocoder. It is not just a futuristic effect: suddenly there is another voice in the room, and it sounds as if it never has to breathe.',
-  cue: '03 / Drop the needle', listen: 'Play “The Voice” and listen for the shift from a human phrase to a level, metallic tone. Later on the same side, the choir in “Total Eclipse” sounds almost like an alarm.',
-  artwork: 'Sleeve concept by Eric Woolfson; design by Hipgnosis.', source: 'Album story and credits', track: 'Listen to “The Voice”'
- }
-};
+import {escapeHtml as e,safeUrl} from './catalogue.js';
+import {dossiers} from './editorial-data.js';
 
-export function bookletMarkup(record, lang, coverMarkup = "") {
- if (record.id !== 773190) return '';
- const note = notes[lang] || notes.en;
+const mediaLabels={
+ 'studio-audio':{uk:'Студійний запис',en:'Studio audio'},
+ 'live-video':{uk:'Виконання наживо',en:'Live performance'},
+ archive:{uk:'Архів',en:'Archive'}
+};
+const ui={
+ uk:{label:'Вкладка з конверта',open:'Розгорнути буклет',look:'01 / Роздивись конверт',studio:'02 / Зазирни за лаштунки',listen:'03 / Постав голку'},
+ en:{label:'From inside the sleeve',open:'Unfold the booklet',look:'01 / Look at the sleeve',studio:'02 / Go behind the sessions',listen:'03 / Drop the needle'}
+};
+function urlOf(value) {
+ try { const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u:null; }
+ catch { return null; }
+}
+
+export function genericMediaSearch(url) {
+ const u=urlOf(url?.replaceAll?.('&amp;','&')??url);
+ if(!u)return false;
+ let pathname=u.pathname.toLowerCase();
+ try { pathname=decodeURIComponent(pathname); } catch { /* an invalid path is not a useful search */ }
+ if(['www.youtube.com','youtube.com','m.youtube.com'].includes(u.hostname))return pathname==='/results'||pathname==='/results/';
+ if(u.hostname!=='commons.wikimedia.org')return false;
+ const title=u.searchParams.get('title')?.toLowerCase()||'';
+ return /(?:^|\/)special:(?:mediasearch|search)(?:\/|$)/.test(pathname)||
+  ['special:mediasearch','special:search'].includes(title)||pathname==='/w/index.php'&&u.searchParams.has('search');
+}
+
+// The catalogue generator currently emits whole list rows consisting of search URLs.
+// Clean those rows and their orphaned labels while leaving genuine sources intact.
+export function stripGenericMediaSearch(markdown) {
+ if(typeof markdown!=='string')return markdown;
+ const parts=markdown.split(/\n\s*\n/g);
+ const output=[];
+ let changed=false;
+ for(const part of parts) {
+  let removed=false;
+  const clean=part.split('\n').map(line=>line.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,
+   (token,label,url)=>{if(!genericMediaSearch(url))return token;removed=true;return '';}))
+   .filter(line=>!/^\s*[-*]?\s*$/.test(line)).join('\n').trim();
+  if(removed){
+   changed=true;
+   if(!clean&&/^\*\*[^\n]+\*\*$/.test(output.at(-1)||''))output.pop();
+  }
+  if(clean)output.push(clean);
+ }
+ return changed?output.join('\n\n'):markdown;
+}
+
+export function validEditorialMedia(entry) {
+ const u=urlOf(entry?.url);
+ if(!u||!Object.hasOwn(mediaLabels,entry.kind)||genericMediaSearch(entry.url))return false;
+ try { decodeURIComponent(u.pathname); } catch { return false; }
+ if(['live-video','studio-audio'].includes(entry.kind)){
+  return ['www.youtube.com','youtube.com','m.youtube.com'].includes(u.hostname)&&u.pathname==='/watch'&&
+   /^[\w-]{11}$/.test(u.searchParams.get('v')||'')&&!u.searchParams.has('autoplay');
+ }
+ return u.pathname!=='/'&&!u.searchParams.has('autoplay');
+}
+const pick=(localized,lang)=>localized[lang]??localized.en;
+
+export function editorialFor(record,lang) {
+ const d=dossiers[record?.id];
+ if(!d)return undefined;
+ const {visual,media,cue}=d;
+ return {
+  title:pick(d.title,lang),hook:pick(d.hook,lang),albumKey:d.albumKey,year:d.year,
+  visual:{galleryIndex:visual.galleryIndex,title:ui[lang]?.look??ui.en.look,alt:lang==='uk'?(visual.galleryIndex===1?'Зворот конверта':'Лицьова обкладинка'):(visual.galleryIndex===1?'Back of the sleeve':'Front cover'),description:pick(visual.description,lang),credit:pick(visual.credit,lang)},
+  story:pick(d.story,lang),
+  cue:{...cue,note:pick(cue.note,lang)},
+  media:validEditorialMedia(media)?{kind:media.kind,url:media.url,title:pick(media.title,lang),context:pick(media.context,lang)}:undefined,
+  sources:d.sources.filter(item=>urlOf(item.url)&&!genericMediaSearch(item.url)).map(item=>({...item,label:pick(item.label,lang)}))
+ };
+}
+
+export function editorialAuditLinks() {
+ return Object.keys(dossiers).flatMap(id=>{
+  const dossier=editorialFor({id},'en');
+  const context='editorial '+id+' · '+dossier.albumKey;
+  return [
+   ...(dossier.media?[{url:dossier.media.url,context:context+' · '+dossier.media.kind}]:[]),
+   ...dossier.sources.map(item=>({url:item.url,context:context+' · source'}))
+  ];
+ });
+}
+
+const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
+
+/** coverMarkup is trusted HTML from the existing local gallery renderer. */
+export function bookletMarkup(record,lang,coverMarkup='') {
+ const d=editorialFor(record,lang);
+ if(!d)return '';
+ const words=ui[lang]||ui.en;
+ const m=d.media;
  return `<details class="album-booklet" id="album-booklet" aria-labelledby="booklet-title">
-  <summary><span class="booklet-kicker">${note.label}</span><strong id="booklet-title">${note.title}</strong><span class="booklet-fold">${note.open}</span></summary>
+  <summary><span class="booklet-kicker">${e(words.label)} · ${e(d.year)}</span><strong id="booklet-title">${e(d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
   <div class="booklet-pages">
-   <div class="booklet-cover-page"><h3>${note.look}</h3>
-    ${coverMarkup ? `<figure>${coverMarkup}<figcaption>${note.artwork}</figcaption></figure>` : `<small>${note.artwork}</small>`}
-    <p>${note.coverStory}</p>
+   <div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
+    ${coverMarkup?`<figure>${coverMarkup}<figcaption>${e(d.visual.credit)}</figcaption></figure>`:`<small>${e(d.visual.credit)}</small>`}
+    <p>${e(d.visual.description)}</p>
    </div>
-   <div><h3>${note.studio}</h3><p>${note.aside}</p><p>${note.story}</p></div>
-   <div><h3>${note.cue}</h3><p>${note.listen}</p><div class="booklet-links"><a href="https://www.youtube.com/watch?v=c5KAKo9tN5M" target="_blank" rel="noopener noreferrer">${note.track}</a><a href="https://www.the-alan-parsons-project.com/i-robot" target="_blank" rel="noopener noreferrer">${note.source}</a></div></div>
+   <div><h3>${e(words.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>
+   <div><h3>${e(words.listen)}</h3><span class="editorial-cue">${e(d.cue.position)} · ${e(d.cue.track)}</span><p>${e(d.cue.note)}</p>
+   ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
+   <div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div></div>
   </div>
  </details>`;
 }

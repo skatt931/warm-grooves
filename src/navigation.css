@@ -1,0 +1,27 @@
+.view-tools [data-action="grid"] {
+ width:auto; min-width:44px; min-height:44px; display:inline-flex; gap:.3rem;
+ padding-inline:.25rem; font-size:.75rem; white-space:nowrap; color:var(--ink);
+}
+.view-tools [data-action="grid"] svg { width:.85rem; height:.85rem; }
+.view-tools [data-action="grid"]:hover,.mood-toggle[aria-pressed="true"] { color:var(--rust); }
+.active-filters {display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;margin:0 0 1.15rem;color:var(--muted);font-size:.85rem}
+.active-filters p {margin:0;overflow-wrap:anywhere}
+.active-filters button {flex:none}
+.grid-heading:focus-visible {outline:1px solid var(--rust);outline-offset:.25rem}
+.detail-intro {
+ max-width:1100px;margin:0 auto;width:100%;padding:clamp(1.3rem,4vw,2.7rem) clamp(1.5rem,5vw,3rem) .1rem;
+}
+.detail-intro .eyebrow {color:var(--rust);font-size:.77rem;line-height:1.55;margin:0 0 .45rem}
+.detail-intro h2 {margin:0;color:var(--ink);font-weight:500;line-height:1.055;letter-spacing:-.05em;font-size:clamp(1.8rem,5vw,3.8rem);overflow-wrap:anywhere}
+.detail-intro .detail-tags {gap:.55rem;margin:.75rem 0 .4rem;font-size:.73rem}
+.detail-intro .detail-tags span {border:0;background:transparent;padding:0;color:var(--muted)}
+.detail-intro .detail-tags span+span::before {content:"·";margin-inline-end:.55rem;color:var(--rust)}
+.record-hook {margin:.75rem 0 .35rem;max-width:60ch;color:var(--ink);font-size:.94rem;line-height:1.6}
+.detail-top .text-button {min-height:44px}
+.edition-facts {margin:1.7rem 0;color:var(--ink)}
+.edition-facts summary {cursor:pointer;min-height:44px;display:list-item;padding:.65rem 0;color:var(--ink);font-size:.9rem}
+.edition-facts .pressing-facts {margin:.5rem 0 0}
+#detail-dialog .insert-nav {top:var(--detail-top-height,56px);}
+#detail-dialog .insert-nav button[aria-current="location"] {color:var(--rust);text-decoration:underline;text-underline-offset:.32em}
+#detail-dialog .album-insert {scroll-margin-top:calc(var(--detail-nav-height,110px) + 10px)}
+@media(max-width:760px){.detail-intro{padding:1.2rem 24px .1rem}.detail-intro+.detail-layout{padding-top:1.3rem}}

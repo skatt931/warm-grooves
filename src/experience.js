@@ -66,9 +66,24 @@ export async function transferRecord(dialog,source,targetSleeve,targetDisc,rever
  const lifted={width:source.width,height:source.height,left:source.left+source.width*.55,top:source.top-25};
  const sleeveFrames=[{...geometry(source),transform:'rotate(-7deg)',offset:0},{...geometry(source),transform:'rotate(-3deg)',offset:.35},{...geometry(sleeveRect),transform:'rotate(0deg)',offset:1}];
  const discFrames=[{...geometry(source),transform:'scale(.95) rotate(0deg)',offset:0},{...geometry(lifted),transform:'scale(.95) rotate(25deg)',offset:.38},{...geometry(discRect),transform:'scale(1) rotate(80deg)',offset:1}];
- try{await Promise.all([sleeve.animate(sleeveFrames,{duration:1150,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.3,.05,.2,1)',fill:'both'}).finished,disc.animate(discFrames,{duration:1150,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.3,.05,.2,1)',fill:'both'}).finished]);}
- catch{/* Interrupted transitions leave the real content usable. */}
- finally{layer.remove();if(dialog._transferOwner===owner)dialog.classList.remove('transferring');}
+ const duration=1150,options={duration,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.3,.05,.2,1)',fill:'both'};
+ const animations=[];
+ let timer=0,settle;
+ const limit=new Promise(resolve=>{
+  settle=resolve;
+  timer=setTimeout(resolve,duration+180);
+ });
+ dialog._transferCancel=()=>settle();
+ try{
+  animations.push(sleeve.animate(sleeveFrames,options),disc.animate(discFrames,options));
+  await Promise.race([Promise.all(animations.map(animation=>animation.finished)),limit]);
+ }catch{/* Interrupted or unavailable animations must never intercept the real controls. */}
+ finally{
+  clearTimeout(timer);
+  for(const animation of animations)animation.cancel();
+  layer.remove();
+  if(dialog._transferOwner===owner){dialog.classList.remove('transferring');dialog._transferCancel=null;}
+ }
 }
 export function wireTurntable(dialog,labels){
  const table=dialog.querySelector('.turntable'),disc=table.querySelector('.playing-disc'),arm=table.querySelector('.tonearm');

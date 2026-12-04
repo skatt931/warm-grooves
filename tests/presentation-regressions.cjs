@@ -26,8 +26,9 @@ async page=>{
  await page.waitForTimeout(150);const after=await page.locator('#photo-dialog .gallery-navigation span').innerText();
  assert(initial!==after,'A single swipe did not change image');
  const next=await page.locator('#photo-dialog .gallery-navigation span').innerText();await page.waitForTimeout(250);assert(await page.locator('#photo-dialog .gallery-navigation span').innerText()===next,'Swipe changed more than one image');
- await photo.click();assert(await page.locator('#photo-dialog').evaluate(el=>el.classList.contains('photo-minimal')),'Image-only view did not open');
- const background=await page.locator('#photo-dialog').evaluate(el=>getComputedStyle(el).backgroundColor);assert(background!=='rgb(13, 14, 11)','Image-only view darkened background');
+ await photo.click();
+ assert(await page.locator('#photo-dialog .photo-top button').isVisible(),'Tapping the photo must not hide close');
+ assert(await page.locator('#photo-dialog .gallery-navigation').isVisible(),'Tapping the photo must not hide navigation');
  assert(errors.length===0,'Page errors: '+errors.join('; '));
- console.log('PASS desktop sleeve/caption; mobile single-swipe and calm tilt viewer');
+ console.log('PASS desktop sleeve/caption; mobile single-swipe and persistent viewer controls');
 }

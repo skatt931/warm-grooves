@@ -1,6 +1,6 @@
 # Vinyl collection
 
-A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline galleries. The landing page focuses on the animated record stack, with a charcoal, copper and ivory palette.
+A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline photo previews. The landing page focuses on the animated record stack, with a charcoal, copper and ivory palette.
 
 ## Run locally
 
@@ -20,23 +20,23 @@ npm run build
 npm run preview
 ```
 
-Open **http://127.0.0.1:4173**. On the first online visit, the service worker saves the complete app, fonts, catalogue, covers and release galleries (approximately 36 MB). After caching finishes, it can be reloaded and browsed offline. Install through the browser's installation menu; a footer install control also appears when the browser exposes the installation prompt. Browser support for installation varies. Service workers require localhost or HTTPS; opening `index.html` directly from the filesystem does not work.
+Open **http://127.0.0.1:4173**. On the first online visit, the service worker saves the app, fonts, catalogue, covers and compact photo previews (about 12 MB for the December 2026 catalogue). Full-size gallery photos are fetched when opened; recently viewed originals are retained up to 72 files or 26 MB. An unvisited full-size image falls back to its bundled preview offline. Explicitly loaded remote originals and linked recordings still require a network connection. Install through the browser's installation menu; a footer install control also appears when the browser exposes the installation prompt. Browser support for installation varies. Service workers require localhost or HTTPS; opening `index.html` directly from the filesystem does not work.
 
 The development server intentionally does not register a service worker. Use the production preview for offline testing.
 
 ## Controls
 
-- Scroll over the record, swipe horizontally, use arrow keys, or use the previous/next buttons.
+- Normal vertical scrolling remains page scrolling. Swipe/scroll horizontally over the crate, use the arrows while focused in the crate, or use the previous/next buttons to change records.
 - Click the sleeve or the turntable action to open a release.
-- The grid button opens all matching records; the shuffle button picks a different record.
+- **All records** opens the grid of matching records; the shuffle button picks a different record.
 - **Filters** in the header (or `/`) opens search, genre, format and sorting controls.
-- **By mood** above the record opens the nine radio stations and their filter in one step. Each pressing belongs to one station, with records ordered by artist for arranging a physical shelf.
+- **By mood** opens the nine mood groups without automatically opening the filter panel. These are exclusive browsing categories. Three optional editorial routes under **From my shelf** can overlap and have shareable URLs, e.g. `/?shelf=last-tram#from-my-shelf`.
 - Change between Ukrainian and English using the header controls. The choice is remembered.
-- Release galleries support thumbnails, previous/next buttons, swiping, and a full-size viewer. Use left/right arrows in the full-size viewer and Escape to close it.
+- The pressing gallery and artist archive are separate. The photo viewer keeps navigation visible; use +/−/Fit, double tap or a pinch to magnify, then drag to pan. A single swipe at fit moves to the next photo; Escape closes and returns to the opener. A larger original is offered when a trusted direct asset exists.
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 
-The turntable is a visual animation, not an audio player. No music files were supplied.
+The turntable is a visual interaction, not an audio player. Some booklets include a clearly labelled, optional source or listening link; nothing autoplays or embeds an external player.
 
 ## Validation
 
@@ -45,7 +45,7 @@ npm test
 npm run build
 ```
 
-The Node tests check source headings, catalogue integrity, local assets, bilingual notes, tracklist parsing, exclusive mood assignments, filters, sorting, navigation, safe rendering, and PWA metadata.
+The Node tests check catalogue integrity, local assets, bilingual notes, tracklists, exclusive mood assignments, navigation, photo gesture math, editorial sources and the PWA cache policy. Run `npm run audit:assets` to validate referenced files and IDs. Run `npm run audit:links` to inventory URLs, or `npm run audit:links -- --check --limit=12 --json` for a bounded network audit. A confirmed 404/410 is distinct from an access denial, temporary failure or unchecked link.
 
 Browser regression checks use Playwright CLI. Start both local servers in separate terminals before running:
 
@@ -61,7 +61,8 @@ They cover both languages, every release dialog, mood stations, search, filters,
 - `public/collection.json`: parsed catalogue and tracklists.
 - `public/tracklist-supplements.json`: four missing single tracklists obtained from their exact Discogs releases.
 - `public/covers/`: local front covers for all 68 editions.
-- `public/gallery.json` and `public/gallery/`: local pressing photos and artwork with source URLs. The number of available photographs varies by edition.
+- `public/gallery.json` and `public/gallery/`: local pressing photos and artwork with source URLs. The number of available photographs varies by edition. The build generates compact previews into `dist/thumbs` without altering originals.
+- `src/editorial-data.js` contains optional bilingual booklets and vetted media links for the pilot releases, separating album-level narrative from the visible pressing detail. `src/curated-shelf.js` defines editorial routes by stable Discogs ID.
 
 To regenerate metadata after editing the source:
 
@@ -75,7 +76,7 @@ Release information and images come from the supplied catalogue and Discogs cont
 
 ### Artist archives
 
-The galleries also include **75 distinct archival images across 58 releases**, including artist portraits, live performances, publicity photos and period documents. The “Artist archive” strip opens the full-size viewer with photograph dates, authors, licenses and links to the original Commons file pages. All images are bundled locally and included in the offline cache.
+The galleries also include **75 distinct archival images across 58 releases**, including artist portraits, live performances, publicity photos and period documents. The “Artist archive” strip opens the full-size viewer with photograph dates, authors, licenses and links to the original Commons file pages. The bundled thumbnails work offline. Full-size local originals are cached only when viewed, with bounded retention.
 
 Dates describe the photograph, not the album. Some images show a different point in the artist's career; they are not presented as recording-session photographs. Releases without a reviewed archival source retain their complete pressing galleries.
 
@@ -83,7 +84,7 @@ The reviewed sources are preserved in `scripts/archive-sources.json`. Run `pytho
 
 ### Physical interactions
 
-- Drag a sleeve horizontally to reveal its neighbours. Longer, faster flicks carry farther through the crate; wheel and arrow navigation still work.
+- Drag a sleeve horizontally to reveal its neighbours. Longer, faster flicks carry farther through the crate; horizontal wheel and crate-focused arrow navigation still work.
 - Album artwork supplies the ambient light color, which blends between releases.
 - Opening and closing a release animates the sleeve and disc between the crate and turntable.
 - Drag the tonearm left to lower it or right to park it. With keyboard focus, use the arrow keys, Home (park), and End (lower).

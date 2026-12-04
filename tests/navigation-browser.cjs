@@ -1,0 +1,38 @@
+async page=>{
+ const assert=(ok,message)=>{if(!ok)throw Error(message);};
+ await page.addInitScript(()=>localStorage.setItem('vinyl-language','uk'));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:1440,height:940});
+ await page.goto('http://127.0.0.1:4173/');
+ const title=page.locator('.record-title h2');await title.waitFor();
+ const first=await title.innerText(), stage=await page.locator('.record-stage').boundingBox();
+ await page.mouse.move(stage.x+stage.width/2,stage.y+stage.height/2);
+ await page.mouse.wheel(0,320);
+ await page.waitForFunction(()=>window.scrollY>100);
+ assert(await title.innerText()===first,'Vertical scrolling cannot flip a record');
+ const shelfControl=page.locator('.cinema-card').first();
+ await shelfControl.focus();
+ await page.keyboard.press('ArrowRight');
+ assert(await title.innerText()===first,'A shelf card never triggers crate shortcuts');
+ await page.locator('.front-sleeve').focus();
+ await page.keyboard.press('ArrowRight');
+ await page.waitForFunction(previous=>document.querySelector('.record-title h2').textContent!==previous,first);
+ assert(await page.locator('.front-sleeve').evaluate(el=>el===document.activeElement),'Crate keyboard focus retained');
+ await page.locator('header .search-toggle').click();
+ await page.locator('#search').fill('Glenn Miller');
+ await page.getByRole('button',{name:'За настроєм',exact:true}).click();
+ await page.locator('.mood-group').waitFor();
+ assert(await page.locator('#filter-panel').isHidden(),'Mood grid opens without expanding filters');
+ assert(await page.locator('.grid-record').count()===2 && await page.locator('.active-filters').innerText().then(x=>x.includes('Glenn Miller')),'Query and summary remain visible');
+ await page.locator('.grid-record').first().click();
+ await page.locator('#detail-title').waitFor();
+ assert(await page.locator('.detail-intro').boundingBox().then(b=>b.y<300),'Title is visible above the record');
+ assert(await page.locator('.edition-facts').getAttribute('open')===null,'Pressing specs are intentionally collapsed');
+ const photoNav=page.getByRole('button',{name:'Фото',exact:true});
+ await photoNav.click();await page.waitForFunction(()=>document.querySelector('.insert-nav [aria-current="location"]')?.dataset.section==='album-photos');
+ await page.locator('#detail-dialog').getByRole('button',{name:'Назад до колекції',exact:true}).click();
+ await page.locator('#detail-dialog').waitFor({state:'hidden'});
+ assert(await page.locator('.grid-record').count()===2,'Close restores the filtered collection');
+ assert(await page.locator('.grid-record').first().evaluate(el=>el===document.activeElement),'Focus returns to the opener');
+ console.log('PASS: natural scrolling, scoped keys, compact filters, visible album title, reading rail and return.');
+}
