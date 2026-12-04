@@ -53,3 +53,7 @@
 .booklet-pages a { color: #294d3f; text-decoration: underline; }
 
 .booklet-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+
+.booklet-cover-page figure { margin: .55rem 0 .75rem; }
+.booklet-cover-page img { display: block; width: min(100%,14rem); height: auto; margin: 0 0 .35rem; box-shadow: .14rem .2rem .3rem #25241e44; }
+.booklet-cover-page figcaption { color: #4c4839; font-size: .75rem; line-height: 1.35; }

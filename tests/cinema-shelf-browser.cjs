@@ -1,0 +1,36 @@
+async page => {
+ const assert=(ok,message)=>{if(!ok)throw Error(message);};
+ await page.addInitScript(()=>localStorage.setItem('vinyl-language','uk'));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('http://127.0.0.1:4173/');
+ const shelf=page.getByRole('region',{name:'Кіно без екрана'});
+ const card=shelf.getByRole('button',{name:'The Alan Parsons Project — I Robot'});
+ await card.waitFor();
+ assert(await shelf.getByRole('button').count()===6,'All curated cards rendered');
+ await card.scrollIntoViewIfNeeded();
+ const before=await page.evaluate(()=>window.scrollY);
+ await card.click();
+ const detail=page.locator('#detail-dialog');
+ await detail.locator('#detail-title').waitFor();
+ assert(await detail.locator('#detail-title').innerText()==='I Robot','Shelf opens I Robot');
+ const booklet=detail.locator('#album-booklet');
+ await booklet.locator('summary').click();
+ assert(await booklet.getByRole('heading').count()===3,'Booklet has a visual, studio and listening section');
+ await booklet.locator('img').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('#album-booklet img')?.naturalWidth>0);
+ const photo=detail.locator('.gallery-image');
+ await photo.click();
+ await page.locator('#photo-dialog').waitFor();
+ await page.keyboard.press('Escape');
+ await detail.waitFor();
+ await page.keyboard.press('Escape');
+ await detail.waitFor({state:'hidden'});
+ assert(await card.evaluate(el=>document.activeElement===el),'Focus returns to the same sleeve card');
+ assert(Math.abs(await page.evaluate(()=>window.scrollY)-before)<=4,'Shelf scroll position is preserved');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'No horizontal overflow');
+ await page.setViewportSize({width:1440,height:1000});
+ await shelf.scrollIntoViewIfNeeded();
+ assert(await shelf.getByRole('button').count()===6,'Curated shelf is visible on desktop');
+ console.log('PASS: six releases, I Robot insert and photo, mobile return position and keyboard focus.');
+}

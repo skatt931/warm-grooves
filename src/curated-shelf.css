@@ -1,0 +1,46 @@
+.cinema-shelf {
+ padding: clamp(1.2rem,4vw,2.4rem);
+ border: 1px solid #82755d;
+ border-radius: .45rem;
+ background: #e8dfcb;
+ color: #2e2a23;
+}
+.cinema-shelf header { max-width: 46rem; margin-bottom: 1.65rem; }
+.cinema-shelf header p { margin: .55rem 0 0; line-height: 1.55; }
+.cinema-shelf h2 {
+ margin: .35rem 0 0;
+ font-family: Georgia,serif;
+ letter-spacing: -.025em;
+ font-size: clamp(1.85rem,4.2vw,3rem);
+}
+.cinema-label { text-transform: uppercase; letter-spacing: .13em; font-size: .73rem; }
+.cinema-shelf ol {
+ margin: 0;
+ padding: 0;
+ list-style: none;
+ display: grid;
+ grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+ gap: .75rem;
+}
+.cinema-shelf li { min-width: 0; }
+.cinema-card {
+ display: grid;
+ grid-template-columns: 3.75rem minmax(0,1fr);
+ gap: .8rem;
+ align-items: start;
+ width: 100%;
+ height: 100%;
+ padding: .8rem;
+ text-align: start;
+ border-radius: .25rem;
+ border: 1px solid #ac9c80;
+ background: #f0e9d8;
+ color: #2e2a23;
+ cursor: pointer;
+}
+.cinema-card:hover { background: #f9f0dc; }
+.cinema-card:focus-visible { outline: 2px solid #5b4530; outline-offset: 3px; }
+.cinema-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .12rem; }
+.cinema-card strong { display: block; font-size: 1rem; line-height: 1.28; overflow-wrap: anywhere; }
+.cinema-artist { display: block; font-size: .72rem; color: #5d4e3b; margin: .12rem 0 .35rem; }
+.cinema-note { display: block; font-size: .84rem; line-height: 1.4; }
