@@ -2,6 +2,8 @@
  width: min(1080px,92%);
  margin: 0 auto;
  scroll-margin-block-start: 1.5rem;
+ /* Shorter shelves must not clamp the page's scroll and pull the tabs away. */
+ min-block-size: calc(100svh - 1.5rem);
  padding: clamp(2.6rem,6vw,5rem) 0;
  overflow-anchor: none;
  background: transparent;
