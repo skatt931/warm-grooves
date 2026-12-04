@@ -101,7 +101,7 @@ export function wireCrate(stage,onAdvance){
     drag.moved=true;
     try{stage.setPointerCapture(event.pointerId);}catch{/* Capture may have already been released. */}
     if(!reduced()){
-     for(const animation of record.getAnimations())if(animation.id==='crate-entry')animation.cancel();
+     for(const animation of record.getAnimations({subtree:true}))if(animation.id==='crate-entry'||animation.id==='crate-vinyl')animation.cancel();
      stage.classList.add('dragging');
     }
    }
@@ -160,17 +160,36 @@ export function departingSleeve(stage,direction){
  const {transform,translate,rotate}=style;
  const x=parseFloat(translate)||0;
  const y=parseFloat(translate.split(' ')[1])||0;
- const image=new Image();
- image.className='departing-record';image.alt='';image.inert=true;
- image.setAttribute('aria-hidden','true');
- image.src=original.currentSrc||original.src;
+ const disc=record.querySelector(':scope > .vinyl');
+ const originalFace=original.getBoundingClientRect(),discFace=disc?.getBoundingClientRect();
+ const minX=Math.min(originalFace.left,discFace?.left??Infinity);
+ const maxX=Math.max(originalFace.right,discFace?.right??-Infinity);
+ const room=direction>0?minX-4:innerWidth-maxX-4;
+ const distance=clamp(room,0,96);
+ const image=document.createElement('div');
+ image.className='departing-record';image.inert=true;image.setAttribute('aria-hidden','true');
+ if(disc){
+  const copy=disc.cloneNode(true),discStyle=getComputedStyle(disc);
+  Object.assign(copy.style,{transform:discStyle.transform,translate:discStyle.translate});
+  image.append(copy);
+ }
+ const sleeve=document.createElement('div');
+ sleeve.className='departing-sleeve';
+ const art=new Image();art.alt='';art.src=original.currentSrc||original.src;
+ sleeve.append(art);image.append(sleeve);
  Object.assign(image.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px',transform,rotate});
  stage.append(image);
- // Both pieces stay on the same vertical line. A real drag keeps its last position.
+ // The whole outgoing record stays on the same vertical line. Keep its travel
+ // within the real viewport where possible, not the inner gutter.
+ const endX=x+(direction>0?-distance:distance);
+ const at=fraction=>`${x+(endX-x)*fraction}px ${y}px`;
  const animation=image.animate([
-  {opacity:1,translate:`${x}px ${y}px`},
-  {opacity:0,translate:`${x+(direction>0?-90:90)}px ${y}px`}
- ],{id:'crate-exit',duration:235,easing:'cubic-bezier(.25,.65,.25,1)'});
+  {opacity:1,translate:at(0),zIndex:5,offset:0},
+  {opacity:1,translate:at(.73),zIndex:5,offset:.39},
+  // Tuck the opaque sleeve behind the incoming record before fading its edge.
+  {opacity:1,translate:at(.73),zIndex:-1,offset:.391},
+  {opacity:0,translate:at(1),zIndex:-1,offset:1}
+ ],{id:'crate-exit',duration:270,easing:'cubic-bezier(.25,.65,.25,1)'});
  let timer;
  const overlay={dispose(){
   clearTimeout(timer);

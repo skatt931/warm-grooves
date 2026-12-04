@@ -27,12 +27,12 @@ The development server intentionally does not register a service worker. Use the
 ## Controls
 
 - Normal vertical scrolling remains page scrolling. Swipe/scroll horizontally over the crate, use the arrows while focused in the crate, or use the previous/next buttons to change records.
-- Click the sleeve or the turntable action to open a release.
-- **All records** opens the grid of matching records; the shuffle button picks a different record.
+- Click or tap the sleeve itself to open a release. It is also a keyboard-operable button.
+- **All records** opens the grid of matching records. Both views default to alphabetical artist and album order; the shuffle button picks a different record.
 - **Filters** in the header (or `/`) opens search, genre, format and sorting controls.
 - **By mood** opens the nine mood groups without automatically opening the filter panel. These are exclusive browsing categories. Three optional editorial routes under **From my shelf** can overlap and have shareable URLs, e.g. `/?shelf=last-tram#from-my-shelf`.
 - Change between Ukrainian and English using the header controls. The choice is remembered.
-- The pressing gallery and artist archive are separate. The photo viewer keeps navigation visible; use +/−/Fit or a pinch to magnify, then drag to pan. A single swipe at fit moves to the next photo; Escape closes and returns to the opener. A larger original is offered when a trusted direct asset exists.
+- The pressing gallery and artist archive are separate. The photo viewer keeps navigation visible; pinch to magnify, then drag to pan. A horizontal swipe at fit moves between photos. With keyboard focus in the viewer, +/− zoom and 0 fits the image; Escape closes and returns to the opener. A larger original is offered when a trusted direct asset exists.
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 
@@ -89,11 +89,13 @@ The reviewed sources are preserved in `scripts/archive-sources.json`. Run `pytho
 ### Physical interactions
 
 - Drag a sleeve horizontally to reveal its neighbours. Longer, faster flicks carry farther through the crate; horizontal wheel and crate-focused arrow navigation still work.
-- Album artwork supplies the ambient light color, which blends between releases.
-- Opening and closing a release animates the sleeve and disc between the crate and turntable.
+- Album artwork supplies the ambient light color. The light stays still between actions instead of running a background animation.
+- As each sleeve settles in the crate, its disc slides out independently. Opening a release then carries the sleeve and disc from the crate to the turntable when the source is visible.
 - Drag the tonearm left to lower it or right to park it. With keyboard focus, use the arrow keys, Home (park), and End (lower).
 - Hold the vinyl with a pointer or hold Space/Enter while it is focused to slow its rotation; release to restore its speed.
 - “Flip record” turns to the next documented side and shows its tracks. “All tracks” restores the complete tracklist.
-- Archive photographs appear as contact prints and lift into the full-size viewer.
+- A photo lifts from its preview into the full-size viewer and returns to it when the same frame is visible. Paging slides the next or previous print in the direction of navigation.
 
 All new motion respects the footer motion setting and the operating system's reduced-motion preference. The scene uses native browser animations and CSS transforms, with no WebGL dependency. The added browser regression suite covers the motion-enabled transitions and interactive controls as well as reduced motion.
+
+**Motion release checklist:** Review motion in a real browser, including at least one narrow and one desktop viewport. Inspect the start, middle, and settled states of a cover change and a photo change, not only their final frames. Keep the scene free of inner-edge crops and preserve the physical sleeve/disc interaction when fixing scroll or performance. Recheck paging, Back, touch and keyboard use, and both reduced-motion controls. Don't add motion to reading or scrolling that doesn't explain an action.

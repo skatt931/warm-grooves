@@ -32,7 +32,7 @@ async page => {
  await page.waitForFunction(()=>document.documentElement.dataset.lighting==='/covers/20.jpg');
  assert(await page.locator('html').evaluate(el=>el.style.getPropertyValue('--album-light'))!==firstLight,'Album-specific light');
  await page.locator('#record-area .front-sleeve').focus();await page.keyboard.press('ArrowLeft');await page.getByRole('heading',{name:'I Robot',exact:true}).waitFor();
- await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
+ await page.locator('.front-sleeve').click();
  assert(await page.locator('.transfer-layer').isVisible(),'Continuous transfer exists');
  await page.screenshot({path:'output/playwright/sleeve-transfer.png'});
  await page.locator('.transfer-layer').waitFor({state:'detached'});
@@ -56,19 +56,19 @@ async page => {
  await page.locator('#detail-dialog').evaluate(el=>{el.scrollTop=0;});
  await page.keyboard.press('Escape');
  await page.locator('.transfer-layer').waitFor({state:'visible'});await page.locator('#detail-dialog').waitFor({state:'hidden'});
- await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
+ await page.setViewportSize({width:390,height:844});await page.locator('.front-sleeve').click();
  await page.locator('.transfer-layer').waitFor({state:'detached'});
  assert(await page.locator('#detail-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth),'Mobile turntable fits');
  await page.locator('.artist-archive').scrollIntoViewIfNeeded();
  await page.screenshot({path:'output/playwright/contact-sheet-mobile.png'});
  await page.locator('.artist-archive button').first().click();
- await page.locator('#photo-dialog img').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
+ await page.waitForFunction(()=>document.querySelector('#photo-dialog[open]:not([data-lifting])'));
  assert(await page.locator('#photo-dialog').isVisible(),'Contact print lifts to viewer');
  await page.keyboard.press('Escape');await page.locator('#photo-dialog').waitFor({state:'hidden'});await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
- await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
+ await page.emulateMedia({reducedMotion:'reduce'});await page.locator('.front-sleeve').click();
  assert(await page.locator('.transfer-layer').count()===0,'Reduced motion skips transfer');
  assert(errors.length===0,'Runtime errors: '+errors.join(';'));
  await page.keyboard.press('Escape');await page.emulateMedia({reducedMotion:'no-preference'});
- await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();await page.keyboard.press('Escape');await page.goto('http://127.0.0.1:5173/#record-12112689');await page.locator('#detail-title').waitFor();await page.locator('.transfer-layer').waitFor({state:'detached'});assert(await page.locator('#detail-dialog').isVisible(),'Interrupted close preserves new release');assert(await page.locator('#detail-title').textContent()==='Yeni Bir Gün','New release after interrupted transition');await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
+ await page.locator('.front-sleeve').click();await page.keyboard.press('Escape');await page.goto('http://127.0.0.1:5173/#record-12112689');await page.locator('#detail-title').waitFor();await page.locator('.transfer-layer').waitFor({state:'detached'});assert(await page.locator('#detail-dialog').isVisible(),'Interrupted close preserves new release');assert(await page.locator('#detail-title').textContent()==='Yeni Bir Gün','New release after interrupted transition');await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
  console.log('PASS: drag/inertia, adaptive light, forward/reverse transfer, sides/tracks, tonearm, braking, contact sheet, reduced motion and mobile.');
 }

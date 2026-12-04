@@ -86,7 +86,7 @@ async sharedPage=>{
  assert(await page.locator('html').getAttribute('lang')==='en'&&await page.locator('html').getAttribute('data-motion')===changed,'Locale and motion survive reload');
  if(changed!=='off')await motion.click();
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.locator('.put-on').click();await waitDialog(true);
+ await page.locator('.front-sleeve').click();await waitDialog(true);
  assert(await page.locator('.transfer-layer').count()===0,'Motion preference prevents sleeve transfer even without OS reduced motion');
  const turntable=page.locator('.turntable');
  const pause=action('rotation','#detail-dialog');

@@ -32,7 +32,7 @@ async (page) => {
  await page.locator('.empty').getByRole('button',{name:'Clear filters'}).click();
  await page.getByLabel('All formats',{exact:true}).selectOption('single');
  assert((await page.locator('.record-number').textContent()).includes('/ 04'),'Four singles');
- await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
+ await page.locator('.front-sleeve').click();
  assert(await page.locator('.tracklist li').count()===2,'Single tracklist');
  await page.keyboard.press('Escape');
  await page.locator('#filter-panel').getByRole('button',{name:'Clear filters',exact:true}).click();
@@ -85,7 +85,7 @@ async (page) => {
  await page.getByRole('button',{name:'Close',exact:true}).click();
  await page.getByRole('button',{name:'Back to the collection',exact:true}).click();
  await page.getByRole('button',{name:'УКР',exact:true}).click();
- await page.getByRole('button',{name:'Покласти на програвач',exact:true}).click();
+ await page.locator('.front-sleeve').click();
  assert(await page.locator('.story-note').count()===6,'Ukrainian extended notes');
  await page.locator('.story-note summary').first().click();
  assert(await page.locator('.story-note').first().getAttribute('open')!==null,'Expandable history');
@@ -98,7 +98,7 @@ async (page) => {
  await page.setViewportSize({width:390,height:844});
  await page.evaluate(()=>scrollTo(0,0));
  await page.screenshot({path:'output/playwright/mobile-ukrainian.png',fullPage:true});
- await page.getByRole('button',{name:'Покласти на програвач',exact:true}).click();
+ await page.locator('.front-sleeve').click();
  assert(await page.locator('#detail-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth),'No mobile detail overflow');
  await page.screenshot({path:'output/playwright/detail-mobile.png'});
  await page.keyboard.press('Escape');
@@ -109,7 +109,7 @@ async (page) => {
  await page.locator('#detail-title').waitFor();
  assert(await page.locator('#detail-title').textContent()==='I Robot','Direct record URL');
  await page.keyboard.press('Escape');
- await page.getByRole('button',{name:'Покласти на програвач',exact:true}).click();
+ await page.locator('.front-sleeve').click();
  await page.goBack();
  assert(!await page.locator('#detail-dialog').isVisible(),'Browser back closes release');
  await page.goForward();

@@ -3,8 +3,8 @@ import {wirePhotoViewer} from './photo-gestures.js';
 import {reduced} from './experience.js';
 
 const labels={
- uk:{pressing:'Фото мого видання',openArchive:'Відкрити архівне фото',viewer:'Перегляд фото',source:'Відкрити джерело',larger:'Завантажити оригінал',largerError:'Більше зображення недоступне. Залишився локальний знімок.',loading:'Завантаження оригіналу…',offlinePreview:'Офлайн-мініатюра. Більший файл доступний після завантаження.',zoomIn:'Збільшити',zoomOut:'Зменшити',fit:'Вмістити',zoom:'Масштаб фото'},
- en:{pressing:'Photos of my pressing',openArchive:'Open archive photo',viewer:'Photo viewer',source:'Open source',larger:'Load original',largerError:'The larger image is unavailable. The local image is still shown.',loading:'Loading original…',offlinePreview:'Offline thumbnail. Load the larger file when it is available.',zoomIn:'Zoom in',zoomOut:'Zoom out',fit:'Fit',zoom:'Photo zoom'}
+ uk:{pressing:'Фото мого видання',openArchive:'Відкрити архівне фото',viewer:'Перегляд фото',source:'Відкрити джерело',larger:'Завантажити оригінал',largerError:'Більше зображення недоступне. Залишився локальний знімок.',loading:'Завантаження оригіналу…',offlinePreview:'Офлайн-мініатюра. Більший файл доступний після завантаження.',keyboard:'Клавіші + і − змінюють масштаб, 0 повертає фото до розміру екрана.'},
+ en:{pressing:'Photos of my pressing',openArchive:'Open archive photo',viewer:'Photo viewer',source:'Open source',larger:'Load original',largerError:'The larger image is unavailable. The local image is still shown.',loading:'Loading original…',offlinePreview:'Offline thumbnail. Load the larger file when it is available.',keyboard:'Use + or − to zoom and 0 to fit the image.'}
 };
 const ext=(url,text)=>{
  const href=safeUrl(url||'');
@@ -16,8 +16,8 @@ const formatCount=(i,n)=>`${String(i+1).padStart(2,'0')} / ${String(n).padStart(
 export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon,asset}){
  const copy=labels[lang]||labels.en;
  const sets={pressing,archive};
- let installed=true,pressingIndex=0,mode='pressing',index=0,opener=null,gesture=null,request=0,closing=null;
- const photoMotion=new WeakMap();
+ let installed=true,pressingIndex=0,mode='pressing',index=0,opener=null,openedIndex=0,gesture=null,request=0,closing=null,lift=null;
+ const pages=new Map();
  const sourceLink=(photo,set)=>ext(set==='archive'?photo.source||photo.page:photo.releaseUrl||record.url||photo.source,copy.source);
  function credits(photo,set){
   if(set==='pressing'){
@@ -46,7 +46,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   </div>`;
  content.innerHTML=`<section class="pressing-gallery" aria-label="${e(copy.pressing)}">
   <h4 class="gallery-set-label">${e(copy.pressing)}</h4>
-  <button type="button" class="gallery-image" data-action="photo-full" aria-label="${e(t('enlarge'))}"><img alt="" decoding="async"><span>${e(t('enlarge'))}</span></button>
+  <button type="button" class="gallery-image" data-action="photo-full" aria-label="${e(t('enlarge'))}"><span class="photo-plane"><img alt="" decoding="async"></span><span>${e(t('enlarge'))}</span></button>
   ${nav('inline')}<div class="gallery-thumbnails" role="group" aria-label="${e(copy.pressing)}">
   ${pressing.map((photo,i)=>`<button type="button" data-photo="${i}" aria-label="${e(alt(photo,'pressing',i))}" aria-pressed="false">${thumb(photo)}</button>`).join('')}
   </div><p class="photo-credit"></p></section>
@@ -75,37 +75,155 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   root.querySelector('[data-photo-count]').textContent=formatCount(i,n);
   for(const button of root.querySelectorAll('[data-action]'))button.disabled=n<2;
  }
- function softenPhoto(image){
-  photoMotion.get(image)?.effect?.cancel();
-  const state={effect:null};
-  photoMotion.set(image,state);
-  if(reduced()||typeof image.animate!=='function')return;
-  // Wait for this frame to decode, not for the previous frame or the next tap.
-  image.decode?.().then(()=>{
-   if(photoMotion.get(image)!==state||!image.isConnected||!installed||reduced())return;
-   state.effect=image.animate([{opacity:.55},{opacity:1}],{
-    duration:160,easing:'cubic-bezier(.22,.75,.2,1)'
-   });
-  },()=>{});
+ const usable=image=>image?.complete&&image.naturalWidth>0;
+ const paintedBox=image=>{
+  if(!usable(image))return null;
+  const r=image.getBoundingClientRect();
+  if(!r.width||!r.height)return null;
+  const fit=getComputedStyle(image).objectFit;
+  if(fit!=='contain'&&fit!=='scale-down')return r;
+  const ratio=Math.min(r.width/image.naturalWidth,r.height/image.naturalHeight,fit==='scale-down'?1:Infinity);
+  const width=image.naturalWidth*ratio,height=image.naturalHeight*ratio;
+  return {left:r.left+(r.width-width)/2,top:r.top+(r.height-height)/2,width,height};
+ };
+ function stopPage(plane){
+  pages.get(plane)?.stop();
+  pages.delete(plane);
+ }
+ function pagePhoto(image,direction,render){
+  const plane=image.parentElement, viewport=plane.parentElement;
+  const current=pages.get(plane);
+  const oldPlane=usable(image)&&!plane.hasAttribute('data-awaiting-photo')&&
+   (Number(getComputedStyle(plane).opacity)>.52||!current?.outgoing)?plane:current?.outgoing;
+  const old=oldPlane?.querySelector('img');
+  const clone=old?.cloneNode(false);
+  const oldStyle=oldPlane?getComputedStyle(oldPlane):null;
+  const departedFrom=oldStyle?{transform:oldStyle.transform,opacity:oldStyle.opacity}:null;
+  stopPage(plane);
+  if(!direction||reduced()||typeof plane.animate!=='function'){render();return;}
+  const outgoing=clone?document.createElement('div'):null;
+  const effects=[];
+  let timer=0,readyDelay=0,loadTimeout=0,ended=false,ready=false,revealed=false;
+  const state={outgoing,stop:()=>{
+   ended=true;clearTimeout(timer);clearTimeout(readyDelay);clearTimeout(loadTimeout);
+   plane.removeAttribute('data-awaiting-photo');
+   for(const effect of effects)effect.cancel();
+   outgoing?.remove();
+   image.removeEventListener('load',loaded);image.removeEventListener('error',failed);
+  }};
+  const finish=()=>{if(pages.get(plane)===state)stopPage(plane);};
+  const travel=Math.min(100,Math.max(51,viewport.clientWidth*.17));
+  const animate=(node,frames,duration,id)=>{
+   const effect=node.animate(frames,{id,duration,fill:'both',easing:'cubic-bezier(.22,.71,.24,1)'});
+   effects.push(effect);return effect;
+  };
+  if(outgoing){
+   outgoing.className='photo-plane photo-outgoing';outgoing.setAttribute('aria-hidden','true');outgoing.inert=true;
+   clone.removeAttribute('id');clone.alt='';outgoing.append(clone);plane.after(outgoing);
+   animate(outgoing,[departedFrom,{transform:`translateX(${-direction*travel}px)`,opacity:.38}],200,'photo-page-out');
+  }
+  plane.setAttribute('data-awaiting-photo','');
+  pages.set(plane,state);
+  function reveal(){
+   if(ended||revealed||pages.get(plane)!==state)return;
+   revealed=true;
+   if(reduced()){finish();return;}
+   plane.removeAttribute('data-awaiting-photo');
+   if(outgoing){
+    // Continue the departing frame under the incoming image, not back to its starting point.
+    animate(outgoing,[{transform:getComputedStyle(outgoing).transform,opacity:getComputedStyle(outgoing).opacity},
+      {transform:`translateX(${-direction*(travel+26)}px)`,opacity:0}],215,'photo-page-exit');
+   }
+   const effect=animate(plane,[{transform:`translateX(${direction*travel}px)`,opacity:.32},{transform:'translateX(0)',opacity:1}],265,'photo-page-in');
+   effect.onfinish=finish;timer=setTimeout(finish,345);
+  }
+  function loaded(){
+   if(ended||ready||!usable(image))return;
+   ready=true;clearTimeout(loadTimeout);
+   const displayed=()=>{if(!ended&&!revealed){clearTimeout(readyDelay);readyDelay=setTimeout(reveal,35);}};
+   // A decode failure or a suspended animation timeline must not hold the viewer.
+   readyDelay=setTimeout(reveal,375);
+   if(typeof image.decode==='function')image.decode().then(displayed,displayed);else displayed();
+  }
+  function failed(){if(ended||ready)return;clearTimeout(loadTimeout);loadTimeout=setTimeout(()=>{
+   if(!usable(image)&&!image.complete){loadTimeout=setTimeout(reveal,2200);return;}
+   if(!ready){ready=true;reveal();}
+  },90);}
+  image.addEventListener('load',loaded);image.addEventListener('error',failed);
+  render();loaded();
+  if(!ready)loadTimeout=setTimeout(()=>{if(!ready){ready=true;reveal();}},4500);
+ }
+ function stopLift(){
+  if(!lift)return;
+  clearTimeout(lift.timer);lift.node?.remove();
+  for(const effect of lift.effects)effect.cancel();
+  dialog.removeAttribute('data-lifting');
+  lift=null;
+ }
+ function expectedFit(plane,image,source){
+  const area=plane.getBoundingClientRect();
+  const width=Number(image.getAttribute('width'))||source.naturalWidth;
+  const height=Number(image.getAttribute('height'))||source.naturalHeight;
+  const ratio=Math.min(1,area.width/width,area.height/height),w=width*ratio,h=height*ratio;
+  return {left:area.left+(area.width-w)/2,top:area.top+(area.height-h)/2,width:w,height:h};
+ }
+ function liftPhoto(from,to,{reverse=false,onfinish=()=>{}}={}){
+  const plane=dialog.querySelector('.gallery-stage .photo-plane:not(.photo-outgoing)');
+  const fromBox=paintedBox(from),source=fromBox?from.cloneNode(false):null;
+  const toBox=paintedBox(to)||(!reverse&&fromBox?expectedFit(plane,to,from):null);
+  stopLift();
+  const fromVisible=fromBox&&fromBox.top+fromBox.height>0&&fromBox.top<innerHeight;
+  const toVisible=toBox&&toBox.top+toBox.height>0&&toBox.top<innerHeight;
+  const matched=fromVisible&&toVisible&&Math.abs(Math.log((fromBox.width/fromBox.height)/(toBox.width/toBox.height)))<.24;
+  const effects=[];
+  const duration=reverse?235:350,easing='cubic-bezier(.34,.04,.22,1)';
+  let node=null;
+  const play=(el,keyframes,id)=>{const a=el.animate(keyframes,{id,duration,easing,fill:'both'});effects.push(a);return a;};
+  if(matched){
+   const imageNode=source;imageNode.removeAttribute('style');imageNode.alt='';
+   const base=toBox;
+   node=document.createElement('div');node.className='gallery-lift';node.inert=true;node.setAttribute('aria-hidden','true');
+   Object.assign(node.style,{left:base.left+'px',top:base.top+'px',width:base.width+'px',height:base.height+'px'});
+   node.append(imageNode);dialog.append(node);dialog.setAttribute('data-lifting','');
+   const start=`translate3d(${fromBox.left-base.left}px,${fromBox.top-base.top}px,0) scale(${fromBox.width/base.width},${fromBox.height/base.height})`;
+   const frame=[{transform:start,opacity:1}];
+   if(!reverse&&Math.abs(fromBox.top-base.top)<30&&Math.abs(fromBox.width-base.width)<50)
+    frame.push({transform:'translate3d(-4px,-12px,0) scale(1.025)',offset:.72,opacity:1});
+   frame.push({transform:'none',opacity:1});
+   play(node,frame,reverse?'photo-return':'photo-lift');
+   play(plane,reverse?[{opacity:0},{opacity:0}]:[{opacity:0,offset:0},{opacity:0,offset:.60},{opacity:1,offset:1}],'photo-lift-surface');
+  }else{
+   play(plane,reverse?[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.965)'}]
+    :[{opacity:.25,transform:'translateY(12px) scale(.96)'},{opacity:1,transform:'none'}],reverse?'photo-return-fallback':'photo-lift-fallback');
+  }
+  play(plane.parentElement,reverse?[{backgroundColor:'#171a14'},{backgroundColor:'transparent'}]
+    :[{backgroundColor:'transparent'},{backgroundColor:'#171a14'}],'photo-stage-veil');
+  play(dialog,reverse?[{backgroundColor:'#131610'},{backgroundColor:'rgba(19,22,16,.22)'}]
+    :[{backgroundColor:'rgba(19,22,16,.22)'},{backgroundColor:'#131610'}],'photo-veil');
+  for(const el of [dialog.querySelector('.photo-top'),dialog.querySelector('.gallery-viewer-kit')])
+   play(el,reverse?[{opacity:1},{opacity:0}]:[{opacity:0,offset:0},{opacity:.44,offset:.46},{opacity:1,offset:1}],'photo-kit');
+  const finish=()=>{if(lift?.effects!==effects)return;stopLift();onfinish();};
+  lift={node,effects,timer:setTimeout(finish,duration+85)};
+  effects[0].onfinish=finish;
  }
  function closeViewer(){
   if(!dialog.open||closing)return;
-  if(reduced()||typeof dialog.animate!=='function'){dialog.close();return;}
-  const effect=dialog.animate([{opacity:1},{opacity:0}],{duration:135,easing:'ease-in',fill:'forwards'});
-  const finish=()=>{
-   if(closing?.effect!==effect)return;
-   clearTimeout(closing.timer);closing=null;
-   if(dialog.open)dialog.close();
-   effect.cancel();
-  };
-  closing={effect,timer:setTimeout(finish,190)};
-  effect.onfinish=finish;
+  if(reduced()||typeof dialog.animate!=='function'){stopLift();dialog.close();return;}
+  const image=dialog.querySelector('.gallery-stage .photo-plane:not(.photo-outgoing) img');
+  const originImage=opener?.querySelector('.photo-plane:not(.photo-outgoing) img, :scope > img, picture img');
+  const exiting=lift?.node?.querySelector('img')||image;
+  const reverse=gesture?.scale===1&&(opener===openerButton||openedIndex===index);
+  stopPage(image.parentElement);
+  closing=true;dialog.setAttribute('data-gallery-closing','');
+  liftPhoto(exiting,reverse?originImage:null,{reverse:true,onfinish:()=>{
+   closing=null;dialog.removeAttribute('data-gallery-closing');if(dialog.open)dialog.close();
+  }});
  }
- function updatePressing(i,animate=false){
+ function updatePressing(i,direction=0){
   const changed=pressingIndex!==i;pressingIndex=i;
   const photo=pressing[i];
-  setImage(inlineImg,photo,'pressing',i);inlineCredit.innerHTML=credits(photo,'pressing');
-  if(animate&&changed)softenPhoto(inlineImg);
+  if(changed||!inlineImg.getAttribute('src'))pagePhoto(inlineImg,direction,()=>setImage(inlineImg,photo,'pressing',i));
+  inlineCredit.innerHTML=credits(photo,'pressing');
   updateNav(content.querySelector('[data-photo-nav="inline"]'),i,pressing.length);
   thumbButtons.forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',String(i===j));});
  }
@@ -116,16 +234,9 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
     <div><strong data-photo-set></strong><span>${e(record.artist)} — ${e(record.title)}</span></div>
     <button type="button" class="icon-button" data-action="photo-close" aria-label="${e(t('close'))}">${icon('close')}</button>
    </div>
-   <div class="full-photo gallery-stage" tabindex="0" role="group" aria-label="${e(copy.viewer)}"><img alt="" draggable="false"></div>
+   <div class="full-photo gallery-stage" tabindex="0" role="group" aria-label="${e(copy.viewer)}" aria-description="${e(copy.keyboard)}"><div class="photo-plane"><img alt="" draggable="false"></div></div>
    <div class="gallery-viewer-kit">
     ${nav('viewer')}
-    <div class="gallery-zoom" role="group" aria-label="${e(copy.zoom)}">
-     <button type="button" data-zoom="out" class="round-button" aria-label="${e(copy.zoomOut)}">−</button>
-     <button type="button" data-zoom="fit" class="gallery-fit">${e(copy.fit)}</button>
-     <button type="button" data-zoom="in" class="round-button" aria-label="${e(copy.zoomIn)}">+</button>
-
-    </div>
-
     <div class="gallery-photo-meta">
      <p class="photo-credit"></p><span data-photo-size></span>
      <button type="button" data-photo-original hidden>${e(copy.larger)}</button>
@@ -134,23 +245,16 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
    </div>`;
   const stage=dialog.querySelector('.gallery-stage');
   const image=stage.querySelector('img');
-  gesture=wirePhotoViewer(stage,image,{onSwipe:navigateViewer,onTransform:({scale})=>{
-   for(const name of ['out','fit'])dialog.querySelector(`[data-zoom="${name}"]`).setAttribute('aria-disabled',String(scale<=1.001));
-   dialog.querySelector('[data-zoom="in"]').setAttribute('aria-disabled',String(scale>=3.999));
-  }});
+  gesture=wirePhotoViewer(stage,image,{onSwipe:navigateViewer});
+  stage.addEventListener('pointerdown',()=>{if(!closing)stopLift();});
   image.addEventListener('load',()=>{if(image.naturalWidth)dialog.querySelector('[data-photo-size]').textContent=`${image.naturalWidth} × ${image.naturalHeight} px`;});
   dialog.querySelector('[data-action="photo-close"]').onclick=closeViewer;
   dialog.querySelector('[data-action="photo-prev"]').onclick=()=>navigateViewer(-1);
   dialog.querySelector('[data-action="photo-next"]').onclick=()=>navigateViewer(1);
-  const zooms={in:()=>gesture.zoomIn(),out:()=>gesture.zoomOut(),fit:()=>gesture.reset(true)};
-  dialog.querySelectorAll('[data-zoom]').forEach(button=>button.onclick=()=>{
-   if(button.getAttribute('aria-disabled')!=='true')zooms[button.dataset.zoom]();
-  });
   dialog.querySelector('[data-photo-original]').onclick=loadOriginal;
  }
- function refreshViewer(animate=false){
+ function refreshViewer(direction=0){
   request++;
-  gesture.reset();
   const list=sets[mode],photo=list[index],size=dims(photo);
   dialog.querySelector('[data-photo-set]').textContent=mode==='archive'?t('archive'):copy.pressing;
   updateNav(dialog.querySelector('[data-photo-nav="viewer"]'),index,list.length);
@@ -160,9 +264,8 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   const original=dialog.querySelector('[data-photo-original]');
   original.disabled=false;
   original.hidden=!originalPath(photo);
-  const image=dialog.querySelector('.gallery-stage img');
-  setImage(image,photo,mode,index);
-  if(animate)softenPhoto(image);
+  const image=dialog.querySelector('.gallery-stage .photo-plane:not(.photo-outgoing) img');
+  pagePhoto(image,direction,()=>{gesture.reset();setImage(image,photo,mode,index);});
  }
  function originalPath(photo){
   const local=photo.highResSrc;
@@ -180,10 +283,10 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   try{
    await image.decode();
    if(request!==id||!dialog.open)return;
-   const displayed=dialog.querySelector('.gallery-stage img');
+   const displayed=dialog.querySelector('.gallery-stage .photo-plane:not(.photo-outgoing) img');
    displayed.referrerPolicy='no-referrer';displayed.dataset.preview='false';
    displayed.width=image.naturalWidth;displayed.height=image.naturalHeight;displayed.src=url;
-   status.textContent='';if(document.activeElement===button)dialog.querySelector('[data-zoom="in"]').focus({preventScroll:true});button.hidden=true;
+   status.textContent='';if(document.activeElement===button)dialog.querySelector('.gallery-stage').focus({preventScroll:true});button.hidden=true;
   }catch{
    if(request!==id||!dialog.open)return;
    status.textContent=copy.largerError;button.disabled=false;
@@ -195,29 +298,40 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   if(list.length<2)return;
   index=nextIndex(index,delta,list.length);
   if(mode==='pressing')updatePressing(index);
-  refreshViewer(true);
+  stopLift();refreshViewer(delta);
  }
- function open(set,i,origin){
-  request++;
-  mode=set;index=i;opener=origin;
+ function open(set,i,origin,pointer){
+  request++;stopLift();closing=null;
+  mode=set;index=i;openedIndex=i;opener=origin;
+  dialog.removeAttribute('data-gallery-closing');
   gesture?.destroy();
-  buildViewer();refreshViewer();dialog.showModal();
-  dialog.querySelector('[data-action="photo-close"]').focus({preventScroll:true});
+  buildViewer();refreshViewer();
+  dialog.toggleAttribute('data-pointer-open',pointer);dialog.showModal();
+  const stage=dialog.querySelector('.gallery-stage');
+  (pointer?stage:dialog.querySelector('[data-action="photo-close"]')).focus({preventScroll:true});
+  if(!reduced()&&typeof dialog.animate==='function'){
+   const displayed=stage.querySelector('img'),source=origin?.querySelector('.photo-plane:not(.photo-outgoing) img, :scope > img, picture img');
+   // The viewer may already have the exact decoded source in its inline preview.
+   liftPhoto(source,displayed);
+  }
  }
  function close(){
   if(!installed||dialog.open)return;
-  if(closing){clearTimeout(closing.timer);closing.effect.cancel();closing=null;}
+  stopLift();closing=null;dialog.removeAttribute('data-pointer-open');dialog.removeAttribute('data-gallery-closing');
+  const plane=dialog.querySelector('.gallery-stage .photo-plane:not(.photo-outgoing)');if(plane)stopPage(plane);
   request++;
   gesture?.destroy();gesture=null;
   if(content.closest('dialog')?.open)opener?.focus({preventScroll:true});
  }
  function key(event){
   if(!dialog.open||event.ctrlKey||event.metaKey||event.altKey)return;
+  dialog.removeAttribute('data-pointer-open');
+  if(closing)return;
   const {key}=event;
   const isStage=event.target===dialog.querySelector('.gallery-stage');
   if(['+','=','-','0'].includes(key)){
-   event.preventDefault();
-   if(key==='0')gesture.reset();else if(key==='-')gesture.zoomOut();else gesture.zoomIn();
+   event.preventDefault();stopLift();
+   if(key==='0')gesture.reset(true);else if(key==='-')gesture.zoomOut();else gesture.zoomIn();
   }else if(isStage&&gesture?.scale>1&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)){
    event.preventDefault();gesture.shift(key==='ArrowLeft'?65:key==='ArrowRight'?-65:0,key==='ArrowUp'?65:key==='ArrowDown'?-65:0);
   }else if(key==='ArrowLeft'||key==='ArrowRight'){event.preventDefault();navigateViewer(key==='ArrowLeft'?-1:1);}
@@ -225,11 +339,11 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  dialog.onclose=close;
  dialog.oncancel=event=>{event.preventDefault();closeViewer();};
  dialog.onkeydown=key;
- openerButton.onclick=()=>open('pressing',pressingIndex,openerButton);
- content.querySelector('[data-action="photo-prev"]').onclick=()=>updatePressing(nextIndex(pressingIndex,-1,pressing.length),true);
- content.querySelector('[data-action="photo-next"]').onclick=()=>updatePressing(nextIndex(pressingIndex,1,pressing.length),true);
- for(const b of thumbButtons)b.onclick=()=>updatePressing(Number(b.dataset.photo),true);
- for(const b of content.querySelectorAll('[data-archive]'))b.onclick=()=>open('archive',Number(b.dataset.archive),b);
+ openerButton.onclick=event=>open('pressing',pressingIndex,openerButton,event.detail>0);
+ content.querySelector('[data-action="photo-prev"]').onclick=()=>updatePressing(nextIndex(pressingIndex,-1,pressing.length),-1);
+ content.querySelector('[data-action="photo-next"]').onclick=()=>updatePressing(nextIndex(pressingIndex,1,pressing.length),1);
+ for(const b of thumbButtons)b.onclick=()=>{const next=Number(b.dataset.photo);updatePressing(next,Math.sign(next-pressingIndex));};
+ for(const b of content.querySelectorAll('[data-archive]'))b.onclick=event=>open('archive',Number(b.dataset.archive),b,event.detail>0);
  let previewTouch=null;
  openerButton.addEventListener('touchstart',event=>{
   previewTouch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
@@ -237,18 +351,20 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  openerButton.addEventListener('touchend',event=>{
   if(!previewTouch||event.changedTouches.length!==1)return;
   const touch=event.changedTouches[0],x=touch.clientX-previewTouch.x,y=touch.clientY-previewTouch.y;
-  previewTouch=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){event.preventDefault();updatePressing(nextIndex(pressingIndex,x<0?1:-1,pressing.length),true);}
+  previewTouch=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){event.preventDefault();updatePressing(nextIndex(pressingIndex,x<0?1:-1,pressing.length),x<0?1:-1);}
  });
  openerButton.addEventListener('touchcancel',()=>{previewTouch=null;});
  updatePressing(0);
  const dispose=()=>{
   installed=false;request++;gesture?.destroy();
-  if(closing){clearTimeout(closing.timer);closing.effect.cancel();closing=null;}
+  stopLift();closing=null;dialog.removeAttribute('data-pointer-open');dialog.removeAttribute('data-gallery-closing');
+  const plane=dialog.querySelector('.gallery-stage .photo-plane:not(.photo-outgoing)');if(plane)stopPage(plane);
+  for(const plane of pages.keys())stopPage(plane);
   dialog.onclose=dialog.oncancel=dialog.onkeydown=null;
  };
- dispose.openPressing=(number,origin)=>{
+ dispose.openPressing=(number,origin,pointer=false)=>{
   if(!installed||!Number.isInteger(number)||!pressing[number])return false;
-  updatePressing(number);open('pressing',number,origin||openerButton);return true;
+  updatePressing(number);open('pressing',number,origin||openerButton,pointer);return true;
  };
  return dispose;
 }

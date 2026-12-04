@@ -19,11 +19,23 @@
    Artwork colour is still sampled; only the affected surfaces repaint once. */
 html {transition:none}
 body::after,.record-stage::before {animation:none;transition:none}
-.record-stage {overflow:clip;overflow-clip-margin:18px}
+/* The hero has a viewport edge, not a crop around the padded crate. A cover and
+   its shadow can cross the player gutter without hitting an invisible box. */
+.hero {overflow-x:clip;overflow-y:visible}
+.hero .record-stage {overflow:visible}
+@media (max-width:760px) {
+ .hero .record-stage {width:100vw;margin-inline:calc((100% - 100vw)/2)}
+}
 .record-stage .main-record,.record-stage .back-sleeve {animation:none}
 .record-stage .departing-record {
- position:absolute;display:block;object-fit:cover;pointer-events:none;z-index:5;
+ position:absolute;display:block;pointer-events:none;z-index:5;
 }
+.departing-sleeve {
+ position:absolute;inset:0;z-index:3;overflow:hidden;
+ box-shadow:-3px 4px 1px #382b2340,0 14px 25px #25180f45;
+}
+.departing-sleeve img {display:block;width:100%;height:100%;object-fit:cover}
+.record-stage .departing-record .vinyl {transition:none}
 .sleeve-open {transition:opacity .15s ease,transform .15s var(--ease)}
 @media (hover:none) {
  .record-stage .main-record:hover {transform:rotate(-7deg) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
@@ -41,3 +53,11 @@ body::after,.record-stage::before {animation:none;transition:none}
 /* The arm returns to rest for a flip; direct manipulation never trails a pointer. */
 .turntable .tonearm {animation:none;transition:transform .16s var(--ease)}
 .turntable .tonearm[data-dragging] {transition:none}
+
+/* A virtual or hardware keyboard keeps the same visible focus treatment. */
+html[data-input=pointer] :is(a,button,summary,[tabindex]):not(input,textarea,select):focus-visible {outline:none!important}
+/* Avoid a lingering hover highlight after touch. The visible cover still opens
+   with the same activation target for touch, mouse and keyboard. */
+@media (hover:none) {
+ .record-stage .front-sleeve .sleeve-open {opacity:0}
+}

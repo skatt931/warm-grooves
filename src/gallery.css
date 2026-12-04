@@ -2,7 +2,7 @@
 .gallery-thumbnails img{width:100%;height:100%;object-fit:cover}
 .archive-strip img{object-fit:contain}
 .pressing-gallery .photo-credit a,.gallery-viewer .photo-credit a{color:var(--rust)}
-.gallery-navigation button:focus-visible,.gallery-zoom button:focus-visible,.gallery-stage:focus-visible,
+.gallery-navigation button:focus-visible,.gallery-stage:focus-visible,
 .gallery-viewer .photo-top button:focus-visible,[data-photo-original]:focus-visible{
  outline:2px solid var(--rust);outline-offset:3px;
 }
@@ -38,16 +38,12 @@
 #photo-dialog.gallery-viewer .gallery-viewer-kit{
  padding:.45rem clamp(.85rem,3vw,1.5rem) max(.6rem,env(safe-area-inset-bottom));
  min-width:0;display:grid;justify-items:center;
- grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .65rem;
+ grid-template-columns:minmax(0,1fr);gap:.15rem .65rem;
  font-size:.72rem;
 }
 #photo-dialog.gallery-viewer .gallery-navigation{
  display:flex;gap:clamp(.28rem,1.7vw,.7rem);align-items:center;justify-content:center;
  padding:0;min-width:0;white-space:nowrap;
-}
-.gallery-viewer .gallery-zoom{
- display:flex;gap:.12rem;align-items:center;justify-content:center;
- min-width:0;white-space:nowrap;
 }
 .gallery-viewer .gallery-viewer-kit button{flex-shrink:0}
 .gallery-viewer .gallery-viewer-kit .round-button{
@@ -57,11 +53,8 @@
  content:'';position:absolute;inset:7px;border:1px solid var(--line);border-radius:100%;
  pointer-events:none;
 }
-.gallery-viewer .gallery-viewer-kit .round-button:hover::before{border-color:var(--rust)}
-.gallery-viewer .gallery-zoom .round-button{font-size:1.2rem}
-.gallery-viewer .gallery-fit{
- min-height:44px;min-width:44px;padding:0 .25rem;
- text-decoration:underline;text-underline-offset:.2em;color:var(--ink);
+@media (hover:hover) {
+ .gallery-viewer .gallery-viewer-kit .round-button:hover::before{border-color:var(--rust)}
 }
 .gallery-viewer [aria-disabled="true"],.gallery-viewer button:disabled{opacity:.55}
 .gallery-viewer [data-photo-count]{font-variant-numeric:tabular-nums}
@@ -77,19 +70,40 @@
 .gallery-viewer [data-original-status]:not(:empty){width:100%}
 @media(max-width:760px){
  #photo-dialog.gallery-viewer{height:100dvh;max-height:none;border:0}
- #photo-dialog.gallery-viewer .gallery-viewer-kit{
-  grid-template-columns:minmax(0,1fr);
- }
-
  .gallery-viewer .gallery-photo-meta{max-height:3.6rem}
 }
-@media(max-height:460px){
- #photo-dialog.gallery-viewer .gallery-viewer-kit{grid-template-columns:repeat(2,minmax(0,1fr))}
-
+#photo-dialog.gallery-viewer[open]{animation:none}
+#photo-dialog.gallery-viewer[data-lifting]{overflow:visible}
+#photo-dialog.gallery-viewer[data-pointer-open] .gallery-stage:focus{outline:none}
+#photo-dialog.gallery-viewer[data-gallery-closing] .gallery-stage{pointer-events:none}
+#photo-dialog.gallery-viewer .gallery-stage{height:auto;isolation:isolate}
+#photo-dialog.gallery-viewer .gallery-stage .photo-plane{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+#photo-dialog.gallery-viewer .gallery-stage .photo-outgoing{z-index:0}
+.pressing-gallery .gallery-image .photo-plane,
+#detail-dialog .pressing-gallery .gallery-image .photo-plane{
+ position:absolute;display:grid;place-items:center;inset:.38rem;
+ padding:0;border:0;background:none;z-index:1;pointer-events:none;
 }
-@keyframes gallery-reveal{from{opacity:.55;transform:translateY(.3rem)}to{opacity:1;transform:none}}
+#detail-dialog .pressing-gallery .gallery-image .photo-outgoing{z-index:0}
+#detail-dialog .pressing-gallery .gallery-image > span:not(.photo-plane){z-index:2}
+.pressing-gallery .gallery-image .photo-plane img{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;filter:drop-shadow(0 7px 7px #0008);
+}
+#photo-dialog.gallery-viewer .photo-plane[data-awaiting-photo],
+#detail-dialog .gallery-image .photo-plane[data-awaiting-photo]{visibility:hidden}
+.gallery-lift{
+ position:fixed;z-index:12;transform-origin:top left;pointer-events:none;
+ box-shadow:0 12px 30px #0006;
+}
+.gallery-lift img{display:block;width:100%;height:100%;object-fit:fill}
+@keyframes gallery-veil-in{from{opacity:0}to{opacity:1}}
+@keyframes gallery-veil-out{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
- html:not([data-motion="off"]) #photo-dialog.gallery-viewer[open] .gallery-stage{
-  animation:gallery-reveal .22s var(--ease) both;
+ html:not([data-motion="off"]) #photo-dialog.gallery-viewer[open]::backdrop{
+  animation:gallery-veil-in .27s ease-out both;
+ }
+ html:not([data-motion="off"]) #photo-dialog.gallery-viewer[data-gallery-closing]::backdrop{
+  animation:gallery-veil-out .215s ease-in both;
  }
 }

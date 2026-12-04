@@ -1,4 +1,4 @@
-async (page) => {
+async (page,base='http://127.0.0.1:5173') => {
  const assert=(value,message)=>{if(!value)throw Error(message);};
  await page.context().setOffline(false);
  await page.emulateMedia({reducedMotion:'reduce'});
@@ -13,7 +13,7 @@ async (page) => {
  const touch=await page.context().newCDPSession(page);
  const dispatch=(type,touchPoints=[])=>touch.send('Input.dispatchTouchEvent',{type,touchPoints});
  for(const id of [943336,5581620]){
-  await page.goto('http://127.0.0.1:5173/#record-'+id);
+  await page.goto(base+'/#record-'+id);
   await details.locator('#detail-title').waitFor();
   assert(await thumbs.count()===4,'Glenn Miller pressing must show only its four photos');
   assert(await details.locator('.artist-archive button').count()===4,'Glenn Miller archive remains separate');
@@ -24,7 +24,9 @@ async (page) => {
   assert(await count.innerText()==='02 / 04','Full viewer preserves the photo and its set');
   assert(await close.isVisible(),'Close permanently reachable');
   assert(!await isZoomed(),'Photo opens fitted');
-  assert(await modal.locator('[data-scale],#photo-viewer-help').count()===0,'No zoom percentage or instruction block');
+  assert(await modal.locator('[data-scale],#photo-viewer-help,[data-zoom],.gallery-zoom').count()===0,'No visible zoom controls or instruction block');
+  assert(await stage.evaluate(el=>document.activeElement===el&&getComputedStyle(el).outlineStyle==='none'),'Pointer open keeps the canvas focused quietly');
+  assert(await close.evaluate(el=>document.activeElement!==el),'Pointer open never highlights the close control');
   await modal.locator('.gallery-stage img').evaluate(img=>img.decode());
   const src=await modal.locator('.gallery-stage img').getAttribute('src');
   assert(src.includes(id+'-2.jpg'),'Correct second pressing image');
@@ -40,8 +42,8 @@ async (page) => {
   await dispatch('touchMove',[{x:cx-70,y:cy,id:1}]);
   await dispatch('touchEnd');
   assert(await count.innerText()==='02 / 04','A zoomed swipe pans instead of paging');
-  await modal.locator('[data-zoom="fit"]').click();
-  assert(!await isZoomed(),'Fit resets the zoom');
+  await page.keyboard.press('0');
+  assert(!await isZoomed(),'Keyboard 0 fits the image');
   await dispatch('touchStart',[{x:cx+65,y:cy,id:1}]);
   await dispatch('touchMove',[{x:cx-70,y:cy,id:1}]);
   await dispatch('touchCancel');
@@ -56,13 +58,15 @@ async (page) => {
   assert(!await isZoomed(),'Double click does not reframe the photo');
   for(let n=0;n<2;n++){await dispatch('touchStart',[{x:cx,y:cy,id:1}]);await dispatch('touchEnd');}
   assert(!await isZoomed(),'Double touch does not reframe the photo');
-  await modal.locator('[data-zoom="in"]').click();
-  assert(await isZoomed(),'Explicit zoom remains available');
+  await page.keyboard.press('+');
+  assert(await isZoomed(),'Keyboard zoom remains available');
+  await page.keyboard.press('-');
+  assert(!await isZoomed(),'Keyboard zoom can go back out');
   await page.keyboard.press('0');
   assert(!await isZoomed(),'Keyboard fits photo');
   await page.keyboard.press('Escape');
   await modal.waitFor({state:'hidden'});
-  assert(await preview.evaluate(el=>document.activeElement===el),'Focus returns to the exact preview opener');
+  await page.waitForFunction(()=>document.activeElement===document.querySelector('.gallery-image'),null,{polling:35});
   assert(await thumbs.nth(1).getAttribute('aria-pressed')==='true','Inline photo index preserved');
   const archiveButton=details.locator('.artist-archive button').first();
   await archiveButton.click();
@@ -70,34 +74,97 @@ async (page) => {
   assert(await count.innerText()==='01 / 04','Archive starts in its own set');
   assert((await modal.locator('.photo-credit').innerText()).includes('Wikimedia Commons'),'Archive provenance remains');
   assert(await modal.locator('[data-photo-original]').isVisible(),'Larger original is offered explicitly');
+  assert(await modal.locator('.photo-credit a').first().getAttribute('href').then(url=>url.startsWith('https://')),'External image provenance remains linked');
   await page.keyboard.press('Escape');
   await modal.waitFor({state:'hidden'});
-  assert(await archiveButton.evaluate(el=>document.activeElement===el),'Focus returns to the exact archive opener');
+  await page.waitForFunction(()=>document.activeElement===document.querySelector('.artist-archive button'),null,{polling:35});
   assert(await thumbs.nth(1).getAttribute('aria-pressed')==='true','Archive did not change pressing photo');
   await page.keyboard.press('Escape');
   await details.waitFor({state:'hidden'});
  }
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.addInitScript(()=>localStorage.setItem('vinyl-motion','on'));
- await page.goto('http://127.0.0.1:5173/?motion=1#record-943336',{waitUntil:'domcontentloaded'});
- await preview.click();await modal.waitFor();
- const started=await stage.evaluate(el=>{
-  const img=el.querySelector('img');
-  const native=img.animate;
-  img.animate=function(frames,...args){if(frames[0]?.opacity===.55)img.dataset.didEase='yes';return native.call(this,frames,...args);};
-  el.closest('dialog').querySelector('[data-action="photo-next"]').click();
-  return el.closest('dialog').querySelector('[data-photo-count]').textContent;
+ const gated=[];
+ const gate=route=>{gated.push(route);};
+ await page.route('**/gallery/943336-4.jpg',gate);
+ await page.goto(base+'/?motion=1#record-943336',{waitUntil:'domcontentloaded'});
+ await preview.scrollIntoViewIfNeeded();
+ await preview.locator('img').evaluate(img=>img.decode());
+ const lift=await preview.evaluate(button=>{
+  const img=button.querySelector('img'),rect=img.getBoundingClientRect();
+  const fit=Math.min(rect.width/img.naturalWidth,rect.height/img.naturalHeight);
+  const x=rect.left+(rect.width-img.naturalWidth*fit)/2,y=rect.top+(rect.height-img.naturalHeight*fit)/2;
+  button.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1}));
+  const dialog=document.querySelector('#photo-dialog'),layer=dialog.querySelector('.gallery-lift'),effect=layer?.getAnimations()[0];
+  if(!effect)return false;
+  effect.currentTime=0;
+  const start=layer.getBoundingClientRect();
+  effect.currentTime=effect.effect.getTiming().duration*.5;
+  const halfway=layer.getBoundingClientRect();
+  return Math.abs(x-start.x)<3&&Math.abs(y-start.y)<3&&Math.abs(halfway.y-start.y)>14&&
+   getComputedStyle(layer).opacity==='1'&&!dialog.querySelector('.photo-top button').matches(':focus-visible');
  });
- assert(started==='02 / 04','Photo and counter respond immediately');
- await page.waitForFunction(()=>document.querySelector('.gallery-stage img')?.dataset.didEase==='yes',null,{polling:35});
- const closing=await close.evaluate(button=>{
-  const dialog=button.closest('dialog');button.click();
-  return dialog.open&&dialog.getAnimations().some(animation=>animation.effect.getTiming().duration===135);
+ assert(lift,'Opening photo draws a visible layer that starts at the clicked preview and moves to fit');
+ const reverse=await close.evaluate(button=>{
+  const modal=button.closest('dialog');button.click();
+  const motion=modal.querySelector('.gallery-lift')?.getAnimations()[0];
+  return modal.open&&motion?.id==='photo-return';
  });
- assert(closing,'Viewer closes with a brief fade rather than a jump');
+ assert(reverse,'Closing during opening reverses the live photo lift');
  await modal.waitFor({state:'hidden'});
- assert(await preview.evaluate(el=>document.activeElement===el),'Animated close returns to the image opener');
+ await page.waitForFunction(()=>document.activeElement===document.querySelector('.gallery-image'),null,{polling:35});
+
+ const animated=await details.locator('[data-photo-nav="inline"] [data-action="photo-next"]').evaluate(button=>{
+  button.click();
+  const pane=button.closest('.pressing-gallery').querySelector('.photo-outgoing');
+  const effect=pane?.getAnimations().find(ani=>ani.id==='photo-page-out');
+  if(!effect)return false;
+  effect.currentTime=effect.effect.getTiming().duration*.65;
+  const matrix=new DOMMatrixReadOnly(getComputedStyle(pane).transform);
+  return matrix.e<-20&&Number(getComputedStyle(pane).opacity)>.3;
+ });
+ assert(animated,'Inline next visibly pushes the old frame left');
+ await page.waitForFunction(()=>!document.querySelector('.gallery-image .photo-outgoing'),null,{polling:35});
+ await preview.focus();
+ await page.keyboard.press('Enter');
+ await modal.waitFor();
+ assert(await close.evaluate(el=>document.activeElement===el&&el.matches(':focus-visible')),'Keyboard open visibly focuses Close');
+ const turn=await modal.locator('[data-action="photo-prev"]').evaluate(button=>{
+  button.click();
+  const dialog=button.closest('dialog'),pane=dialog.querySelector('.photo-outgoing');
+  const effect=pane?.getAnimations().find(ani=>ani.id==='photo-page-out');
+  if(!effect)return false;
+  effect.currentTime=effect.effect.getTiming().duration*.65;
+  return new DOMMatrixReadOnly(getComputedStyle(pane).transform).e>20&&dialog.querySelector('[data-photo-count]').textContent==='01 / 04';
+ });
+ assert(turn,'Cached fullscreen previous pushes the actual outgoing frame right');
+ await page.waitForFunction(()=>!document.querySelector('#photo-dialog .photo-outgoing'),null,{polling:35});
+
+ await modal.locator('[data-action="photo-prev"]').evaluate(button=>button.click());
+ await page.waitForFunction(()=>document.querySelector('#photo-dialog .photo-plane[data-awaiting-photo]'),null,{polling:35});
+ assert(await count.innerText()==='04 / 04','Slow wrapped previous updates the counter immediately');
+ assert(await modal.locator('.photo-outgoing img').isVisible(),'Slow frame retains its visibly departing predecessor');
+ const loading=Date.now();
+ while(!gated.length&&Date.now()-loading<3000)await page.waitForTimeout(25);
+ assert(gated.length>0,'Slow asset was actually intercepted');
+ const incoming=page.waitForFunction(()=>document.querySelector('#photo-dialog .photo-plane:not(.photo-outgoing)')?.getAnimations().some(animation=>animation.id==='photo-page-in'),null,{polling:20});
+ await page.unroute('**/gallery/943336-4.jpg',gate);
+ await Promise.all(gated.map(route=>route.continue().catch(()=>{})));
+ await incoming;
+ const direction=await stage.evaluate(el=>{
+  const plane=el.querySelector('.photo-plane:not(.photo-outgoing)'),effect=plane.getAnimations().find(animation=>animation.id==='photo-page-in');
+  if(!effect)return false;
+  effect.currentTime=0;
+  return new DOMMatrixReadOnly(getComputedStyle(plane).transform).e<-25&&Number(getComputedStyle(plane).opacity)>.2;
+ });
+ assert(direction,'Slow incoming frame actually slides in from the left');
+ await modal.locator('[data-action="photo-next"]').evaluate(button=>{button.click();button.click();});
+ await page.waitForFunction(()=>!document.querySelector('#photo-dialog .photo-outgoing'),null,{polling:35});
+ assert(await count.innerText()==='02 / 04'&&await stage.locator('img').getAttribute('src').then(url=>url.endsWith('943336-2.jpg')),'Rapid paging settles on the final real frame');
+ await page.keyboard.press('Escape');
+ await modal.waitFor({state:'hidden'});
+ await page.waitForFunction(()=>document.activeElement===document.querySelector('.gallery-image'),null,{polling:35});
  await touch.detach();
  assert(errors.length===0,'Page errors: '+errors.join('; '));
- console.log('PASS: both Glenn Miller IDs, separate archive, exact focus, persistent controls, real pinch, fit, pan, cancellation, swipe and keyboard.');
+ console.log('PASS: both Glenn Miller IDs, archive provenance, input-specific focus, real pinch/pan, reversible preview lift, cached/slow directional paging, interruption, keyboard and reduced motion.');
 }

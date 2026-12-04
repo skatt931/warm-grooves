@@ -14,7 +14,7 @@ async page=>{
    const all=Number(select('.record-number span').textContent.match(/\d+/)[0]);
    // Start partway down the page: the original bug was most noticeable here.
    window.scrollTo({top:Math.max(0,arrows.getBoundingClientRect().bottom-innerHeight+75),behavior:'instant'});
-   const y=()=>[window.scrollY,arrows.getBoundingClientRect().top,select('.player-bottom').getBoundingClientRect().top,select('#from-my-shelf').getBoundingClientRect().top].map(n=>Math.round(n*10)/10);
+   const y=()=>[window.scrollY,arrows.getBoundingClientRect().top,select('.record-caption').getBoundingClientRect().bottom,select('#from-my-shelf').getBoundingClientRect().top].map(n=>Math.round(n*10)/10);
    const getFrames=id=>document.getAnimations().find(a=>a.id===id)?.effect.getKeyframes().map(f=>f.translate);
    const before=y(), sample=async()=>{await new Promise(r=>requestAnimationFrame(r));return y();};
    next.click();
@@ -36,7 +36,7 @@ async page=>{
   assert(motion.all===motion.distinct,width+': check the entire crate');
   const dy=frame=>parseFloat(frame?.split(' ')[1])||0;
   assert(parseFloat(motion.enter?.[0])===25&&motion.enter.every(frame=>dy(frame)===0),width+': entrance travels sideways only '+motion.enter);
-  assert(motion.exit?.length===2&&motion.exit.every(frame=>dy(frame)===0),width+': exit has no drop '+motion.exit);
+  assert(motion.exit?.length>=2&&motion.exit.every(frame=>dy(frame)===0),width+': exit has no drop '+motion.exit);
   assert(motion.breathing==='none'&&motion.lighting==='none',width+': no continuous background animation');
  }
  await page.emulateMedia({reducedMotion:'reduce'});
