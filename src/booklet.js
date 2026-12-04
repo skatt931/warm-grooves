@@ -74,6 +74,36 @@ export function editorialFor(record,lang) {
  };
 }
 
+const catalogueWords={
+ uk:{label:'Вкладка з фонотеки',studio:'02 / Про цей запис',front:'Лицьова обкладинка',cover:'Обкладинка цього видання',edition:'Видання у фонотеці',opener:'Почни з першої доріжки: так починається саме це видання.',sideB:'Переверни платівку:',next:'Якщо хочеться продовжити:'},
+ en:{label:'Collection insert',studio:'02 / About the record',front:'Front cover',cover:'Cover of this edition',edition:'Collection pressing',opener:'Start with the opening track to hear how this edition begins.',sideB:'Flip the record for:',next:'To keep listening:'}
+};
+const cleanCatalogueText=value=>typeof value==='string'?stripGenericMediaSearch(value).split(/\n\s*\n/).map(paragraph=>paragraph
+ .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s*[-*]\s+/gm,'').replace(/\*\*/g,'').trim()).find(Boolean):undefined;
+
+export function bookletFor(record,lang) {
+ const authored=editorialFor(record,lang);
+ if(authored)return {...authored,kind:'editorial'};
+ if(!(Number.isSafeInteger(record?.id)&&record.id>0&&typeof record.title==='string'&&record.title.trim()))return undefined;
+ const uk=lang==='uk';
+ const words=catalogueWords[uk?'uk':'en'];
+ const sections=(uk?record.sectionsUk:record.sectionsEn)??{};
+ const summary=cleanCatalogueText(uk?record.summaryUk:record.summaryEn);
+ const context=['history','making','genre','artist'].map(key=>cleanCatalogueText(sections[key])).find(paragraph=>paragraph&&paragraph!==summary);
+ const tracks=(Array.isArray(record.tracks)?record.tracks:[]).filter(track=>typeof track?.title==='string'&&track.title.trim()&&(!track.position||/^(?:[A-Z]+[0-9]+|[0-9]+(?:[-.][0-9]+)*|[A-Z])$/i.test(track.position.trim())));
+ const opening=tracks[0];
+ const flip=tracks.find(track=>/^B1?$/i.test(track.position?.trim()||''));
+ const second=flip&&flip!==opening?flip:tracks[1];
+ const cue=opening?{track:opening.title,position:opening.position,note:words.opener,
+  next:second?{track:second.title,position:second.position,label:second===flip?words.sideB:words.next}:undefined}:undefined;
+ const metadata=[record.date,record.label,record.format].filter(value=>typeof value==='string'&&value.trim()&&value!=='—');
+ return {
+  kind:'catalogue',title:record.title,year:/\b\d{4}\b/.exec(record.date||'')?.[0],
+  visual:{galleryIndex:0,title:(ui[lang]??ui.en).look,alt:words.front,credit:words.cover,description:metadata.length?words.edition+': '+metadata.join(' · '):''},
+  story:[summary,context].filter(Boolean),cue,sources:[]
+ };
+}
+
 export function editorialAuditLinks() {
  return Object.keys(dossiers).flatMap(id=>{
   const dossier=editorialFor({id},'en');
@@ -89,21 +119,23 @@ const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))
 
 /** coverMarkup is trusted HTML from the existing local gallery renderer. */
 export function bookletMarkup(record,lang,coverMarkup='') {
- const d=editorialFor(record,lang);
+ const d=bookletFor(record,lang);
  if(!d)return '';
  const words=ui[lang]||ui.en;
- const m=d.media;
- return `<details class="album-booklet" id="album-booklet" aria-labelledby="booklet-title">
-  <summary><span class="booklet-kicker">${e(words.label)} · ${e(d.year)}</span><strong id="booklet-title">${e(d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
+ const base=d.kind==='catalogue'?(catalogueWords[lang]||catalogueWords.en):words;
+ const m=d.media,c=d.cue;
+ const cueText=cue=>[cue.position,cue.track].filter(Boolean).map(e).join(' · ');
+ return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" aria-labelledby="booklet-title">
+  <summary><span class="booklet-kicker">${e(base.label)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
   <div class="booklet-pages">
    <div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
     ${coverMarkup?`<figure>${coverMarkup}<figcaption>${e(d.visual.credit)}</figcaption></figure>`:`<small>${e(d.visual.credit)}</small>`}
-    <p>${e(d.visual.description)}</p>
+    ${d.visual.description?`<p>${e(d.visual.description)}</p>`:''}
    </div>
-   <div><h3>${e(words.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>
-   <div><h3>${e(words.listen)}</h3><span class="editorial-cue">${e(d.cue.position)} · ${e(d.cue.track)}</span><p>${e(d.cue.note)}</p>
+   ${d.story.length?`<div><h3>${e(base.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>`:''}
+   ${c?`<div><h3>${e(words.listen)}</h3><span class="editorial-cue">${cueText(c)}</span><p>${e(c.note)}</p>${c.next?`<p>${e(c.next.label)} <strong>${cueText(c.next)}</strong></p>`:''}
    ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
-   <div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div></div>
+   ${d.sources.length?`<div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div>`:''}</div>`:''}
   </div>
  </details>`;
 }

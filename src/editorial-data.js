@@ -63,6 +63,24 @@ export const dossiers = {
   media:media('studio-audio','https://www.youtube.com/watch?v=XsAEFCeC8Ac',local('Слухати «Elmer’s Tune»','Listen to “Elmer’s Tune”'),local('RCA Victor · студійний запис 1941 року, Нью-Йорк · цифровий ремастер 1994 року, не оцифрування цього LP.','RCA Victor · 1941 studio recording, New York · 1994 digital remaster, not a rip of this LP.')),
   sources:[source('https://www.discogs.com/release/943336',local('Дані пресингу RCA Camden','RCA Camden pressing notes'))]
  }),
+ 1880076: book({
+  albumKey:'billie-holiday-in-memoriam-supraphon-1977',
+  title:local('Між голосом і тишею','Between voice and silence'),
+  hook:local('На чехословацькому конверті Blue Moon стає Modrý měsíc. На самій платівці Голідей залишає інструментам місце відповісти.','On the Czechoslovak sleeve, “Blue Moon” becomes “Modrý měsíc”. On the record, Holiday leaves space for the band to answer.'),
+  year:1977,
+  visual:visual(1,local('Збільш зворот конверта: під портретом англійські назви мають чеські відповідники. «Blue Moon» тут «Modrý měsíc», а «Solitude» — «Samota». У правому верхньому куті видно дві марки, Polydor і Supraphon, та позначку MONO.','Zoom in below the portrait: the English song titles have Czech counterparts. “Blue Moon” becomes “Modrý měsíc” and “Solitude” becomes “Samota”. In the top right are both Polydor and Supraphon marks and the MONO designation.'),
+   local('Зворот конверта Supraphon / Polydor 0 15 2115, 1977 · фото видання Discogs #1880076.','Back sleeve of Supraphon / Polydor 0 15 2115, 1977 · pressing photograph, Discogs #1880076.')),
+  story:local([
+   'Це чехословацьке видання програми «Solitude», але його назва розставляє інші акценти: In Memoriam Billie Holiday. Рік на картці позначає випуск платівки, а не сесію. «Blue Moon» записали 1952 року з продюсером Норманом Ґранцом.',
+   'Невеликий склад тут важливий. Оскар Пітерсон грає на фортепіано, Барні Кессел на гітарі, Рей Браун на контрабасі; у кредитах також є труба Чарлі Шейверса й тенор-саксофон Фліпа Філліпса. Вокал не мусить перекривати оркестр: інструменти можуть підхоплювати паузи.'
+  ],[
+   'This Czechoslovak pressing carries the Solitude programme under a different title: In Memoriam Billie Holiday. The date on the record card is the date of the edition, not the session. “Blue Moon” was recorded in 1952 with producer Norman Granz.',
+   'The small ensemble matters here. Oscar Peterson is on piano, Barney Kessel on guitar and Ray Brown on bass; the credits also list Charlie Shavers on trumpet and Flip Phillips on tenor saxophone. Holiday does not have to sing over a big band: the other players have room to answer her.'
+  ]),
+  cue:{position:'A2',track:'Blue Moon',note:local('Спочатку слухай тихий, рівний пульс під голосом. Потім зверни увагу, як Голідей розтягує кінці фраз, лишаючи простір для коротких відповідей інструментів. Переверни платівку на B2 «Solitude»: там паузи звучать інакше.','First follow the steady pulse beneath the voice. Then notice Holiday stretching the ends of phrases and leaving little spaces for the instruments to answer. Flip to B2, “Solitude”, for a different use of silence.')},
+  media:media('studio-audio','https://www.youtube.com/watch?v=yG1GtuC6r8M',local('Слухати «Blue Moon» у виданні Verve','Listen to “Blue Moon” from Verve'),local('Verve / Universal · студійний запис, Лос-Анджелес, 1952 · цифрове видання, не оцифрування цього LP.','Verve / Universal · Los Angeles studio recording, 1952 · digital edition, not a transfer of this LP.')),
+  sources:[source('https://www.discogs.com/release/1880076-Billie-Holiday-In-Memoriam-Billie-Holiday',local('Це чехословацьке видання','This Czechoslovak pressing'))]
+ }),
  26595347: book({
   albumKey:'altin-gun-ask-2023',
   title:local('Один риф, два відчуття','One riff, two rooms'),

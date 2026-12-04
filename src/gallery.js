@@ -2,8 +2,8 @@ import {escapeHtml as e,safeUrl,nextIndex} from './catalogue.js';
 import {wirePhotoViewer} from './photo-gestures.js';
 
 const labels={
- uk:{pressing:'Фото мого видання',openArchive:'Відкрити архівне фото',viewer:'Перегляд фото',source:'Відкрити джерело',larger:'Завантажити оригінал',largerError:'Більше зображення недоступне. Залишився локальний знімок.',loading:'Завантаження оригіналу…',offlinePreview:'Офлайн-мініатюра. Більший файл доступний після завантаження.',zoomIn:'Збільшити',zoomOut:'Зменшити',fit:'Вмістити',tip:'Подвійний дотик або щипок збільшує. На збільшеному фото перетягни, щоб читати деталі.',zoom:'Масштаб фото'},
- en:{pressing:'Photos of my pressing',openArchive:'Open archive photo',viewer:'Photo viewer',source:'Open source',larger:'Load original',largerError:'The larger image is unavailable. The local image is still shown.',loading:'Loading original…',offlinePreview:'Offline thumbnail. Load the larger file when it is available.',zoomIn:'Zoom in',zoomOut:'Zoom out',fit:'Fit',tip:'Double-tap or pinch to zoom. Drag a zoomed photo to read the details.',zoom:'Photo zoom'}
+ uk:{pressing:'Фото мого видання',openArchive:'Відкрити архівне фото',viewer:'Перегляд фото',source:'Відкрити джерело',larger:'Завантажити оригінал',largerError:'Більше зображення недоступне. Залишився локальний знімок.',loading:'Завантаження оригіналу…',offlinePreview:'Офлайн-мініатюра. Більший файл доступний після завантаження.',zoomIn:'Збільшити',zoomOut:'Зменшити',fit:'Вмістити',zoom:'Масштаб фото'},
+ en:{pressing:'Photos of my pressing',openArchive:'Open archive photo',viewer:'Photo viewer',source:'Open source',larger:'Load original',largerError:'The larger image is unavailable. The local image is still shown.',loading:'Loading original…',offlinePreview:'Offline thumbnail. Load the larger file when it is available.',zoomIn:'Zoom in',zoomOut:'Zoom out',fit:'Fit',zoom:'Photo zoom'}
 };
 const ext=(url,text)=>{
  const href=safeUrl(url||'');
@@ -87,16 +87,16 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
     <div><strong data-photo-set></strong><span>${e(record.artist)} — ${e(record.title)}</span></div>
     <button type="button" class="icon-button" data-action="photo-close" aria-label="${e(t('close'))}">${icon('close')}</button>
    </div>
-   <div class="full-photo gallery-stage" tabindex="0" role="group" aria-label="${e(copy.viewer)}" aria-describedby="photo-viewer-help"><img alt="" draggable="false"></div>
+   <div class="full-photo gallery-stage" tabindex="0" role="group" aria-label="${e(copy.viewer)}"><img alt="" draggable="false"></div>
    <div class="gallery-viewer-kit">
     ${nav('viewer')}
     <div class="gallery-zoom" role="group" aria-label="${e(copy.zoom)}">
      <button type="button" data-zoom="out" class="round-button" aria-label="${e(copy.zoomOut)}">−</button>
      <button type="button" data-zoom="fit" class="gallery-fit">${e(copy.fit)}</button>
      <button type="button" data-zoom="in" class="round-button" aria-label="${e(copy.zoomIn)}">+</button>
-     <span data-scale aria-live="polite"></span>
+
     </div>
-    <p id="photo-viewer-help">${e(copy.tip)}</p>
+
     <div class="gallery-photo-meta">
      <p class="photo-credit"></p><span data-photo-size></span>
      <button type="button" data-photo-original hidden>${e(copy.larger)}</button>
@@ -106,8 +106,6 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   const stage=dialog.querySelector('.gallery-stage');
   const image=stage.querySelector('img');
   gesture=wirePhotoViewer(stage,image,{onSwipe:navigateViewer,onTransform:({scale})=>{
-   const scaleLabel=dialog.querySelector('[data-scale]'),label=`${Math.round(scale*100)}%`;
-   if(scaleLabel.textContent!==label)scaleLabel.textContent=label;
    for(const name of ['out','fit'])dialog.querySelector(`[data-zoom="${name}"]`).setAttribute('aria-disabled',String(scale<=1.001));
    dialog.querySelector('[data-zoom="in"]').setAttribute('aria-disabled',String(scale>=3.999));
   }});

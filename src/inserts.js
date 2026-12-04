@@ -20,7 +20,9 @@ export function arrangeInserts(dialog,lang){
   };
   navigation.append(button);
  }
- const top=dialog.querySelector('.detail-top');top.after(navigation);
+ const top=dialog.querySelector('.detail-top');
+ const chrome=document.createElement('div');chrome.className='detail-chrome';
+ top.before(chrome);chrome.append(top,navigation);
  let frame=0;
  const readCurrent=()=>{
   const marker=navigation.getBoundingClientRect().bottom+24;
@@ -30,10 +32,10 @@ export function arrangeInserts(dialog,lang){
  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;readCurrent();});};
  const updateRail=()=>{
   dialog.style.setProperty('--detail-top-height',top.offsetHeight+'px');
-  dialog.style.setProperty('--detail-nav-height',(top.offsetHeight+navigation.offsetHeight)+'px');
+  dialog.style.setProperty('--detail-nav-height',chrome.offsetHeight+'px');
   onScroll();
  };
- const sizeObserver=new ResizeObserver(updateRail);sizeObserver.observe(top);sizeObserver.observe(navigation);
+ const sizeObserver=new ResizeObserver(updateRail);sizeObserver.observe(chrome);
  dialog.addEventListener('scroll',onScroll,{passive:true});updateRail();
  const rows=[...tracks.querySelectorAll('li')],sides=[...new Set(rows.map(r=>r.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0]).filter(Boolean))];
  const choices=document.createElement('div');choices.className='track-side-tabs';choices.setAttribute('role','group');choices.setAttribute('aria-label',lang==='uk'?'Сторони платівки':'Record sides');

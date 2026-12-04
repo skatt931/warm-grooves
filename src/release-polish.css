@@ -1,0 +1,90 @@
+/* One visual rail for the header, and one surface for the contents of a sleeve. */
+.header .brand-home {
+ display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+ color:var(--ink);text-decoration:none;flex:none;
+}
+.brand-home>svg {width:clamp(1.48rem,5.5vw,1.9rem);height:auto;color:#e4a77d;flex:none}
+.brand-wordmark {font-size:.64rem;letter-spacing:.145em;line-height:1.04;font-weight:700;text-transform:uppercase}
+.brand-wordmark>span {display:block;margin-top:.18rem}
+.brand-home:hover,.brand-home:focus-visible {color:var(--rust)}
+.brand-home:focus-visible {outline:1px solid var(--rust);outline-offset:.25rem}
+@media(max-width:350px){.header .brand-home{gap:.3rem}.brand-wordmark{font-size:.58rem;letter-spacing:.105em}}
+#detail-dialog .detail-chrome {
+ position:sticky;top:0;z-index:9;
+ background:rgb(29 32 25 / .93);
+ backdrop-filter:blur(16px);
+ padding:0 clamp(1.05rem,3vw,2rem);
+}
+#detail-dialog .detail-chrome .detail-top {
+ position:static;min-height:44px;padding:.18rem 0 0;
+ background:transparent;border:0;
+}
+#detail-dialog .detail-chrome .insert-nav {
+ position:static;justify-content:flex-start;align-items:center;gap:clamp(1.05rem,5vw,2rem);
+ background:transparent;backdrop-filter:none;border:0;box-shadow:none;padding:0;
+}
+#detail-dialog .insert-nav button {
+ min-height:42px;padding:0 .12rem;
+ font:inherit;font-size:.81rem;line-height:1;color:var(--muted);
+ text-decoration:none;border:0;background:transparent;
+}
+#detail-dialog .insert-nav button[aria-current="location"] {
+ color:var(--ink);text-decoration:underline;text-underline-offset:.42rem;
+ text-decoration-thickness:1px;text-decoration-color:var(--rust);
+}
+@media(hover:hover){#detail-dialog .insert-nav button:hover{color:var(--ink)}}
+#detail-dialog :is(.album-insert,.album-insert.photo-insert,.source-links.album-insert) {
+ isolation:auto;background:none;border:0;border-radius:0;box-shadow:none;
+ padding:0;margin:clamp(1.4rem,3vw,2rem) 0 0;
+}
+#detail-dialog .album-insert::before,#detail-dialog .album-insert::after {content:none}
+#detail-dialog .album-insert :is(h3,.track-heading) {
+ font:inherit;font-size:clamp(1.06rem,3.8vw,1.4rem);font-weight:550;
+ letter-spacing:-.025em;line-height:1.22;color:var(--ink);margin:0 0 .58rem;
+}
+#detail-dialog .album-insert .summary p,#detail-dialog .album-insert .story-note p {
+ font:inherit;font-size:.94rem;line-height:1.7;color:var(--ink);
+}
+#detail-dialog .album-insert .story-note {background:none;box-shadow:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--line),transparent 30%)}
+#detail-dialog .album-insert .story-note summary {font-size:.88rem;color:var(--muted);padding-block:.65rem}
+#detail-dialog .album-insert .story-note[open] summary {color:var(--ink)}
+#detail-dialog .release-gallery>p {font-size:.82rem;color:var(--muted);margin:0 0 .8rem}
+#detail-dialog .release-gallery .gallery-image {
+ border:0;border-radius:2px;background:#141711;box-shadow:none;padding:.38rem;
+}
+#detail-dialog .release-gallery .gallery-image>span {background:rgb(24 27 21 / .92)}
+#detail-dialog .gallery-set-label,#detail-dialog .artist-archive h4 {font-size:.84rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+#detail-dialog .track-heading span {font-size:.73rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#detail-dialog .track-side-tabs {margin:.3rem 0 .55rem;gap:.3rem}
+#detail-dialog .track-side-tabs button {
+ border:0;border-radius:0;background:transparent;padding:0 .78rem;
+ color:var(--muted);font:inherit;font-size:.8rem;
+}
+#detail-dialog .track-side-tabs button[aria-pressed="true"] {
+ color:var(--ink);background:transparent;text-decoration:underline;
+ text-decoration-color:var(--rust);text-underline-offset:.34rem;
+}
+#detail-dialog .tracklist li {
+ font:inherit;font-size:.87rem;line-height:1.5;padding:.62rem 0;
+ gap:.7rem;border-color:color-mix(in srgb,var(--line),transparent 30%);
+}
+#detail-dialog .track-position,#detail-dialog .duration {font-variant-numeric:tabular-nums;color:var(--muted)}
+#detail-dialog .album-booklet {
+ background:none;border:0;border-radius:0;color:var(--ink);box-shadow:none;
+ margin:0 0 1.15rem;overflow:visible;
+}
+#detail-dialog .album-booklet summary {padding:.25rem 1.65rem .65rem 0}
+#detail-dialog .album-booklet summary::after {right:.15rem;color:var(--rust);font-size:1.1rem}
+#detail-dialog .album-booklet summary strong {font-size:clamp(1.05rem,3.7vw,1.4rem);font-weight:550;letter-spacing:-.025em}
+#detail-dialog .album-booklet summary:focus-visible,.insert-nav button:focus-visible,.track-side-tabs button:focus-visible {outline:1px solid var(--rust);outline-offset:3px}
+#detail-dialog .booklet-kicker,#detail-dialog .booklet-fold {color:var(--muted);letter-spacing:.07em;font-size:.72rem}
+#detail-dialog .booklet-pages {
+ border-top:1px solid color-mix(in srgb,var(--line),transparent 30%);gap:.9rem 1.2rem;padding:.9rem 0 0;
+}
+#detail-dialog .booklet-pages>div {padding:0;min-width:0}
+#detail-dialog .booklet-pages h3 {font-size:.88rem;line-height:1.4;font-weight:650;margin:0 0 .45rem}
+#detail-dialog .booklet-pages p {color:var(--ink);font-size:.87rem;line-height:1.65}
+#detail-dialog .booklet-pages :is(small,figcaption,.editorial-cue) {color:var(--muted)}
+#detail-dialog .booklet-pages a {color:var(--rust)}
+#detail-dialog .editorial-media {margin-top:.65rem;border-color:var(--line)}
+#detail-dialog .booklet-photo-open:focus-visible {outline-color:var(--rust)}

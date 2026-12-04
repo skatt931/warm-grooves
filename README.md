@@ -32,7 +32,7 @@ The development server intentionally does not register a service worker. Use the
 - **Filters** in the header (or `/`) opens search, genre, format and sorting controls.
 - **By mood** opens the nine mood groups without automatically opening the filter panel. These are exclusive browsing categories. Three optional editorial routes under **From my shelf** can overlap and have shareable URLs, e.g. `/?shelf=last-tram#from-my-shelf`.
 - Change between Ukrainian and English using the header controls. The choice is remembered.
-- The pressing gallery and artist archive are separate. The photo viewer keeps navigation visible; use +/−/Fit, double tap or a pinch to magnify, then drag to pan. A single swipe at fit moves to the next photo; Escape closes and returns to the opener. A larger original is offered when a trusted direct asset exists.
+- The pressing gallery and artist archive are separate. The photo viewer keeps navigation visible; use +/−/Fit or a pinch to magnify, then drag to pan. A single swipe at fit moves to the next photo; Escape closes and returns to the opener. A larger original is offered when a trusted direct asset exists.
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 

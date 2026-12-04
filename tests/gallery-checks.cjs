@@ -6,7 +6,8 @@ async (page) => {
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  const details=page.locator('#detail-dialog'),modal=page.locator('#photo-dialog'),stage=modal.locator('.gallery-stage');
  const preview=details.locator('.gallery-image'),thumbs=details.locator('.gallery-thumbnails button');
- const count=modal.locator('[data-photo-count]'),scale=modal.locator('[data-scale]');
+ const count=modal.locator('[data-photo-count]');
+ const isZoomed=()=>stage.evaluate(el=>el.classList.contains('is-zoomed'));
  const close=modal.locator('[data-action="photo-close"]');
  const tap=async(pos)=>stage.click({position:pos});
  const touch=await page.context().newCDPSession(page);
@@ -22,7 +23,8 @@ async (page) => {
   await modal.waitFor();
   assert(await count.innerText()==='02 / 04','Full viewer preserves the photo and its set');
   assert(await close.isVisible(),'Close permanently reachable');
-  assert(await scale.innerText()==='100%','Photo opens fitted');
+  assert(!await isZoomed(),'Photo opens fitted');
+  assert(await modal.locator('[data-scale],#photo-viewer-help').count()===0,'No zoom percentage or instruction block');
   await modal.locator('.gallery-stage img').evaluate(img=>img.decode());
   const src=await modal.locator('.gallery-stage img').getAttribute('src');
   assert(src.includes(id+'-2.jpg'),'Correct second pressing image');
@@ -33,13 +35,13 @@ async (page) => {
   await dispatch('touchStart',[{x:cx-28,y:cy,id:1},{x:cx+28,y:cy,id:2}]);
   await dispatch('touchMove',[{x:cx-90,y:cy,id:1},{x:cx+90,y:cy,id:2}]);
   await dispatch('touchEnd');
-  await page.waitForFunction(()=>parseInt(document.querySelector('#photo-dialog [data-scale]').textContent)>100);
+  await page.waitForFunction(()=>document.querySelector('#photo-dialog .gallery-stage').classList.contains('is-zoomed'));
   await dispatch('touchStart',[{x:cx+65,y:cy,id:1}]);
   await dispatch('touchMove',[{x:cx-70,y:cy,id:1}]);
   await dispatch('touchEnd');
   assert(await count.innerText()==='02 / 04','A zoomed swipe pans instead of paging');
   await modal.locator('[data-zoom="fit"]').click();
-  assert(await scale.innerText()==='100%','Fit resets the zoom');
+  assert(!await isZoomed(),'Fit resets the zoom');
   await dispatch('touchStart',[{x:cx+65,y:cy,id:1}]);
   await dispatch('touchMove',[{x:cx-70,y:cy,id:1}]);
   await dispatch('touchCancel');
@@ -51,9 +53,13 @@ async (page) => {
   await page.keyboard.press('ArrowLeft');
   assert(await count.innerText()==='02 / 04','Keyboard returns to second photo');
   await stage.dblclick({position:{x:box.width*.5,y:box.height*.5}});
-  assert(parseInt(await scale.innerText())>100,'Double click magnifies');
+  assert(!await isZoomed(),'Double click does not reframe the photo');
+  for(let n=0;n<2;n++){await dispatch('touchStart',[{x:cx,y:cy,id:1}]);await dispatch('touchEnd');}
+  assert(!await isZoomed(),'Double touch does not reframe the photo');
+  await modal.locator('[data-zoom="in"]').click();
+  assert(await isZoomed(),'Explicit zoom remains available');
   await page.keyboard.press('0');
-  assert(await scale.innerText()==='100%','Keyboard fits photo');
+  assert(!await isZoomed(),'Keyboard fits photo');
   await page.keyboard.press('Escape');
   await modal.waitFor({state:'hidden'});
   assert(await preview.evaluate(el=>document.activeElement===el),'Focus returns to the exact preview opener');

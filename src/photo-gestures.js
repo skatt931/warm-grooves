@@ -21,7 +21,7 @@ export function zoomPhotoAt(state,scale,from,to,stage,image){
 
 /** Wire one fitted canvas. The photo and controls survive page navigation. */
 export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
- let state={...FIT},single=null,multi=null,skipTap=false,lastTap=null;
+ let state={...FIT},single=null,multi=null,skipSwipe=false;
  const pointers=new Map();
  const measure=()=>[{width:stage.clientWidth,height:stage.clientHeight},{width:image.clientWidth,height:image.clientHeight}];
  const point=event=>{const box=stage.getBoundingClientRect();return {x:event.clientX-box.left-box.width/2,y:event.clientY-box.top-box.height/2};};
@@ -33,11 +33,11 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
  };
  const zoom=(scale,at={x:0,y:0})=>apply(zoomPhotoAt(state,scale,at,at,...measure()));
  const shift=(x,y)=>apply(fitPhotoTransform({scale:state.scale,x:state.x+x,y:state.y+y},...measure()));
- const reset=()=>{pointers.clear();single=multi=lastTap=null;skipTap=false;apply({...FIT});};
+ const reset=()=>{pointers.clear();single=multi=null;skipSwipe=false;apply({...FIT});};
  function startMulti(){
   const [a,b]=pointers.values();
   multi={state:{...state},from:midpoint(a,b),distance:Math.max(distance(a,b),1)};
-  single=null;skipTap=true;lastTap=null;
+  single=null;skipSwipe=true;
  }
  function down(event){
   if(event.button!==0&&event.pointerType==='mouse')return;
@@ -45,7 +45,7 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
   pointers.set(event.pointerId,p);
   try{stage.setPointerCapture?.(event.pointerId);}catch{/* Ignore synthetic or already-lost pointers. */}
   if(event.pointerType!=='mouse')event.preventDefault();
-  if(pointers.size===1){single={id:event.pointerId,start:p,initial:{...state}};skipTap=false;}
+  if(pointers.size===1){single={id:event.pointerId,start:p,initial:{...state}};skipSwipe=false;}
   if(pointers.size>=2)startMulti();
  }
  function move(event){
@@ -63,24 +63,20 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
   const p=point(event),start=single;
   pointers.delete(event.pointerId);
   if(cancelled){
-   single=multi=lastTap=null;
-   skipTap=true;
+   single=multi=null;
+   skipSwipe=true;
    return;
   }
   if(pointers.size>=2){startMulti();return;}
   if(pointers.size===1){
    const [[id,remaining]]=pointers;
    single={id,start:remaining,initial:{...state}};
-   multi=null;skipTap=true;return;
+   multi=null;skipSwipe=true;return;
   }
   single=multi=null;
-  if(skipTap||!start||start.id!==event.pointerId)return;
+  if(skipSwipe||!start||start.id!==event.pointerId)return;
   const dx=p.x-start.start.x,dy=p.y-start.start.y;
-  if(start.initial.scale<=1&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){lastTap=null;onSwipe?.(dx<0?1:-1);return;}
-  if(Math.hypot(dx,dy)>9){lastTap=null;return;}
-  const now=performance.now();
-  if(lastTap&&now-lastTap.time<=350&&distance(p,lastTap.point)<30){lastTap=null;state.scale>1?zoom(1):zoom(2,p);}
-  else lastTap={point:p,time:now};
+  if(start.initial.scale<=1&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3)onSwipe?.(dx<0?1:-1);
  }
  stage.onpointerdown=down;
  stage.onpointermove=move;

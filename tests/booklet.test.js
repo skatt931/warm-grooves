@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bookletMarkup} from '../src/booklet.js';
+import {bookletFor,bookletMarkup} from '../src/booklet.js';
 
-test('only the I Robot pressing receives a bilingual booklet with sourced content', () => {
+test('I Robot keeps its bilingual authored booklet', () => {
   assert.equal(bookletMarkup({id:12112689},'en'), '');
   const uk=bookletMarkup({id:773190},'uk');
   const en=bookletMarkup({id:773190},'en');
@@ -18,7 +18,7 @@ test('editorial pilots have distinct visual references, bilingual hooks and one 
   const {editorialFor,genericMediaSearch}=await import('../src/booklet.js');
   const expected=[
     [773190,0,'studio-audio','B1'], [5581620,1,'archive','A5'],
-    [943336,1,'studio-audio','B1'], [26595347,0,'live-video','A2'],
+    [943336,1,'studio-audio','B1'], [1880076,1,'studio-audio','A2'], [26595347,0,'live-video','A2'],
     [13980605,0,'archive','A1']
   ];
   for (const [id,index,kind,position] of expected) for(const lang of ['uk','en']){
@@ -63,16 +63,35 @@ test('pressing-specific figures and needle cues reference real bundled records',
  const {editorialFor,validEditorialMedia}=await import('../src/booklet.js');
  const read=(file)=>readFile(new URL('../public/'+file,import.meta.url),'utf8').then(JSON.parse);
  const [catalogue,gallery]=await Promise.all([read('collection.json'),read('gallery.json')]);
- for (const id of [773190,5581620,943336,26595347,13980605]){
+ for (const id of [773190,5581620,943336,1880076,26595347,13980605]){
   const record=catalogue.find(x=>x.id===id);
   const dossier=editorialFor(record,'en');
   assert.ok(gallery[id][dossier.visual.galleryIndex].src);
   const track=record.tracks.find(x=>x.position===dossier.cue.position);
   const normalized=title=>title.toLowerCase().replaceAll('’',"'").replaceAll('ı','i').normalize('NFD').replace(/\p{M}/gu,'');
-  assert.equal(normalized(track.title),normalized(dossier.cue.track));
+  assert.equal(normalized(track.title.split(' = ')[0]),normalized(dossier.cue.track));
  }
  assert.equal(validEditorialMedia({kind:'live-video',url:'https://www.youtube.com/watch?v=8RqihklMmMs&autoplay=1'}),false);
  assert.equal(validEditorialMedia({kind:'studio-audio',url:'https://www.youtube.com/results?search_query=test'}),false);
  assert.equal(validEditorialMedia({kind:'archive',url:'https://commons.wikimedia.org/%E0%A4%A'}),false);
  assert.equal(validEditorialMedia({kind:'archive',url:'http://example.test/recording'}),false);
+});
+
+test('every release has a real booklet in both languages and generic inserts use its own tracklist',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const catalogue=JSON.parse(await readFile(new URL('../public/collection.json',import.meta.url),'utf8'));
+ for(const record of catalogue)for(const lang of ['uk','en']){
+  const info=bookletFor(record,lang);
+  const html=bookletMarkup(record,lang);
+  assert.match(html, /data-booklet-kind="(?:catalogue|editorial)"/,record.title);
+  assert.doesNotMatch(html, /Special:MediaSearch|youtube\.com\/results/);
+  assert.ok(info.story.length,record.title);
+  assert.ok(info.cue,record.title);
+  if(info.kind==='catalogue'){
+   assert.equal(info.visual.galleryIndex,0);
+   assert.ok(record.tracks.some(track=>track.title===info.cue.track&&track.position===info.cue.position),record.title);
+   assert.doesNotMatch(html,/data-editorial-media|https?:\/\//);
+  }
+ }
+ assert.equal(bookletFor({id:-1,title:'Invalid'},'en'),undefined);
 });

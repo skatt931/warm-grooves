@@ -1,6 +1,6 @@
 import {curatedShelfMarkup,shelfIdFromUrl,syncCuratedShelf,handleCuratedShelfClick} from './curated-shelf.js';
 import {horizontalWheelDirection,crateKeyDirection,recordIdFromHash} from './navigation.js';
-import {bookletMarkup,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
+import {bookletMarkup,bookletFor,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
 import './editorial.css';
 import {reduced,lightAlbum,wireCrate,departingSleeve,transferRecord,wireTurntable} from './experience.js';
 import './style.css';
@@ -12,6 +12,9 @@ import {arrangeInserts} from './inserts.js';
 import {mountGallery} from './gallery.js';
 import './gallery.css';
 import './navigation.css';
+import './release-polish.css';
+import './hardware-polish.css';
+import {brandMarkup,collectionHome} from './brand.js';
 import {moods} from './moods.js';
 import {filterRecords, nextIndex, escapeHtml as e, safeUrl, markdown} from './catalogue.js';
 const words = {
@@ -53,7 +56,7 @@ function cinemaShelfMarkup(){return curatedShelfMarkup(records,lang,shelfIdFromU
 function render(){
  document.documentElement.lang=lang; document.documentElement.dataset.motion=motion;
  document.title=`${t('brand')} · ${lang==='uk'?'Вінілова колекція':'Vinyl collection'}`;
- app.innerHTML=`<header class="header"><a class="brand" href="#" aria-label="${t('collection')}"><span class="brand-disc">${icon('disc')}</span><span class="header-count">${records.length}</span></a><div class="header-tools"><button class="lang ${lang==='uk'?'active':''}" data-lang="uk" aria-pressed="${lang==='uk'}">УКР</button><span>/</span><button class="lang ${lang==='en'?'active':''}" data-lang="en" aria-pressed="${lang==='en'}">ENG</button><button class="icon-button search-toggle" data-action="search" aria-label="${t('search')}" aria-expanded="${searchOpen}" aria-controls="filter-panel">${icon('search')}<span aria-hidden="true">${t('filters')}</span></button></div></header>
+ app.innerHTML=`<header class="header">${brandMarkup(location.href,lang)}<div class="header-tools"><button class="lang ${lang==='uk'?'active':''}" data-lang="uk" aria-pressed="${lang==='uk'}">УКР</button><span>/</span><button class="lang ${lang==='en'?'active':''}" data-lang="en" aria-pressed="${lang==='en'}">ENG</button><button class="icon-button search-toggle" data-action="search" aria-label="${t('search')}" aria-expanded="${searchOpen}" aria-controls="filter-panel">${icon('search')}<span aria-hidden="true">${t('filters')}</span></button></div></header>
  <main id="collection"><section class="hero">
  <div class="collection-player"><div class="player-top"><span class="player-speed" aria-hidden="true">33⅓</span><div class="view-tools"><button class="mood-toggle" data-action="mood" aria-controls="record-area" aria-pressed="false">${t('moodSort')}</button><button class="icon-button" data-action="random" aria-label="${t('random')}">${icon('shuffle')}</button><button class="icon-button" data-action="grid" aria-label="${t('grid')}">${icon('grid')}<span aria-hidden="true">${t('grid')}</span></button></div></div><div id="filter-panel" ${searchOpen?'':'hidden'}>${filterMarkup()}</div><div id="record-area"></div></div></section>
  ${cinemaShelfMarkup()}</main>
@@ -136,7 +139,19 @@ function bindStage(){const stage=document.querySelector('.record-stage');if(!sta
  wireCrate(stage,advance);
 }
 function bind(){
- app.onclick=event=>{if(handleCuratedShelfClick(event,app,records,lang,cover))return;const langButton=event.target.closest('[data-lang]');if(langButton){lang=langButton.dataset.lang;save('vinyl-language',lang);render();return;}
+ app.onclick=event=>{
+ if(handleCuratedShelfClick(event,app,records,lang,cover))return;
+ const home=event.target.closest('a[data-home]');
+ if(home&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+  event.preventDefault();
+  const url=collectionHome(location.href),current=filtered[index]?.id;
+  if(url!==location.pathname+location.search+location.hash)history.pushState(null,'',url);
+  filters={query:'',genre:'all',mood:'all',format:'all',sort:'collection'};view='stack';searchOpen=false;
+  index=Math.max(0,records.findIndex(r=>r.id===current));
+  render();window.scrollTo({top:0,behavior:'instant'});
+  if(event.detail===0)document.querySelector('[data-home]')?.focus({preventScroll:true});
+  return;
+ }const langButton=event.target.closest('[data-lang]');if(langButton){lang=langButton.dataset.lang;save('vinyl-language',lang);render();return;}
  const bookletPhoto=event.target.closest('[data-booklet-photo]');if(bookletPhoto){unmountGallery?.openPressing(Number(bookletPhoto.dataset.bookletPhoto),bookletPhoto);return;}
  const item=event.target.closest('[data-record]');if(item){openRecord(Number(item.dataset.record),true,item.querySelector('img')||document.querySelector('.front-sleeve img'),item);return;}
  const action=event.target.closest('[data-action]')?.dataset.action;
@@ -178,7 +193,11 @@ function recordHookMarkup(record){
 }
 function releaseSources(record){
  const entries=[[record.url,t('discogs')],...(record.sources||[]).filter(url=>!genericMediaSearch(url)).flatMap(url=>{
-  const safe=safeUrl(url);return safe==='#'?[]:[[safe,record.sourceTitles?.[url]||new URL(safe).hostname.replace(/^www\./,'')]];
+  const safe=safeUrl(url);if(safe==='#')return [];
+  const host=new URL(safe).hostname.replace(/^www\./,'');
+  const label=record.sourceTitles?.[url];
+  const fallback=host.endsWith('.wikipedia.org')?(lang==='uk'?'Вікіпедія':'Wikipedia'):host;
+  return [[safe,label?.trim()&&!/^https?:/i.test(label)?label:fallback]];
  })];
  const used=new Set();
  return entries.flatMap(([url,label])=>{
@@ -187,7 +206,7 @@ function releaseSources(record){
  }).join('');
 }
 function bookletImage(record){
- const visual=editorialFor(record,lang)?.visual;
+ const visual=bookletFor(record,lang)?.visual;
  if(!visual)return '';
  const inspect=image=>`<button type="button" class="booklet-photo-open" data-booklet-photo="${visual.galleryIndex}" aria-label="${lang==='uk'?'Роздивитися конверт':'Inspect the sleeve'}">${image}</button>`;
  if(visual.galleryIndex===0)return inspect(cover(record));
