@@ -97,7 +97,10 @@ export function printedSleeveFor(record,lang,pressing=[]){
  const original=source.sourceLanguage===lang;
  const readMode=words.contentTypes[source.contentType]??(original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind]);
  return {
-  galleryIndex,external,label:words.surfaces[source.surface]??words.label,scan:words.scan,drawing:words.drawing,credit:pick(source.credit,lang),
+  galleryIndex,external,larger:urlOf(source.sourceImageUrl)?.href,label:words.surfaces[source.surface]??words.label,
+  scan:source.sourceFormat==='publisher'?(lang==='uk'?'Оригінальний текст у видавця':'Original text at the label'):words.scan,
+  drawing:source.sourceFormat==='publisher'?(lang==='uk'?'Читати чеський оригінал у видавця':'Read the original at the label'):words.drawing,
+  credit:pick(source.credit,lang),
   language:words.languages[source.sourceLanguage],readMode,text:pick(source.text,lang),
   excerpt:source.excerpt?{text:pick(source.excerpt,lang),label:original?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):words.excerpt}:undefined
  };
@@ -139,6 +142,21 @@ export function editorialAuditLinks() {
 
 const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
 
+/** The actual printed material belongs in the open History section, not in a fold. */
+export function printedHistoryMarkup(printed,lang){
+ if(!printed)return '';
+ const language=printed.language?` · ${e(printed.language)}`:'';
+ const link=printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):
+  `<button type="button" class="printed-history-source" data-booklet-photo="${printed.galleryIndex}">${e(printed.drawing)}</button>`;
+ return `<section class="printed-history" aria-labelledby="printed-history-title">
+  <h4 id="printed-history-title">${e(printed.label)}</h4>
+  <p class="printed-history-type">${e(printed.readMode)}${language}</p>
+  ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
+  ${printed.excerpt?`<p class="printed-history-type">${e(printed.excerpt.label)}</p><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
+  <p class="printed-history-credit">${e(printed.credit)} · ${link}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>
+ </section>`;
+}
+
 /** coverMarkup is trusted HTML from the existing local gallery renderer. */
 export function bookletMarkup(record,lang,coverMarkup='',printed) {
  const d=bookletFor(record,lang);
@@ -150,12 +168,7 @@ export function bookletMarkup(record,lang,coverMarkup='',printed) {
  return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" data-booklet-source="${printed?'pressing':'editorial'}" aria-labelledby="booklet-title">
   <summary><span class="booklet-kicker">${e(printed?.label??(catalogueWords[lang]??catalogueWords.en).fallback)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(printed?record.title:d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
   <div class="booklet-pages">
-   ${printed?`<div class="printed-copy"><h3>${e(printed.label)}</h3>
-    ${printed.excerpt?`<small>${e(printed.excerpt.label)}</small><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
-    <small>${e(printed.readMode)}${printed.language?` · ${e(printed.language)}`:''}</small>
-    ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
-   </div>
-   <div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
+   ${printed?`<div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
     <figure>${printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):coverMarkup}<figcaption>${e(printed.credit)}</figcaption></figure>
    </div>`:`<div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
     ${coverMarkup?`<figure>${coverMarkup}<figcaption>${e(d.visual.credit)}</figcaption></figure>`:`<small>${e(d.visual.credit)}</small>`}

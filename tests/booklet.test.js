@@ -98,7 +98,7 @@ test('every release has a real booklet in both languages and generic inserts use
 
 test('printed notes show verified bilingual text only with its exact pressing scan', async()=>{
  const {readFile}=await import('node:fs/promises');
- const {printedSleeveFor}=await import('../src/booklet.js');
+ const {printedSleeveFor,printedHistoryMarkup}=await import('../src/booklet.js');
  const {printedSleeves}=await import('../src/printed-sleeve-data.js');
  const read=file=>readFile(new URL('../public/'+file,import.meta.url),'utf8').then(JSON.parse);
  const [catalogue,gallery]=await Promise.all([read('collection.json'),read('gallery.json')]);
@@ -117,7 +117,11 @@ test('printed notes show verified bilingual text only with its exact pressing sc
    assert.ok(printed.readMode&&printed.credit&&printed.language,id);
    const html=bookletMarkup(record,lang,'<img alt="scan">',printed);
    assert.match(html,/data-booklet-source="pressing"/);
-   assert.match(html,/class="printed-copy"/);
+   assert.doesNotMatch(html,/class="printed-history"/);
+   const readable=printedHistoryMarkup(printed,lang);
+   assert.match(readable,/class="printed-history"/);
+   assert.doesNotMatch(readable,/<details/);
+   assert.match(readable,/data-booklet-photo="/);
    assert.doesNotMatch(html,/Зазирни за лаштунки|Go behind the sessions/);
    assert.equal(printedSleeveFor(record,lang,[]),undefined);
    const moved=[photo,...images.filter(p=>p!==photo)];
@@ -130,12 +134,23 @@ test('printed notes show verified bilingual text only with its exact pressing sc
 });
 
 test('a verified external photo opens the original without borrowing an unrelated gallery image',async()=>{
- const {printedSleeveFor}=await import('../src/booklet.js');
+ const {printedSleeveFor,printedHistoryMarkup}=await import('../src/booklet.js');
  for(const lang of ['uk','en']){
   const album={id:6766666,title:'Adventní Písně A Koledy',date:'1990',tracks:[]};
   const source=printedSleeveFor(album,lang,[{src:'/covers/unrelated.jpg'}]);
   assert.equal(source.galleryIndex,-1);
   assert.match(source.external,/6766666-1\.jpg\.webp$/);
-  assert.match(bookletMarkup(album,lang,'',source),/data-online-sleeve href="https:\/\/www\.antikavion\.cz\//);
+  assert.match(printedHistoryMarkup(source,lang),/data-online-sleeve href="https:\/\/www\.antikavion\.cz\//);
  }
+});
+
+test('label reprints and high-resolution photos are correctly described in the open history',async()=>{
+ const {printedSleeveFor,printedHistoryMarkup}=await import('../src/booklet.js');
+ const publisher=printedSleeveFor({id:7460489},'uk');
+ assert.match(printedHistoryMarkup(publisher,'uk'),/Читати чеський оригінал у видавця/);
+ assert.equal(publisher.galleryIndex,-1);
+ const elvis=printedSleeveFor({id:1727151},'uk',[{src:'/ignored.jpg'},{src:'/gallery/1727151-2.jpg'}]);
+ assert.equal(elvis.galleryIndex,1);
+ assert.match(printedHistoryMarkup(elvis,'uk'),/Фото з вищою роздільністю/);
+ assert.match(printedHistoryMarkup(elvis,'uk'),/data-booklet-photo="1"/);
 });

@@ -36,7 +36,7 @@ The development server intentionally does not register a service worker. Use the
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 
-When a scan contains readable printed notes, the booklet offers a labelled excerpt or condensed translation in Ukrainian and English, with a shortcut to that exact scan. Otherwise it keeps the original editorial insert. Disclosures respect both reduced motion and the footer motion setting.
+When the exact pressing has readable print, a labelled excerpt or faithful summary is visible directly in Story, in Ukrainian and English. Its source opens the matching scan or the label’s reprint. The separate booklet keeps photos and optional listening cues; editorial context is explicitly labelled. Disclosures respect both motion settings.
 
 The release’s reading order is **Story → Photos → Tracks**. The explicit **Back to the collection** button returns to the top without dropping filters or the selected editorial shelf. Escape and browser Back retain their contextual dismissal and history behavior.
 

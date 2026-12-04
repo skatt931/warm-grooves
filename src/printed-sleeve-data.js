@@ -21,12 +21,16 @@ export const printedSleeves={
   excerpt:{uk:'Той самий склад, лише за барабанами Дж. К. Герд замінив Елвіна Столлера.',en:'Same line-up, except that J. C. Heard replaced Alvin Stoller on drums.'}
  },
  5581620:back(5581620,'sk','Ľubomír Dorůžka',{
-  uk:['Автор нотатки пояснює, що Міллер шукав упізнаване звучання для танцювального оркестру. Його знахідкою став тембр кларнета поверх саксофонів; характерні фрази й точні аранжування закріпили цю відмінність.'],
-  en:['The notes describe Miller looking for a recognisable sound for his dance orchestra. The discovery was the colour of a clarinet over the saxophones; distinctive phrases and carefully rehearsed arrangements reinforced it.']
+  uk:['Дорожка нагадує, що період найбільшої слави оркестру тривав менш як шість років. Міллер заснував власний склад 1937-го й два роки змінював музикантів та збирав оркестр заново. Перші успіхи прийшли 1939-го: автор пов’язує їх із точністю ансамблю й аранжуваннями. Кларнет вів групу саксофонів, його партію дублювали октавою нижче, а повторювані рифи поступово нарощували напруження.',
+   'Окремо Дорожка згадує фільм «Sun Valley Serenade»: оркестр знявся в ньому 1941 року, а після війни стрічку знову й знову показували в Європі. Сам Міллер цього не побачив: 1942-го він добровільно пішов до армії, а в грудні 1944-го його літак зник над Ла-Маншем. Автор завершує думкою про те, як після війни звучання Міллера перейняли свінгові оркестри по всьому світу.'],
+  en:['Dorůžka puts the orchestra’s busiest and most successful period at under six years. Miller formed his own band in 1937 and spent two years changing and rebuilding it. Its first breakthrough came in 1939; the writer credits tight ensemble playing and precise arrangements. A clarinet led the saxophones, its line doubled an octave below, while repeating riffs built tension.',
+   'He recalls the orchestra filming Sun Valley Serenade in 1941 and the film returning to European screens after the war. Miller had volunteered for the army in 1942; his plane disappeared over the Channel in December 1944. Dorůžka ends by following the band’s sound into postwar swing orchestras around the world.']
  }),
  13980605:back(13980605,'cs','Ivan Englich',{
-  uk:['Енґліх згадує, що під час празьких гастролей Армстронґ слухав місцевих музикантів на джем-сейшні в «Семафорі», а потім сам долучився. Для цієї платівки укладач скористався записом Чехословацького радіо з «Люцерни» й зауважив, що сам Армстронґ міг зберігати у своєму архіві якісніший запис.'],
-  en:['Englich recalls Armstrong listening to local players at a jam session at Semafor during his Prague visit, then joining in himself. For the LP, the compiler used Czechoslovak Radio’s recording from Lucerna, noting that Armstrong might have kept a better copy in his own archive.']
+  uk:['Енґліх пише, що 1965 року Армстронґ прийняв запрошення «Прагоконцерту» виступити в «Люцерні». Він провів у Празі десять днів з All Stars, співачкою та дружиною Люсіль. Автор окремо згадує реакцію публіки, яка так сподобалася Армстронґу, та джем у театрі «Семафор»: попри втому після виступів, музикант і сам приєднався.',
+   'Для платівки використали вибірку з монозапису концерту, зробленого Чехословацьким радіо. Наприкінці Енґліх звертається до слухача: у вашій колекції можуть бути якісніші записи цих номерів, але не в тому складі й не так, як вони прозвучали того вечора в «Люцерні».'],
+  en:['Englich writes that Armstrong accepted Pragokoncert’s invitation to play Lucerna in 1965. He spent ten days in Prague with his All Stars, a singer and his wife Lucille. The author remembers how much Armstrong liked the audience’s response and recalls a jam at the Semafor theatre: despite being tired from the shows, Armstrong joined in.',
+   'The LP draws on a mono recording made by Czechoslovak Radio. Englich ends by addressing the listener: you may have better recordings of the same numbers, but not with the line-up and performance heard at Lucerna.']
  }),
  2137428:back(2137428,'en','Mirek Černý',{
   uk:['Черний пише, що Кеш розпізнається одразу, навіть коли співає матеріал, який виконували й інші. Його цікавить не лише репертуар: у нотатці він виділяє стриманий голос і гумор Кеша, а саму фразу, якою співак представився на концерті, залишає наостанок.'],
@@ -109,11 +113,13 @@ export const printedSleeves={
   }
  },
  773190:{
-  galleryIndex:2,sourcePath:'/gallery/773190-3.jpg',sourceLanguage:'en',kind:'summary',
-  credit:{uk:'Друкована сторінка з портретом і кредитами запису',en:'Printed portrait and recording credits'},
+  galleryIndex:2,sourcePath:'/gallery/773190-3.jpg',sourceLanguage:'en',kind:'summary',surface:'insert',
+  credit:{uk:'Внутрішня сторінка розвороту: вступ до альбому й вихідні дані',en:'Inside the gatefold: the printed introduction and credits'},
   text:{
-   uk:['Поряд із портретом коротко викладено задум альбому: люди винаходять машини, а ті зрештою загрожують їхньому пануванню. Унизу окремо зазначено, хто працював із Projectron і вокодером: Ерік Вулфсон та Алан Парсонс. Запис і зведення в Abbey Road датовані груднем 1976-го — березнем 1977-го.'],
-   en:['The print next to the portrait sets up the album’s premise: the humans invent machines, which eventually threaten their dominance. The credits identify Eric Woolfson and Alan Parsons on Projectron and vocoder, and date the Abbey Road recording and mixing to December 1976 through March 1977.']
+   uk:['Поряд із портретом надруковано короткий вступ. Історія починається не в далекому майбутньому, а з винайдення колеса. Від цього моменту автори ведуть дві протилежні лінії: машина набирає сили, а людське панування слабшає. Застереження наприкінці звучить майже як переказ історії створення: людина зробила робота за власною подобою і цим поставила під загрозу своє місце.',
+    'У кредитах є один виняток із авторства Вулфсона й Парсонса: «Total Eclipse» написав Ендрю Пауелл. Він також аранжував і диригував оркестром та хором. Вулфсона й Парсонса вказано біля Projectron і вокодера. Запис та зведення в Abbey Road датовано груднем 1976-го — березнем 1977-го. За оформлення й фотографію відповідає Hipgnosis, за дизайн робота — Джордж Гарді.'],
+   en:['The printed introduction beside the portrait begins not in the far future but with the discovery of the wheel. From there it follows two opposing paths: machines gain power while human dominance ebbs. The warning ends on a creation-story note: by making a robot after its own likeness, humankind may have put its place at risk.',
+    'The printed songwriting credits make one exception to Woolfson and Parsons: Andrew Powell wrote “Total Eclipse” and arranged and conducted the orchestra and choir. Woolfson and Parsons are listed on Projectron and vocoder. The sleeve dates recording and mixing at Abbey Road to December 1976–March 1977, and credits Hipgnosis with sleeve design and photography and George Hardie with robot design.']
   }
  },
  8250317:back(8250317,'cs','Jiří Černý',{
@@ -125,8 +131,8 @@ export const printedSleeves={
   en:['The insert traces Pink Floyd from their early days with Syd Barrett to the group that made The Dark Side of the Moon. It recalls early concerts in which improvisation and lighting belonged to the same performance, before David Gilmour brought a different guitar voice to the band.']
  },{surface:'insert'}),
  2012409:back(2012409,'cs',null,{
-  uk:['Чеський текст проводить Мадонну від танців і нью-йоркських клубів до дебютного альбому, «Like a Virgin» і «True Blue». Для останнього відзначено її спільну продюсерську роботу з Петом Леонардом і Стівеном Бреєм. З обох боків нарису надруковано чеські назви пісень: «Live to Tell», наприклад, стоїть поруч із «Chci žít, abych mohla vyprávět».'],
-  en:['The Czech essay follows Madonna from dance and New York clubs through her debut, Like a Virgin and True Blue. For the latter, it highlights her production work with Pat Leonard and Stephen Bray. The flanking track lists give Czech titles, including “Chci žít, abych mohla vyprávět” alongside “Live to Tell”.']
+  uk:['Чеський текст проводить Мадонну від танців і нью-йоркських клубів до дебютного альбому, «Like a Virgin» і «True Blue». Для останнього відзначено її спільну продюсерську роботу з Петом Леонардом і Стівеном Бреєм. З обох боків нарису надруковано чеські назви пісень.', 'Ці назви на обкладинці іноді тлумачать, а не буквально перекладають: «True Blue» тут означає «Opravdu smutná» («Справді сумна»), а «La Isla Bonita» подано як «Dobrý ostrov» («Добрий острів»). Для «Live to Tell» використали розгорнуту назву «Chci žít, abych mohla vyprávět» («Хочу жити, щоб могла розповісти»).'],
+  en:['The Czech essay follows Madonna from dance and New York clubs through her debut, Like a Virgin and True Blue. For the latter, it highlights her production work with Pat Leonard and Stephen Bray. The track lists on either side give Czech titles.', 'Some of those lines interpret rather than literally translate: “True Blue” becomes “Opravdu smutná” (really sad), and “La Isla Bonita” is printed as “Dobrý ostrov” (good island). “Live to Tell” gets the fuller “Chci žít, abych mohla vyprávět” (I want to live so I can tell).']
  }),
  23512070:back(23512070,'en','Brian Morton',{
   uk:['Мортон згадує ранній задум записати альбом пісень про мандри й розповідає, як у Capitol перетнулися цей задум і аранжування Біллі Мея. У нотатці описано його яскраву манеру оркестрування; вона й надає різним музичним зупинкам відчуття однієї подорожі.'],
@@ -176,4 +182,9 @@ export const printedSleeves={
   uk:['Поруч із фотографіями є окремі кредити до тексту та музики. «Sarı Çizmeli Mehmet Ağa» позначена як твір Бариша Манчо, а для «Çoban Yıldızı» його кредит стосується музики та оповіді. Видання також вказує, що запис перенесли з аналогових майстер-стрічок.'],
   en:['Beside the photographs, the Turkish print distinguishes lyrics from music. It credits Barış Manço for “Sarı Çizmeli Mehmet Ağa”, and for the music and story of “Çoban Yıldızı”. This edition also says it was transferred from analogue master tapes.']
  },{contentType:'credits'}),
+ 36569143:print(36569143,3,'uk',{uk:'Зворот конверта Aby Sho Mzk / Igor Shamych',en:'Back of the Aby Sho Mzk / Igor Shamych sleeve'},{
+  uk:['На конверті треклист розкладено на чотири сторони по три композиції. Сторону B відкриває «На дорогах», і поруч із назвою прямо вказано автора вірша: Максим Кривцов. Також на звороті підписано гостей: Христину Соловій у «Холодній крові», Кургана в «Хаха» і Signals Feed The Void у «Сансет 2».'],
+  en:['The back sleeve lays out four sides of three tracks each. Side B opens with “На дорогах” (“On the Roads”), with the poem explicitly credited to Maksym Kryvtsov next to the title. The sleeve also names the guests: Khrystyna Soloviy on “Холодна кров”, Kurhan on “Хаха”, and Signals Feed The Void on “Сансет 2”.']
+ },{contentType:'tracklist'}),
+
 };
