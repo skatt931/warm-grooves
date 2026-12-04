@@ -3,10 +3,13 @@
  margin: 0 auto;
  scroll-margin-block-start: 1.5rem;
  padding: clamp(2.6rem,6vw,5rem) 0;
+ overflow-anchor: none;
  background: transparent;
  color: var(--ink);
 }
-.cinema-shelf header { max-width: 38rem; margin-bottom: .8rem; }
+.cinema-panel { display: flow-root; }
+.cinema-panel[data-shelf-changing] { overflow: clip; overflow-clip-margin: 6px; }
+.cinema-shelf header { max-width: 38rem; margin-bottom: clamp(1.05rem,3vw,2rem); }
 .cinema-shelf header p { margin: .65rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
 .cinema-shelf h2 {
  margin: .4rem 0 0;
@@ -15,7 +18,7 @@
  line-height: 1.16;
  letter-spacing: -.045em;
 }
-.cinema-label { color: var(--rust); text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; }
+.cinema-label { margin: 0 0 .25rem; color: var(--rust); text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; }
 .cinema-shelf ol {
  margin: 0;
  padding: 0;
@@ -65,7 +68,7 @@
  display: flex;
  flex-wrap: wrap;
  column-gap: clamp(.85rem,2.7vw,1.65rem);
- margin-bottom: clamp(1.05rem,3vw,2rem);
+ margin-bottom: .45rem;
  font-size: .79rem;
  line-height: 1.45;
 }

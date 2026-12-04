@@ -95,3 +95,36 @@ test('every release has a real booklet in both languages and generic inserts use
  }
  assert.equal(bookletFor({id:-1,title:'Invalid'},'en'),undefined);
 });
+
+test('printed notes show verified bilingual text only with its exact pressing scan', async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {printedSleeveFor}=await import('../src/booklet.js');
+ const {printedSleeves}=await import('../src/printed-sleeve-data.js');
+ const read=file=>readFile(new URL('../public/'+file,import.meta.url),'utf8').then(JSON.parse);
+ const [catalogue,gallery]=await Promise.all([read('collection.json'),read('gallery.json')]);
+ assert.ok(Object.keys(printedSleeves).length>0);
+ for(const [id,item] of Object.entries(printedSleeves)){
+  const record=catalogue.find(r=>String(r.id)===id);
+  assert.ok(record,id);
+  const images=gallery[id];
+  const photo=images[item.galleryIndex];
+  assert.ok(photo?.kind==='pressing'&&photo.src===item.sourcePath,id);
+  assert.ok(['excerpt','summary'].includes(item.kind),id);
+  for(const lang of ['uk','en']){
+   const printed=printedSleeveFor(record,lang,images);
+   assert.deepEqual(printed.text,item.text[lang]);
+   assert.ok(printed.text.every(p=>p.trim().length>20),id);
+   assert.ok(printed.readMode&&printed.credit&&printed.language,id);
+   const html=bookletMarkup(record,lang,'<img alt="scan">',printed);
+   assert.match(html,/data-booklet-source="pressing"/);
+   assert.match(html,/class="printed-copy"/);
+   assert.doesNotMatch(html,/Зазирни за лаштунки|Go behind the sessions/);
+   assert.equal(printedSleeveFor(record,lang,[]),undefined);
+   const moved=[photo,...images.filter(p=>p!==photo)];
+   assert.equal(printedSleeveFor(record,lang,moved).galleryIndex,0);
+   assert.match(bookletMarkup(record,lang),/data-booklet-source="editorial"/);
+  }
+  assert.notDeepEqual(item.text.uk,item.text.en);
+  await readFile(new URL('../public'+item.sourcePath,import.meta.url));
+ }
+});

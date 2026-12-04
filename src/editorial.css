@@ -5,3 +5,7 @@
 .editorial-sources { margin-top:.38rem; font-size:.78rem }
 .booklet-photo-open {display:block;text-align:start;padding:0;cursor:zoom-in}
 .booklet-photo-open:focus-visible {outline:2px solid #304d40;outline-offset:3px}
+#detail-dialog .printed-copy small {display:block;margin:0 0 .58rem}
+#detail-dialog .booklet-pages .printed-copy p {max-width:60ch;margin:.5rem 0 0}
+#detail-dialog .booklet-pages .printed-cover img {height:auto;max-height:14rem;object-fit:contain;object-position:left center}
+#detail-dialog .printed-copy blockquote {margin:.3rem 0 .85rem;padding-inline-start:.7rem;border-inline-start:1px solid var(--rust);font-size:.92rem;line-height:1.55}

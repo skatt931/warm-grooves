@@ -36,6 +36,8 @@ The development server intentionally does not register a service worker. Use the
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 
+When a scan contains readable printed notes, the booklet offers a labelled excerpt or condensed translation in Ukrainian and English, with a shortcut to that exact scan. Otherwise it keeps the original editorial insert. Disclosures respect both reduced motion and the footer motion setting.
+
 The turntable is a visual interaction, not an audio player. Some booklets include a clearly labelled, optional source or listening link; nothing autoplays or embeds an external player.
 
 ## Validation

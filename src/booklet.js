@@ -1,5 +1,6 @@
 import {escapeHtml as e,safeUrl} from './catalogue.js';
 import {dossiers} from './editorial-data.js';
+import {printedSleeves} from './printed-sleeve-data.js';
 
 const mediaLabels={
  'studio-audio':{uk:'Студійний запис',en:'Studio audio'},
@@ -7,8 +8,8 @@ const mediaLabels={
  archive:{uk:'Архів',en:'Archive'}
 };
 const ui={
- uk:{label:'Вкладка з конверта',open:'Розгорнути буклет',look:'01 / Роздивись конверт',studio:'02 / Зазирни за лаштунки',listen:'03 / Постав голку'},
- en:{label:'From inside the sleeve',open:'Unfold the booklet',look:'01 / Look at the sleeve',studio:'02 / Go behind the sessions',listen:'03 / Drop the needle'}
+ uk:{label:'Редакційна вкладка',open:'Розгорнути буклет',look:'01 / Роздивись конверт',studio:'02 / Зазирни за лаштунки',listen:'03 / Постав голку'},
+ en:{label:'Editorial insert',open:'Unfold the booklet',look:'01 / Look at the sleeve',studio:'02 / Go behind the sessions',listen:'03 / Drop the needle'}
 };
 function urlOf(value) {
  try { const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u:null; }
@@ -81,6 +82,25 @@ const catalogueWords={
 const cleanCatalogueText=value=>typeof value==='string'?stripGenericMediaSearch(value).split(/\n\s*\n/).map(paragraph=>paragraph
  .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s*[-*]\s+/gm,'').replace(/\*\*/g,'').trim()).find(Boolean):undefined;
 
+const printedWords={
+ uk:{label:'З конверта цього видання',excerpt:'Переклад уривка',summary:'Стислий переклад',scan:'Фото з оригінальним текстом',drawing:'Роздивитися оригінальний текст',languages:{cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
+ en:{label:'From this pressing',excerpt:'Translated excerpt',summary:'Condensed translation',scan:'Scan of the original text',drawing:'Inspect the original text',languages:{cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
+};
+export function printedSleeveFor(record,lang,pressing=[]){
+ const source=printedSleeves[record?.id];
+ if(!source)return undefined;
+ const galleryIndex=pressing.findIndex(photo=>photo.src===source.sourcePath);
+ if(galleryIndex<0)return undefined;
+ const words=printedWords[lang]??printedWords.en;
+ const original=source.sourceLanguage===lang;
+ const readMode=original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind];
+ return {
+  galleryIndex,label:words.label,scan:words.scan,drawing:words.drawing,credit:pick(source.credit,lang),
+  language:words.languages[source.sourceLanguage],readMode,text:pick(source.text,lang),
+  excerpt:source.excerpt?{text:pick(source.excerpt,lang),label:original?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):words.excerpt}:undefined
+ };
+}
+
 export function bookletFor(record,lang) {
  const authored=editorialFor(record,lang);
  if(authored)return {...authored,kind:'editorial'};
@@ -118,21 +138,28 @@ export function editorialAuditLinks() {
 const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
 
 /** coverMarkup is trusted HTML from the existing local gallery renderer. */
-export function bookletMarkup(record,lang,coverMarkup='') {
+export function bookletMarkup(record,lang,coverMarkup='',printed) {
  const d=bookletFor(record,lang);
  if(!d)return '';
  const words=ui[lang]||ui.en;
  const base=d.kind==='catalogue'?(catalogueWords[lang]||catalogueWords.en):words;
  const m=d.media,c=d.cue;
  const cueText=cue=>[cue.position,cue.track].filter(Boolean).map(e).join(' · ');
- return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" aria-labelledby="booklet-title">
-  <summary><span class="booklet-kicker">${e(base.label)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
+ return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" data-booklet-source="${printed?'pressing':'editorial'}" aria-labelledby="booklet-title">
+  <summary><span class="booklet-kicker">${e(printed?.label??base.label)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
   <div class="booklet-pages">
-   <div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
+   ${printed?`<div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
+    <figure>${coverMarkup}<figcaption>${e(printed.credit)}</figcaption></figure>
+   </div>
+   <div class="printed-copy"><h3>${e(printed.label)}</h3>
+    ${printed.excerpt?`<small>${e(printed.excerpt.label)}</small><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
+    <small>${e(printed.readMode)}${printed.language?` · ${e(printed.language)}`:''}</small>
+    ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
+   </div>`:`<div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
     ${coverMarkup?`<figure>${coverMarkup}<figcaption>${e(d.visual.credit)}</figcaption></figure>`:`<small>${e(d.visual.credit)}</small>`}
     ${d.visual.description?`<p>${e(d.visual.description)}</p>`:''}
    </div>
-   ${d.story.length?`<div><h3>${e(base.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>`:''}
+   ${d.story.length?`<div><h3>${e(base.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>`:''}`}
    ${c?`<div><h3>${e(words.listen)}</h3><span class="editorial-cue">${cueText(c)}</span><p>${e(c.note)}</p>${c.next?`<p>${e(c.next.label)} <strong>${cueText(c.next)}</strong></p>`:''}
    ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
    ${d.sources.length?`<div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div>`:''}</div>`:''}

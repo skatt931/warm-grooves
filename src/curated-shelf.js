@@ -73,24 +73,55 @@ export function curatedShelfMarkup(records,lang,id,cover,locationLike=globalThis
  }).join('');
  const cards=shelf.items.map(({record,note})=>`<li><button class="cinema-card" data-record="${record.id}" aria-label="${e(record.artist)} — ${e(record.title)}">${cover(record)}<span><strong>${e(record.title)}</strong><span class="cinema-artist">${e(record.artist)}</span><span class="cinema-note">${e(note)}</span></span></button></li>`).join('');
  return `<section class="cinema-shelf" id="${anchor}" data-curated-shelf="${shelf.id}" aria-labelledby="cinema-title">
-  <header><span class="cinema-label">${e(shelf.label)}</span><h2 id="cinema-title" tabindex="-1">${e(shelf.title)}</h2><p>${e(shelf.intro)}</p></header>
+  <p class="cinema-label">${e(shelf.label)}</p>
   <nav class="cinema-nav" aria-label="${language==='uk'?'Добірки з моєї полиці':'Collections from my shelf'}">${links}</nav>
-  <ol>${cards}</ol>
+  <div class="cinema-panel">
+   <header><h2 id="cinema-title" tabindex="-1">${e(shelf.title)}</h2><p>${e(shelf.intro)}</p></header>
+   <ol>${cards}</ol>
+  </div>
  </section>`;
 }
 
-export function syncCuratedShelf(root,records,lang,cover,{locationLike=globalThis.location,focus=false,scroll=false}={}){
- let current=root.querySelector('#'+anchor);
+const transitions=new WeakMap();
+export function syncCuratedShelf(root,records,lang,cover,{locationLike=globalThis.location,animate=false}={}){
+ const current=root.querySelector('#'+anchor);
  const next=shelfIdFromUrl(locationLike);
- if(!current)return false;
- const changed=current.dataset.curatedShelf!==next;
- if(changed){
-  current.outerHTML=curatedShelfMarkup(records,lang,next,cover,locationLike);
-  current=root.querySelector('#'+anchor);
+ if(!current||current.dataset.curatedShelf===next)return false;
+ const template=document.createElement('template');
+ template.innerHTML=curatedShelfMarkup(records,lang,next,cover,locationLike);
+ const replacement=template.content.firstElementChild;
+ if(!replacement)return false;
+ const panel=current.querySelector('.cinema-panel');
+ const from=panel.getBoundingClientRect().height;
+ transitions.get(panel)?.stop();
+ const focusWasInPanel=panel.contains(document.activeElement);
+ current.dataset.curatedShelf=next;
+ current.querySelector('.cinema-label').textContent=replacement.querySelector('.cinema-label').textContent;
+ for(const link of current.querySelectorAll('[data-shelf]')){
+  const updated=replacement.querySelector(`[data-shelf="${link.dataset.shelf}"]`);
+  if(link.getAttribute('href')!==updated.getAttribute('href'))link.setAttribute('href',updated.getAttribute('href'));
+  if(link.dataset.shelf===next)link.setAttribute('aria-current','true');
+  else link.removeAttribute('aria-current');
  }
- if(scroll)current?.scrollIntoView({block:'start',behavior:'instant'});
- if(focus)current?.querySelector('#cinema-title')?.focus({preventScroll:true});
- return changed;
+ panel.replaceChildren(...replacement.querySelector('.cinema-panel').children);
+ if(focusWasInPanel)panel.querySelector('#cinema-title').focus({preventScroll:true});
+ if(animate&&typeof panel.animate==='function'&&document.documentElement.dataset.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const to=panel.getBoundingClientRect().height;
+  const effect=panel.animate([{height:from+'px'},{height:to+'px'}],{duration:245,easing:'cubic-bezier(.22,.75,.2,1)'});
+  const done=()=>{
+   if(transitions.get(panel)!==run)return;
+   clearTimeout(run.timer);
+   transitions.delete(panel);
+   delete panel.dataset.shelfChanging;
+   effect.cancel();
+  };
+  const run={stop:done,timer:setTimeout(done,315)};
+  transitions.set(panel,run);
+  panel.dataset.shelfChanging='';
+  effect.onfinish=done;
+  for(const child of panel.children)child.animate([{opacity:.42,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:230,easing:'ease-out'});
+ }
+ return true;
 }
 
 export function handleCuratedShelfClick(event,root,records,lang,cover){
@@ -98,6 +129,6 @@ export function handleCuratedShelfClick(event,root,records,lang,cover){
  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return false;
  event.preventDefault();
  if(link.href!==location.href)history.pushState(null,'',link.href);
- syncCuratedShelf(root,records,lang,cover,{focus:true,scroll:true});
+ syncCuratedShelf(root,records,lang,cover,{animate:true});
  return true;
 }

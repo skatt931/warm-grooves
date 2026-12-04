@@ -27,6 +27,7 @@ try{
  run(['run-code','--filename','tests/curated-shelves-browser.cjs'],'curated-shelves');
  run(['run-code','--filename','tests/navigation-browser.cjs'],'navigation-flow');
  run(['run-code','--filename','tests/release-visual-browser.cjs'],'release-visual-coherence');
+ run(['run-code','--filename','tests/disclosure-browser.cjs'],'release-disclosures-and-glass');
  run(['run-code','--filename','tests/interrupted-transfer.cjs'],'interrupted-transfer');
  run(['run-code','--filename','tests/mobile-search.cjs'],'mobile-search');
  run(['run-code','--filename','tests/experience-checks.cjs'],'physical-experience');

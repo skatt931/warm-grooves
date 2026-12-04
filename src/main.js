@@ -1,6 +1,6 @@
 import {curatedShelfMarkup,shelfIdFromUrl,syncCuratedShelf,handleCuratedShelfClick} from './curated-shelf.js';
 import {horizontalWheelDirection,crateKeyDirection,recordIdFromHash} from './navigation.js';
-import {bookletMarkup,bookletFor,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
+import {bookletMarkup,bookletFor,printedSleeveFor,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
 import './editorial.css';
 import {reduced,lightAlbum,wireCrate,departingSleeve,transferRecord,wireTurntable} from './experience.js';
 import './style.css';
@@ -205,22 +205,22 @@ function releaseSources(record){
   return [`<a href="${e(safe)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`];
  }).join('');
 }
-function bookletImage(record){
- const visual=bookletFor(record,lang)?.visual;
+function bookletImage(record,printed){
+ const visual=printed??bookletFor(record,lang)?.visual;
  if(!visual)return '';
- const inspect=image=>`<button type="button" class="booklet-photo-open" data-booklet-photo="${visual.galleryIndex}" aria-label="${lang==='uk'?'Роздивитися конверт':'Inspect the sleeve'}">${image}</button>`;
- if(visual.galleryIndex===0)return inspect(cover(record));
+ const inspect=image=>`<button type="button" class="booklet-photo-open" data-booklet-photo="${visual.galleryIndex}" aria-label="${e(printed?.drawing??(lang==='uk'?'Роздивитися конверт':'Inspect the sleeve'))}">${image}</button>`;
+ if(!printed&&visual.galleryIndex===0)return inspect(cover(record));
  const photo=galleries[String(record.id)]?.[visual.galleryIndex];
  if(!photo?.src)return '';
  const src=asset(photo.src);
  const thumb=import.meta.env.DEV?'':asset('/thumbs'+photo.src);
- const image=`<img src="${e(src)}" alt="${e(visual.alt||visual.title)}" loading="lazy" decoding="async" width="${Number(photo.width)||600}" height="${Number(photo.height)||600}">`;
+ const image=`<img src="${e(src)}" alt="${e(visual.alt||visual.title||visual.scan)}" loading="lazy" decoding="async" width="${Number(photo.width)||600}" height="${Number(photo.height)||600}">`;
  return inspect(thumb?`<picture><source media="(max-width:760px)" srcset="${e(thumb)}">${image}</picture>`:image);
 }
 function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.find(r=>r.id===id);if(!r)return;dialogSequence++;selected=r;lightAlbum(r.cover);closing=false;returnRect=(origin||document.querySelector('.front-sleeve img'))?.getBoundingClientRect();priorFocus=trigger||document.activeElement;
  const dialog=document.querySelector('#detail-dialog');const fact=(label,value)=>`<div><dt>${t(label)}</dt><dd>${e(value||t('unknown'))}</dd></div>`;
  dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="close">${icon('left')}${t('back')}</button><span class="eyebrow">№ ${String(r.number).padStart(2,'0')} / ${records.length}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${recordHookMarkup(r)}</header><div class="detail-layout"><div class="detail-visual"><div class="turntable ${motion==='off'?'paused':''}"><div class="platter"></div>${disk(r,'playing-disc')}<div class="tonearm"><span></span></div><span class="turntable-brand">WARM GROOVES <small>DIRECT DRIVE / STEREO</small></span><span class="power-light"></span><span class="speed">${r.format.includes('45 RPM')?'45':'33⅓'}</span></div><div class="unpacking-sleeve">${cover(r,'',false)}</div><div class="turntable-controls"><button class="text-button" data-action="rotation" aria-pressed="${motion==='on'}">${motion==='on'?t('pause'):t('spin')}</button><span>${t('visual')}</span></div><section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${markdown(summary(r))}</div>${storyNotes(r)}<h3 class="track-heading">${t('tracks')}<span>${r.tracks.length}</span></h3><ol class="tracklist">${r.tracks.map(track=>`<li><span class="track-position">${e(track.position)}</span><span>${e(track.title)}</span><span class="duration">${e(track.duration)}</span></li>`).join('')}</ol><details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
- dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;renderGallery();wireTurntable(dialog,{flip:t('flip'),side:t('side'),all:t('allTracks'),hold:t('hold'),arm:t('arm'),spin:t('spin'),pause:t('pause')});arrangeInserts(dialog,lang);dialog.querySelector('#album-history').insertAdjacentHTML('afterbegin',bookletMarkup(r,lang,bookletImage(r)));transitionPromise=transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash},'',`#record-${r.id}`);
+ dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;renderGallery();wireTurntable(dialog,{flip:t('flip'),side:t('side'),all:t('allTracks'),hold:t('hold'),arm:t('arm'),spin:t('spin'),pause:t('pause')});arrangeInserts(dialog,lang);const printed=printedSleeveFor(r,lang,galleries[String(r.id)]);dialog.querySelector('#album-history').insertAdjacentHTML('afterbegin',bookletMarkup(r,lang,bookletImage(r,printed),printed));transitionPromise=transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash},'',`#record-${r.id}`);
 }
 function renderGallery(){
  if(!selected)return;
@@ -292,7 +292,7 @@ async function init(){try{const response=await fetchCatalogue('collection.json')
  const candidates=records.map((r,i)=>({id:String(r.id),index:i})).filter(r=>r.id!==previousStart);
  index=candidates.length?candidates[Math.floor(Math.random()*candidates.length)].index:0;
  if(records[index])save('vinyl-last-start',String(records[index].id));
- render();const deep=recordIdFromHash(location.hash);if(deep)openRecord(deep,false);else if(location.hash===shelfAnchor)requestAnimationFrame(()=>document.querySelector(shelfAnchor)?.scrollIntoView());
+ render();const deep=recordIdFromHash(location.hash);if(deep)openRecord(deep,false);else if(location.hash===shelfAnchor)document.querySelector(shelfAnchor)?.scrollIntoView({block:'start',behavior:'instant'});
  if(import.meta.env.PROD&&'serviceWorker' in navigator){navigator.serviceWorker.register(asset('/sw.js')).catch(error=>console.warn('Offline registration unavailable:',error));}
  }catch(error){app.innerHTML=`<div class="load-error"><h1>${t('brand')}</h1><p>${lang==='uk'?'Не вдалося завантажити колекцію. Оновіть сторінку.':'The collection could not load. Please reload the page.'}</p><button onclick="location.reload()">${lang==='uk'?'Спробувати ще':'Try again'}</button></div>`;console.error(error);}}
 init();

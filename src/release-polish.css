@@ -11,12 +11,20 @@
 @media(max-width:350px){.header .brand-home{gap:.3rem}.brand-wordmark{font-size:.58rem;letter-spacing:.105em}}
 #detail-dialog .detail-chrome {
  position:sticky;top:0;z-index:9;
- background:rgb(29 32 25 / .93);
- backdrop-filter:blur(16px);
+ background:#1d211a;
+ border:0;
+ isolation:isolate;
  padding:0 clamp(1.05rem,3vw,2rem);
 }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+ #detail-dialog .detail-chrome {
+  background:rgb(26 29 23 / .64);
+  -webkit-backdrop-filter:blur(17px) saturate(.82) brightness(.72);
+  backdrop-filter:blur(17px) saturate(.82) brightness(.72);
+ }
+}
 #detail-dialog .detail-chrome .detail-top {
- position:static;min-height:44px;padding:.18rem 0 0;
+ position:static;min-height:44px;padding:0;
  background:transparent;border:0;
 }
 #detail-dialog .detail-chrome .insert-nav {
@@ -24,13 +32,28 @@
  background:transparent;backdrop-filter:none;border:0;box-shadow:none;padding:0;
 }
 #detail-dialog .insert-nav button {
- min-height:42px;padding:0 .12rem;
- font:inherit;font-size:.81rem;line-height:1;color:var(--muted);
+ position:relative;min-width:44px;min-height:44px;padding:0 .12rem;
+ font:inherit;font-size:.81rem;line-height:1;color:#d4ccbd;
  text-decoration:none;border:0;background:transparent;
 }
-#detail-dialog .insert-nav button[aria-current="location"] {
- color:var(--ink);text-decoration:underline;text-underline-offset:.42rem;
- text-decoration-thickness:1px;text-decoration-color:var(--rust);
+#detail-dialog .insert-nav button::after {
+ content:"";position:absolute;inset:auto .24rem .46rem;height:1px;
+ background:var(--rust);opacity:0;transform:scaleX(.55);
+ transition:opacity .16s ease,transform .18s var(--ease);
+}
+#detail-dialog .insert-nav button[aria-current="location"] {color:var(--ink);text-decoration:none}
+#detail-dialog .insert-nav button[aria-current="location"]::after {opacity:1;transform:scaleX(1)}
+@media (min-width:761px) {
+ #detail-dialog .detail-chrome {display:grid;grid-template-columns:1fr auto 1fr;min-height:54px}
+ #detail-dialog .detail-chrome .detail-top {display:contents}
+ #detail-dialog .detail-top>button {grid-column:1;grid-row:1;align-self:center;justify-self:start}
+ #detail-dialog .detail-top>.eyebrow {grid-column:3;grid-row:1;align-self:center;justify-self:end}
+ #detail-dialog .detail-chrome .insert-nav {grid-column:2;grid-row:1}
+}
+#detail-dialog details[data-folding] {overflow:clip;overflow-clip-margin:4px}
+:root[data-motion="off"] #detail-dialog .insert-nav button::after {transition:none}
+@media (prefers-reduced-motion:reduce) {
+ #detail-dialog .insert-nav button::after {transition:none}
 }
 @media(hover:hover){#detail-dialog .insert-nav button:hover{color:var(--ink)}}
 #detail-dialog :is(.album-insert,.album-insert.photo-insert,.source-links.album-insert) {

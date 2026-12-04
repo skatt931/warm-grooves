@@ -1,6 +1,11 @@
 import {focusableSectionForRatio} from './navigation.js';
+import {animateDetailDisclosures} from './detail-disclosure.js';
+
+const cleanupByDialog=new WeakMap();
 
 export function arrangeInserts(dialog,lang){
+ cleanupByDialog.get(dialog)?.();
+ const cleanupDisclosures=animateDetailDisclosures(dialog);
  const article=dialog.querySelector('.record-story');
  const wrap=(nodes,id)=>{const section=document.createElement('section');section.className='album-insert';section.id=id;nodes[0].before(section);nodes.forEach(n=>section.append(n));return section;};
  const historyHeading=article.querySelector('h3');
@@ -31,7 +36,7 @@ export function arrangeInserts(dialog,lang){
  };
  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;readCurrent();});};
  const updateRail=()=>{
-  dialog.style.setProperty('--detail-top-height',top.offsetHeight+'px');
+  dialog.style.setProperty('--detail-top-height',(top.offsetHeight||chrome.offsetHeight)+'px');
   dialog.style.setProperty('--detail-nav-height',chrome.offsetHeight+'px');
   onScroll();
  };
@@ -45,5 +50,12 @@ export function arrangeInserts(dialog,lang){
  const trackObserver=new MutationObserver(sync);trackObserver.observe(tracks.querySelector('ol'),{subtree:true,attributes:true,attributeFilter:['hidden']});
  const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('insert-visible');observer.unobserve(entry.target);}},{root:dialog,threshold:.05});
  [history,tracks,sources,gallery].forEach(section=>{section.classList.add('insert-awaiting');observer.observe(section);});
- dialog.addEventListener('close',()=>{observer.disconnect();trackObserver.disconnect();sizeObserver.disconnect();dialog.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);},{once:true});
+ const onClose=()=>{if(!dialog.open)cleanup();};
+ const cleanup=()=>{
+  observer.disconnect();trackObserver.disconnect();sizeObserver.disconnect();
+  dialog.removeEventListener('scroll',onScroll);dialog.removeEventListener('close',onClose);
+  cancelAnimationFrame(frame);cleanupDisclosures();cleanupByDialog.delete(dialog);
+ };
+ cleanupByDialog.set(dialog,cleanup);
+ dialog.addEventListener('close',onClose);
 }

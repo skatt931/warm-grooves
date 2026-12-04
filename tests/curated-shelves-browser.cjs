@@ -49,5 +49,26 @@ async page=>{
  await page.reload();
  await page.locator('.front-sleeve').waitFor();
  await page.waitForFunction(()=>window.scrollY===0);
- console.log('PASS three shelf routes, history, record context, focus, scroll restoration and reload to player');
+ for(const width of [390,1440]){
+  await page.setViewportSize({width,height:844});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(base+'?shelf=cinema#from-my-shelf');
+  const nav=page.locator('.cinema-nav');
+  await nav.waitFor();
+  await page.waitForFunction(()=>window.scrollY>100);
+  const position=async()=>nav.evaluate(el=>el.getBoundingClientRect().top);
+  const before=await position();
+  const link=nav.locator('[data-shelf=last-tram]');
+  await link.focus();
+  const state=await page.evaluate(()=>{const el=document.querySelector('[data-shelf=last-tram]');el.click();return {started:document.querySelector('.cinema-panel').hasAttribute('data-shelf-changing'),retained:document.activeElement===el};});
+  assert(state.started,'Shelf panel animates independently of navigation');
+  assert(state.retained,'Switching keeps focus on its shelf link');
+  await page.waitForFunction(()=>!document.querySelector('[data-shelf-changing]'));
+  assert(Math.abs(await position()-before)<=3,'Shelf navigation stays put at width '+width);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const instant=await nav.locator('[data-shelf=crossing-borders]').evaluate(el=>{el.click();return !document.querySelector('[data-shelf-changing]');});
+  assert(instant,'Reduced motion swaps content immediately');
+  assert(Math.abs(await position()-before)<=3,'Reduced-motion switch does not shift navigation');
+ }
+ console.log('PASS three shelf routes, context and restoration, with stable animated switching at phone/desktop sizes');
 }
