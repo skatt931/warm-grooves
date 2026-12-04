@@ -10,7 +10,7 @@ async page => {
  await booklet.locator('summary').focus();
  await page.keyboard.press('Enter');
  assert(await booklet.locator('a').first().isVisible(),'Keyboard unfolds the insert');
- assert(await booklet.getByText('Голос машини').isVisible(),'Ukrainian copy');
+ assert(await booklet.locator('.printed-copy').getByText(/друк|поряд із портретом/i).isVisible(),'Ukrainian copy');
  assert(await page.locator('#detail-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth),'No horizontal overflow');
  const photo=page.locator('.gallery-image img');
  await photo.scrollIntoViewIfNeeded();
@@ -18,13 +18,14 @@ async page => {
  assert(await page.locator('.gallery-thumbnails button').count()>=7,'Pressing gallery remains intact');
  await page.keyboard.press('Escape');
  await page.locator('#detail-dialog').waitFor({state:'hidden'});
- await page.goto('http://127.0.0.1:4173/#record-12112689');
- await page.getByRole('heading',{name:'Yeni Bir Gün',exact:true}).waitFor();
+ await page.goto('http://127.0.0.1:4173/#record-2397207');
+ await page.locator('#detail-dialog[open] #detail-title').waitFor();
+ assert(await page.locator('#detail-title').textContent()==='Скриня','Reached fallback release');
  assert(await page.locator('#album-booklet[data-booklet-source="editorial"]').count()===1,'Unverified releases keep the editorial fallback');
  await page.setViewportSize({width:1440,height:1000});
  await page.goto('http://127.0.0.1:4173/?en#record-773190');
  await booklet.locator('summary').click();
- assert(await booklet.getByText('The voice of the machine').isVisible(),'English copy');
+ assert(await booklet.locator('.printed-copy').getByText(/the print next to the portrait/i).isVisible(),'English copy');
  assert(await booklet.locator('a').first().isVisible(),'Mouse unfolds the insert');
  const id=1880076;
  for(const lang of ['uk','en']){
@@ -32,7 +33,7 @@ async page => {
   await page.goto('http://127.0.0.1:4173/'+(lang==='en'?'?en':'?uk')+'#record-'+id);
   await booklet.locator('summary').click();
   assert(await booklet.getAttribute('data-booklet-source')==='pressing','This pressing shows printed notes');
-  assert((await booklet.locator('.printed-copy small').textContent()).includes(lang==='uk'?'чеська':'Czech'),'Verified Czech printed note is localized');
+  assert((await booklet.locator('.printed-copy small').last().textContent()).includes(lang==='uk'?'чеська':'Czech'),'Verified Czech printed note is localized');
   const scan=booklet.locator('[data-booklet-photo]');
   assert(await scan.getAttribute('data-booklet-photo')==='1','Printed note opens its exact gallery image');
   await scan.click();
@@ -43,5 +44,10 @@ async page => {
   await page.locator('#photo-dialog').waitFor({state:'hidden'});
   assert(await scan.evaluate(node=>document.activeElement===node),'Closing returns to the original-scan button');
  }
+ await page.goto('http://127.0.0.1:4173/?uk#record-6766666');
+ await booklet.locator('summary').click();
+ assert(await booklet.locator('.printed-copy').getByText(/Євангелія від Луки та Матвія/).isVisible(),'Czech external scan is translated');
+ assert((await booklet.locator('a[data-online-sleeve]').getAttribute('href')).endsWith('6766666-1.jpg.webp'),'Links to the exact external scan');
+ assert(await booklet.locator('[data-booklet-photo]').count()===0,'Does not send the reader to an unrelated image');
  console.log('PASS: sleeve booklet on mobile and desktop, bilingual printed notes, original scan and editorial fallback.');
 }

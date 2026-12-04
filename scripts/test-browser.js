@@ -30,6 +30,7 @@ try{
  run(['run-code','--filename','tests/controls-flow-browser.cjs'],'controls-flow');
  run(['run-code','--filename','tests/crate-motion-browser.cjs'],'crate-performance-and-touch');
  run(['run-code','--filename','tests/motion-continuity-browser.cjs'],'motion-continuity');
+ run(['run-code','--filename','tests/alphabetical-start.cjs'],'alphabetical-catalogue');
  run(['run-code','--filename','tests/release-flow-browser.cjs'],'release-section-and-track-flow');
  run(['run-code','--filename','tests/release-visual-browser.cjs'],'release-visual-coherence');
  run(['run-code','--filename','tests/disclosure-browser.cjs'],'release-disclosures-and-glass');

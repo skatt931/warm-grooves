@@ -8,11 +8,15 @@ function back(id,sourceLanguage,author,text){
   ...(author?{author}:{})
  };
 }
+function print(id,galleryIndex,sourceLanguage,credit,text,details={}){
+ return {galleryIndex,sourcePath:'/gallery/'+id+'-'+(galleryIndex+1)+'.jpg',sourceLanguage,kind:'summary',credit,text,...details};
+}
+
 export const printedSleeves={
  1880076:{
   ...back(1880076,'cs','Stanislav Titz',{
-   uk:['У тексті на звороті згадано, що 1933 року Голідей записала свою першу платівку, «Your Mother’s Son-in-Law», з оркестром Бенні Ґудмена. Поряд із портретом надруковано чеські назви пісень, а біля складу музикантів є окрема примітка про заміну барабанщика.'],
-   en:['The back-sleeve essay recalls Holiday making her first record, “Your Mother’s Son-in-Law”, with Benny Goodman’s orchestra in 1933. The Czech song titles appear next to her portrait, and a footnote to the personnel identifies the change of drummer.']
+   uk:['У тексті на звороті згадано, що 1933 року Голідей записала свою першу платівку, «Your Mother’s Son-in-Law», з оркестром Бенні Ґудмена. Поряд із портретом надруковано чеські назви пісень, а біля складу музикантів є окрема примітка про заміну барабанщика.','Тітц звертає увагу на те, як Голідей змінює знайомі мелодії: ритмом фраз, ковзанням між нотами й вібрато наприкінці рядків. Він також називає саксофоніста Лестера Янґа автором її прізвиська Lady Day.'],
+   en:['The back-sleeve essay recalls Holiday making her first record, “Your Mother’s Son-in-Law”, with Benny Goodman’s orchestra in 1933. The Czech song titles appear next to her portrait, and a footnote to the personnel identifies the change of drummer.','Titz draws attention to how Holiday reshapes a familiar song: with the rhythm of her phrases, slides between notes and vibrato at the ends of lines. He also credits saxophonist Lester Young with giving her the nickname Lady Day.']
   }),
   excerpt:{uk:'Той самий склад, лише за барабанами Дж. К. Герд замінив Елвіна Столлера.',en:'Same line-up, except that J. C. Heard replaced Alvin Stoller on drums.'}
  },
@@ -112,4 +116,64 @@ export const printedSleeves={
    en:['The print next to the portrait sets up the album’s premise: the humans invent machines, which eventually threaten their dominance. The credits identify Eric Woolfson and Alan Parsons on Projectron and vocoder, and date the Abbey Road recording and mixing to December 1976 through March 1977.']
   }
  },
+ 8250317:back(8250317,'cs','Jiří Černý',{
+  uk:['Їржі Черний веде Матушку від навчання склярству в Подєбрадах і роботи на фабриці Moser до празької «Редути». У «Редуті» співак з’являється вже з басом, ударними й банджо. У тексті він також згадує, як приїхав до Праги з двома сорочками й гітарою, а наступного дня в «Семафорі» вже вчив першу роль.'],
+  en:['Jiří Černý follows Matuška from a glassmaking apprenticeship in Poděbrady and work at Moser to Prague’s Reduta. There the singer appears with bass, percussion and banjo. He also recalls arriving in Prague with two shirts and a guitar, then learning his first part at Semafor the next day.']
+ }),
+ 3925223:print(3925223,4,'cs',{uk:'Чеська вкладка Supraphon',en:'Czech Supraphon insert'},{
+  uk:['Вкладка веде від ранніх Pink Floyd із Сідом Барреттом до гурту, що записав «The Dark Side of the Moon». Автор згадує, що на ранніх концертах імпровізація й світлові ефекти були частиною спільного задуму, а після Барретта Девід Ґілмор привніс у музику інший гітарний голос.'],
+  en:['The insert traces Pink Floyd from their early days with Syd Barrett to the group that made The Dark Side of the Moon. It recalls early concerts in which improvisation and lighting belonged to the same performance, before David Gilmour brought a different guitar voice to the band.']
+ },{surface:'insert'}),
+ 2012409:back(2012409,'cs',null,{
+  uk:['Чеський текст проводить Мадонну від танців і нью-йоркських клубів до дебютного альбому, «Like a Virgin» і «True Blue». Для останнього відзначено її спільну продюсерську роботу з Петом Леонардом і Стівеном Бреєм. З обох боків нарису надруковано чеські назви пісень: «Live to Tell», наприклад, стоїть поруч із «Chci žít, abych mohla vyprávět».'],
+  en:['The Czech essay follows Madonna from dance and New York clubs through her debut, Like a Virgin and True Blue. For the latter, it highlights her production work with Pat Leonard and Stephen Bray. The flanking track lists give Czech titles, including “Chci žít, abych mohla vyprávět” alongside “Live to Tell”.']
+ }),
+ 23512070:back(23512070,'en','Brian Morton',{
+  uk:['Мортон згадує ранній задум записати альбом пісень про мандри й розповідає, як у Capitol перетнулися цей задум і аранжування Біллі Мея. У нотатці описано його яскраву манеру оркестрування; вона й надає різним музичним зупинкам відчуття однієї подорожі.'],
+  en:['Morton recalls the early idea for a record of songs about travel and how it met Billy May’s arrangements at Capitol. The note describes May’s vivid orchestral style, which helps make the different musical stops feel like one journey.']
+ }),
+ 4492798:print(4492798,2,'en',{uk:'Зворот із передруком оригінальних нотаток Capitol (без підпису)',en:'Back sleeve reprinting the original unsigned Capitol notes'},{
+  uk:['У передрукованій нотатці студія вночі відчувається інакше: після робочого дня музиканти розходяться, але залишаються ті, кому потрібна тиша й увага до кожної фрази. Автор згадує, як Сінатра записував шістнадцять пісень за п’ять нічних сесій, і змальовує останню ноту, що стихає в темній кімнаті.'],
+  en:['The reprinted original note describes a recording studio that feels different at night: the working day gives way to the quiet in which each phrase can be heard. It recalls Sinatra recording sixteen songs over five night sessions and ends with the last note fading in a dark room.']
+ }),
+ 3689040:print(3689040,5,'en',{uk:'Сторінка з треклістом і концертними кредитами',en:'Printed track list and live credits'},{
+  uk:['Кредити розділяють ударні партії: Алана Вайта зазначено для більшості записів, а Білла Бруфорда окремо для «Perpetual Change», «Long Distance Runaround» і «The Fish». Так список творів під однією обкладинкою зберігає слід зміни складу.'],
+  en:['The credits split the drum parts: Alan White plays on most of the recordings, while Bill Bruford is singled out for “Perpetual Change”, “Long Distance Runaround” and “The Fish”. The track list thus preserves a line-up change within one album.']
+ },{surface:'insert',contentType:'credits'}),
+ 26595347:print(26595347,1,'en',{uk:'Зворот із фотографіями ансамблю та студійними кредитами',en:'Back sleeve with band photographs and studio credits'},{
+  uk:['Більшу частину «Aşk» записали у Schenk Studio в Амстердамі. Два винятки можна знайти за номером доріжки: B1 «Rakıya Su Katamam» і B3 «Kalk Gidelim» записані в студії Timmion Records у Гельсінкі. Авторів традиційних мелодій, де їх знають, наведено окремо.'],
+  en:['Most of Aşk was recorded at Schenk Studio in Amsterdam. The sleeve identifies two exceptions by track number: B1 “Rakıya Su Katamam” and B3 “Kalk Gidelim” were recorded at Timmion Records Studios in Helsinki. The printed notes separately credit named songwriters where applicable.']
+ },{contentType:'credits'}),
+ 30126572:print(30126572,4,'de',{uk:'Німецькі кредити на внутрішньому конверті',en:'German credits on the inner sleeve'},{
+  uk:['Spliff взяли на себе аранжування й продюсування. Імре Серег записував гурт у його власній берлінській студії, Удо Арндт зводив матеріал в Audio Ton Studio. Унизу зазначено адресу для листів: через Fabrik Rakete на Цоссенер-штрасе в Берліні.'],
+  en:['Spliff took charge of the arrangements and production. Imre Sereg recorded the band in its own Berlin studio, while Udo Arndt mixed it at Audio Ton Studio. The bottom of the inner sleeve gives fans a Berlin mailing address, care of Fabrik Rakete.']
+ },{surface:'insert',contentType:'credits'}),
+ 1199162:print(1199162,1,'en',{uk:'Підписи до портретів і студійні кредити на звороті',en:'Portrait captions and studio credits on the back'},{
+  uk:['Підписи поруч із портретами уточнюють, хто за що відповідав: у Кріса Стейна окремо зазначено гітару з E-Bow у «Sniper», а у Джиммі Дестрі — три різні клавішні інструменти та рояль. Студійні кредити внизу повертають до Plaza Sound у Нью-Йорку.'],
+  en:['The portrait captions name instruments as well as players: Chris Stein is credited with E-Bow guitar on “Sniper”, while Jimmy Destri lists three keyboards in addition to grand piano. The studio credits at the bottom place recording at Plaza Sound in New York.']
+ },{contentType:'credits'}),
+ 11202981:print(11202981,1,'en',{uk:'Зворот із кредитами оформлення',en:'Back sleeve with artwork credits'},{
+  uk:['На конверті «Ram» Пол і Лінда підписані як співпродюсери. У кредитах до оформлення роботу розділили: фотографія обкладинки належить Лінді, художнє оформлення — Полу.'],
+  en:['The Ram sleeve names Paul and Linda as co-producers. It also distinguishes their roles in making the cover: Linda is credited with photography and Paul with the artwork.']
+ },{contentType:'credits'}),
+ 7097051:print(7097051,5,'en',{uk:'Деталь друкованих студійних кредитів',en:'Close-up of the printed studio credits'},{
+  uk:['Між іменами тріо й студійними даними вмістився один гість: Кірк Кеннінґ грає на віолончелі в «Something in the Way». Конверт відрізняє місце запису від місця зведення: Sound City у Ван-Найсі та Scream у Студіо-Сіті відповідно.'],
+  en:['Between the trio’s names and the studio details is one guest credit: Kirk Canning plays cello on “Something in the Way”. The print distinguishes the recording location, Sound City in Van Nuys, from the mixing location, Scream in Studio City.']
+ },{surface:'insert',contentType:'credits'}),
+ 6224514:print(6224514,6,'en',{uk:'Внутрішній конверт із символами та кредитами',en:'Inner sleeve with symbols and credits'},{
+  uk:['Над треклістом стоять чотири великі символи, а біля «The Battle of Evermore» є ще один, менший. Під списком той самий знак відсилає до кредиту Сенді Денні: вона з’являється на платівці з дозволу Island Records.'],
+  en:['Four large symbols sit above the track list, but a smaller fifth mark appears beside “The Battle of Evermore”. Under the list, that same mark points to the credit for Sandy Denny, who appears courtesy of Island Records.']
+ },{surface:'insert',contentType:'credits'}),
+ 24459266:print(24459266,2,'en',{uk:'Зворот із треклістом і кредитами гітаристів',en:'Back sleeve with the track list and guitar credits'},{
+  uk:['Замість одного переліку гостей зворот прив’язує їх до конкретних пісень. Джефф Бек зазначений у заголовній «Patient Number 9» і «A Thousand Shades», Тоні Айоммі — в «No Escape from Now» і «Degradation Rules». Продюсера Ендрю Вотта підписано окремо внизу.'],
+  en:['Instead of a single guest list, the sleeve connects players to individual songs. Jeff Beck is credited on “Patient Number 9” and “A Thousand Shades”, Tony Iommi on “No Escape from Now” and “Degradation Rules”. Producer Andrew Watt gets a separate line below.']
+ },{contentType:'credits'}),
+ 2227128:print(2227128,6,'en',{uk:'Деталь внутрішнього конверта з кредитами',en:'Close-up of the inner-sleeve credits'},{
+  uk:['Кредити до бек-вокалу уточнюють два винятки. У «Lone Wolf» з Рубі Тернер співає хор Монтсеррату, а «Chippin’ Away» має окремо названий гурт бек-вокалістів. Для «So It Goes…» Метті Батлеру жартівливо відведено театральну роль.'],
+  en:['The backing-vocal credit gives two exceptions. Ruby Turner is joined by the Montserrat choir on “Lone Wolf”, while “Chippin’ Away” names a separate group of backing singers. Matt Butler receives a playful theatrical credit on “So It Goes…”.']
+ },{surface:'insert',contentType:'credits'}),
+ 12112689:print(12112689,1,'tr',{uk:'Зворот із турецькими авторськими кредитами',en:'Back sleeve with Turkish songwriting credits'},{
+  uk:['Поруч із фотографіями є окремі кредити до тексту та музики. «Sarı Çizmeli Mehmet Ağa» позначена як твір Бариша Манчо, а для «Çoban Yıldızı» його кредит стосується музики та оповіді. Видання також вказує, що запис перенесли з аналогових майстер-стрічок.'],
+  en:['Beside the photographs, the Turkish print distinguishes lyrics from music. It credits Barış Manço for “Sarı Çizmeli Mehmet Ağa”, and for the music and story of “Çoban Yıldızı”. This edition also says it was transferred from analogue master tapes.']
+ },{contentType:'credits'}),
 };

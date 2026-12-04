@@ -4,11 +4,11 @@ async page=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.setViewportSize({width:390,height:844});
  const cases=[
-  [773190,'Голос машини','studio-audio',2],
-  [5581620,'Свінг у дорозі','archive',1],
-  [943336,'Почни зі звороту','studio-audio',1],
-  [26595347,'Один риф, два відчуття','live-video',0],
-  [13980605,'З Праги у власний архів','archive',1]
+  [773190,'I Robot','studio-audio',2],
+  [5581620,'Pure Gold','archive',1],
+  [943336,'The Original Recordings','studio-audio',1],
+  [26595347,'Aşk','live-video',1],
+  [13980605,'Lucerna~1965 Lucerna Hall~Prague 1965 Live','archive',1]
  ];
  for(const [id,title,kind,index] of cases){
   await page.goto('http://127.0.0.1:4173/#record-'+id);
@@ -16,7 +16,8 @@ async page=>{
   await detail.locator('#detail-title').waitFor();
   const booklet=detail.locator('#album-booklet');
   await booklet.locator('summary').click();
-  assert(await booklet.getByText(title,{exact:true}).isVisible(),'Localized title: '+id);
+  assert((await booklet.locator('#booklet-title').textContent())===title,'Localized title: '+id);
+  assert(await booklet.getAttribute('data-booklet-source')==='pressing','Verified original takes precedence: '+id);
   const trigger=booklet.locator('[data-editorial-media]');
   assert(await trigger.count()===1,'One main media action: '+id);
   assert(await trigger.getAttribute('data-editorial-media')===kind,'Media type: '+id);

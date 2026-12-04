@@ -49,8 +49,10 @@ async sharedPage=>{
  count=await grid.count();assert(count>0&&count<n,'Genre filters records');
  await page.locator('#genre').selectOption('all');
  const baseline=await grid.first().getAttribute('data-record');
+ await page.locator('#sort').selectOption('collection');
+ assert(await grid.first().getAttribute('data-record')!==baseline,'Original order is still offered');
  await page.locator('#sort').selectOption('artist');
- assert(await grid.first().getAttribute('data-record')!==baseline,'Artist sort reorders catalog');
+ assert(await grid.first().getAttribute('data-record')===baseline,'Artist sort restores the default order');
  await page.locator('#sort').selectOption('year');
  assert(await grid.count()===n,'Year sort retains all items');
  await page.locator('#sort').selectOption('mood');
@@ -59,7 +61,7 @@ async sharedPage=>{
  await page.locator('#mood').selectOption(mood);
  assert(await page.locator('.mood-group').count()===1&&await grid.count()<n,'Mood filter narrows to one group');
  await action('reset','#filter-panel').click();
- assert(await grid.count()===n&&await page.locator('#sort').inputValue()==='collection','Filter reset clears options');
+ assert(await grid.count()===n&&await page.locator('#sort').inputValue()==='artist','Filter reset clears options');
  await page.locator('#search').fill('zzzz-test-no-record-zzzz');
  assert(await page.locator('.empty').isVisible(),'Empty state rendered');
  await action('reset','.empty').click();

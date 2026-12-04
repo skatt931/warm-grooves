@@ -2,16 +2,21 @@ async page => {
  const assert=(v,m)=>{if(!v)throw Error(m);};
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='warning')errors.push(m.text());});
  const catalogue=await (await page.request.get('http://127.0.0.1:5173/collection.json')).json();
- const startIndex=catalogue.findIndex(record=>record.id===773190);
- await page.addInitScript(randomStart=>{
+ await page.addInitScript(()=>{
   localStorage.setItem('vinyl-language','en');
   localStorage.setItem('vinyl-motion','on');
-  localStorage.removeItem('vinyl-last-start');
-  Math.random=()=>randomStart;
- },(startIndex+.5)/catalogue.length);
+ });
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('http://127.0.0.1:5173/');
  await page.setViewportSize({width:1440,height:1000});
+ // Pick original catalogue order explicitly to exercise the I Robot → Yeni Bir Gün handoff.
+ await page.locator('.search-toggle').click();
+ await page.locator('#sort').selectOption('collection');
+ await page.locator('.search-toggle').click();
+ await page.locator('.front-sleeve').waitFor();
+ const moves=catalogue.findIndex(record=>record.id===773190);
+ await page.locator('.arrows [data-action=next]').evaluate((node,moves)=>{for(let i=0;i<moves;i++)node.click();},moves);
+
  await page.getByRole('heading',{name:'I Robot',exact:true}).waitFor();
  await page.waitForFunction(()=>document.documentElement.dataset.lighting==='/covers/19.jpg');
  const firstLight=await page.locator('html').evaluate(el=>el.style.getPropertyValue('--album-light'));

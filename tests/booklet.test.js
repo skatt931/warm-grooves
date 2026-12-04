@@ -128,3 +128,14 @@ test('printed notes show verified bilingual text only with its exact pressing sc
   await readFile(new URL('../public'+item.sourcePath,import.meta.url));
  }
 });
+
+test('a verified external photo opens the original without borrowing an unrelated gallery image',async()=>{
+ const {printedSleeveFor}=await import('../src/booklet.js');
+ for(const lang of ['uk','en']){
+  const album={id:6766666,title:'Adventní Písně A Koledy',date:'1990',tracks:[]};
+  const source=printedSleeveFor(album,lang,[{src:'/covers/unrelated.jpg'}]);
+  assert.equal(source.galleryIndex,-1);
+  assert.match(source.external,/6766666-1\.jpg\.webp$/);
+  assert.match(bookletMarkup(album,lang,'',source),/data-online-sleeve href="https:\/\/www\.antikavion\.cz\//);
+ }
+});

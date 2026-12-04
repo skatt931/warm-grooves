@@ -53,3 +53,14 @@ test('PWA manifest has installable local icons',()=>{const manifest=JSON.parse(r
 test('artist and album headings match the supplied catalogue exactly',()=>{const source=readFileSync(new URL('../vinyl_collection.md',import.meta.url),'utf8');const headings=[...source.matchAll(/^### (\d+)\. (.*?) — (.*?)$/gm)];assert.equal(headings.length,records.length);for(const [,n,artist,title]of headings){const r=records[Number(n)-1];assert.equal(r.title,title);assert.equal(r.artist,artist.replace(/\*+$/,''));}});
 test('each release has local artwork with source provenance',()=>{const galleries=JSON.parse(readFileSync(new URL('../public/gallery.json',import.meta.url)));assert.equal(Object.keys(galleries).length,records.length);for(const r of records){const photos=galleries[r.id];assert.ok(photos?.length>=(additions.includes(r.id)?1:2),r.title);for(const photo of photos){assert.ok(existsSync(new URL('../public'+photo.src,import.meta.url)),photo.src);assert.equal(new URL(photo.source).protocol,'https:');assert.equal(photo.releaseUrl,r.url);if(photo.kind==='artwork')assert.ok(photo.credit,photo.src);}}});
 test('artist archives have local files, dates, distinct provenance and licenses',()=>{const archive=JSON.parse(readFileSync(new URL('../public/archive.json',import.meta.url)));assert.ok(Object.keys(archive).length>=40);for(const [id,photos]of Object.entries(archive)){assert.ok(records.some(r=>String(r.id)===id));for(const photo of photos){assert.ok(existsSync(new URL('../public'+photo.src,import.meta.url)));assert.equal(photo.kind,'archive');assert.ok(photo.caption);assert.ok(photo.license);assert.ok(photo.source.startsWith('https://commons.wikimedia.org/'));}}assert.equal(archive['12112689'][0].date,'1998');});
+test('the default shelf sorts by artist and then title with an unchanged original-order option',()=>{
+ const alphabetical=filterRecords(records);
+ assert.deepEqual(alphabetical,filterRecords(records,{sort:'artist'}));
+ assert.equal(alphabetical[0].artist,'Віктор Морозов');
+ const collator=new Intl.Collator('uk',{sensitivity:'base',numeric:true});
+ for(let i=1;i<alphabetical.length;i++){
+  const a=alphabetical[i-1],b=alphabetical[i];
+  assert.ok((collator.compare(a.artist,b.artist)||collator.compare(a.title,b.title)||a.number-b.number)<=0);
+ }
+ assert.deepEqual(filterRecords(records,{sort:'collection'}),records);
+});

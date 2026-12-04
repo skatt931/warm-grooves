@@ -1,6 +1,7 @@
 import {escapeHtml as e,safeUrl} from './catalogue.js';
 import {dossiers} from './editorial-data.js';
 import {printedSleeves} from './printed-sleeve-data.js';
+import {onlineSleeves} from './online-sleeve-data.js';
 
 const mediaLabels={
  'studio-audio':{uk:'Студійний запис',en:'Studio audio'},
@@ -76,26 +77,27 @@ export function editorialFor(record,lang) {
 }
 
 const catalogueWords={
- uk:{label:'Вкладка з фонотеки',studio:'02 / Про цей запис',front:'Лицьова обкладинка',cover:'Обкладинка цього видання',edition:'Видання у фонотеці',opener:'Почни з першої доріжки: так починається саме це видання.',sideB:'Переверни платівку:',next:'Якщо хочеться продовжити:'},
- en:{label:'Collection insert',studio:'02 / About the record',front:'Front cover',cover:'Cover of this edition',edition:'Collection pressing',opener:'Start with the opening track to hear how this edition begins.',sideB:'Flip the record for:',next:'To keep listening:'}
+ uk:{label:'Вкладка з фонотеки',fallback:'Редакційна нотатка · не з конверта',studio:'02 / Про цей запис',front:'Лицьова обкладинка',cover:'Обкладинка цього видання',edition:'Видання у фонотеці',opener:'Почни з першої доріжки: так починається саме це видання.',sideB:'Переверни платівку:',next:'Якщо хочеться продовжити:'},
+ en:{label:'Collection insert',fallback:'Editorial note · not from the sleeve',studio:'02 / About the record',front:'Front cover',cover:'Cover of this edition',edition:'Collection pressing',opener:'Start with the opening track to hear how this edition begins.',sideB:'Flip the record for:',next:'To keep listening:'}
 };
 const cleanCatalogueText=value=>typeof value==='string'?stripGenericMediaSearch(value).split(/\n\s*\n/).map(paragraph=>paragraph
  .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s*[-*]\s+/gm,'').replace(/\*\*/g,'').trim()).find(Boolean):undefined;
 
 const printedWords={
- uk:{label:'З конверта цього видання',excerpt:'Переклад уривка',summary:'Стислий переклад',scan:'Фото з оригінальним текстом',drawing:'Роздивитися оригінальний текст',languages:{cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
- en:{label:'From this pressing',excerpt:'Translated excerpt',summary:'Condensed translation',scan:'Scan of the original text',drawing:'Inspect the original text',languages:{cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
+ uk:{label:'З конверта цього видання',surfaces:{label:'З етикетки платівки',insert:'З вкладки цього видання'},contentTypes:{credits:'Вихідні дані з оригіналу',tracklist:'Як надруковано треклист'},excerpt:'Переклад уривка',summary:'Стислий переказ оригіналу',scan:'Фото з оригінальним текстом',drawing:'Роздивитися оригінальний текст',languages:{cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
+ en:{label:'From this pressing',surfaces:{label:'From the record label',insert:'From the original insert'},contentTypes:{credits:'Credits on the original',tracklist:'How the tracks are printed'},excerpt:'Translated excerpt',summary:'Summary of the original text',scan:'Scan of the original text',drawing:'Inspect the original text',languages:{cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
 };
 export function printedSleeveFor(record,lang,pressing=[]){
- const source=printedSleeves[record?.id];
+ const source=printedSleeves[record?.id]??onlineSleeves[record?.id];
  if(!source)return undefined;
- const galleryIndex=pressing.findIndex(photo=>photo.src===source.sourcePath);
- if(galleryIndex<0)return undefined;
+ const galleryIndex=typeof source.sourcePath==='string'?pressing.findIndex(photo=>photo.src===source.sourcePath):-1;
+ const external=galleryIndex<0?urlOf(source.sourceUrl)?.href:undefined;
+ if(galleryIndex<0&&!external)return undefined;
  const words=printedWords[lang]??printedWords.en;
  const original=source.sourceLanguage===lang;
- const readMode=original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind];
+ const readMode=words.contentTypes[source.contentType]??(original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind]);
  return {
-  galleryIndex,label:words.label,scan:words.scan,drawing:words.drawing,credit:pick(source.credit,lang),
+  galleryIndex,external,label:words.surfaces[source.surface]??words.label,scan:words.scan,drawing:words.drawing,credit:pick(source.credit,lang),
   language:words.languages[source.sourceLanguage],readMode,text:pick(source.text,lang),
   excerpt:source.excerpt?{text:pick(source.excerpt,lang),label:original?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):words.excerpt}:undefined
  };
@@ -146,21 +148,21 @@ export function bookletMarkup(record,lang,coverMarkup='',printed) {
  const m=d.media,c=d.cue;
  const cueText=cue=>[cue.position,cue.track].filter(Boolean).map(e).join(' · ');
  return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" data-booklet-source="${printed?'pressing':'editorial'}" aria-labelledby="booklet-title">
-  <summary><span class="booklet-kicker">${e(printed?.label??base.label)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
+  <summary><span class="booklet-kicker">${e(printed?.label??(catalogueWords[lang]??catalogueWords.en).fallback)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(printed?record.title:d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
   <div class="booklet-pages">
-   ${printed?`<div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
-    <figure>${coverMarkup}<figcaption>${e(printed.credit)}</figcaption></figure>
-   </div>
-   <div class="printed-copy"><h3>${e(printed.label)}</h3>
+   ${printed?`<div class="printed-copy"><h3>${e(printed.label)}</h3>
     ${printed.excerpt?`<small>${e(printed.excerpt.label)}</small><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
     <small>${e(printed.readMode)}${printed.language?` · ${e(printed.language)}`:''}</small>
     ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
+   </div>
+   <div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
+    <figure>${printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):coverMarkup}<figcaption>${e(printed.credit)}</figcaption></figure>
    </div>`:`<div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
     ${coverMarkup?`<figure>${coverMarkup}<figcaption>${e(d.visual.credit)}</figcaption></figure>`:`<small>${e(d.visual.credit)}</small>`}
     ${d.visual.description?`<p>${e(d.visual.description)}</p>`:''}
    </div>
    ${d.story.length?`<div><h3>${e(base.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>`:''}`}
-   ${c?`<div><h3>${e(words.listen)}</h3><span class="editorial-cue">${cueText(c)}</span><p>${e(c.note)}</p>${c.next?`<p>${e(c.next.label)} <strong>${cueText(c.next)}</strong></p>`:''}
+   ${c?`<div><h3>${e(printed?(lang==='uk'?'Підказка до прослуховування · від фонотеки':'Listening cue · editorial'):words.listen)}</h3><span class="editorial-cue">${cueText(c)}</span><p>${e(c.note)}</p>${c.next?`<p>${e(c.next.label)} <strong>${cueText(c.next)}</strong></p>`:''}
    ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
    ${d.sources.length?`<div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div>`:''}</div>`:''}
   </div>
