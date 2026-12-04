@@ -27,7 +27,9 @@ const read=(key,fallback)=>{try{return localStorage.getItem(key)||fallback;}catc
 const save=(key,value)=>{try{localStorage.setItem(key,value);}catch{/* Storage is optional. */}};
 let lang=read('vinyl-language','uk'); if(!words[lang])lang='uk';
 let motion=read('vinyl-motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on');
-let dialogSequence=0,returnRect=null,closing=false,transitionPromise=Promise.resolve();
+let dialogSequence=0,returnRect=null,closing=false;
+const historyDocument=performance.timeOrigin;
+const ownsRecordEntry=()=>history.state?.wgRecord&&history.state.historyDocument===historyDocument;
 let galleries={},archives={},unmountGallery=null;
 let records=[], filtered=[], index=0, view='stack', filters={query:'',genre:'all',mood:'all',format:'all',sort:'collection'}, searchOpen=false, selected=null, installEvent=null, priorFocus=null;
 const t=key=>words[lang][key]||key;
@@ -107,6 +109,10 @@ function resultSummary(){
 }
 function renderRecord(direction=0){
  const area=document.querySelector('#record-area');
+ if(direction&&view==='stack'&&area.querySelector('.record-stage')){
+  updateStack(area,direction);
+  return;
+ }
  document.querySelector('.mood-toggle')?.setAttribute('aria-pressed',String(view==='grid'&&filters.sort==='mood'));
  filtered=filterRecords(records,filters);index=Math.min(index,Math.max(0,filtered.length-1));
  if(!filtered.length){area.innerHTML=`<div class="empty">${icon('disc')}<h2>${t('empty')}</h2><p>${t('emptyText')}</p><button class="primary" data-action="reset">${t('reset')}</button></div>`;return;}
@@ -118,6 +124,39 @@ function renderRecord(direction=0){
  area.innerHTML=`<div class="record-stage ${direction>0?'slide-next':direction<0?'slide-prev':''}" aria-label="${t('collection')}"><div class="stage-shadow"></div><button class="back-sleeve back-one" data-action="next" aria-label="${t('next')}" ${filtered.length<2?'hidden':''}>${cover(next,'',false)}</button><button class="back-sleeve back-two" data-action="prev" aria-label="${t('prev')}" ${filtered.length<2?'hidden':''}>${cover(previous,'',false)}</button><div class="main-record">${disk(r)}<button class="front-sleeve" data-record="${r.id}" aria-label="${t('view')}: ${e(r.title)}">${cover(r,'',false)}<span class="sleeve-edge"></span><span class="sleeve-open">${icon('arrow')}</span></button></div></div>
  ${resultSummary()}<div class="record-caption" aria-live="polite"><div class="record-number">${String(index+1).padStart(2,'0')}<span> / ${String(filtered.length).padStart(2,'0')}</span></div><div class="record-title"><p>${e(r.artist)}</p><h2>${e(r.title)}</h2><div class="record-tags"><span>${e(r.original.match(/\d{4}/)?.[0]||r.original)}</span><i></i><span>${e(filters.sort==='mood'||filters.mood!=='all'?moodName(r.mood):r.genres.slice(0,2).join(' / '))}</span><i></i><span>${r.format.includes('7"')?'7″':'LP'}</span></div></div><div class="arrows"><button class="round-button" data-action="prev" aria-label="${t('prev')}" ${filtered.length<2?'disabled':''}>${icon('left')}</button><button class="round-button" data-action="next" aria-label="${t('next')}" ${filtered.length<2?'disabled':''}>${icon('right')}</button></div></div><div class="player-bottom"><span class="scroll-hint" aria-hidden="true"></span><button class="text-button put-on" data-record="${r.id}">${t('explore')} ${icon('arrow')}</button></div>`;
  bindStage();
+}
+let crateEntry;
+function updateStack(area,direction){
+ const r=filtered[index], previous=filtered[nextIndex(index,-1,filtered.length)],next=filtered[nextIndex(index,1,filtered.length)];
+ const setCover=(selector,record)=>{
+  const image=area.querySelector(selector);
+  const src=asset(record.cover);
+  if(image.getAttribute('src')!==src)image.setAttribute('src',src);
+  image.alt=record.artist+' — '+record.title;
+ };
+ setCover('.front-sleeve img',r);setCover('.back-one img',next);setCover('.back-two img',previous);
+ const coverButton=area.querySelector('.front-sleeve'), putOn=area.querySelector('.put-on');
+ coverButton.dataset.record=putOn.dataset.record=String(r.id);
+ coverButton.setAttribute('aria-label',t('view')+': '+r.title);
+ area.querySelector('.vinyl-label').style.backgroundImage=`url('${asset(r.cover)}')`;
+ const number=area.querySelector('.record-number');
+ number.firstChild.nodeValue=String(index+1).padStart(2,'0');
+ area.querySelector('.record-title p').textContent=r.artist;
+ area.querySelector('.record-title h2').textContent=r.title;
+ const [year,genre,format]=area.querySelectorAll('.record-tags span');
+ year.textContent=r.original.match(/\d{4}/)?.[0]||r.original;
+ genre.textContent=filters.sort==='mood'||filters.mood!=='all'?moodName(r.mood):r.genres.slice(0,2).join(' / ');
+ const single=r.format.includes('7"');
+ format.textContent=single?'7″':'LP';
+ document.querySelector('.player-speed').textContent=r.format.includes('45 RPM')?'45':'33⅓';
+ crateEntry?.cancel();
+ if(!reduced()){
+  crateEntry=area.querySelector('.main-record').animate([
+   {opacity:.55,transform:`translateY(${direction>0?22:-18}px) rotate(${direction>0?1:-13}deg)`},
+   {opacity:1,transform:'translateY(0) rotate(-7deg)'}
+  ],{id:'crate-entry',duration:270,easing:'cubic-bezier(.22,.75,.2,1)'});
+ }
+ lightAlbum(r.cover);
 }
 function advance(delta){
  if(filtered.length<2)return;
@@ -138,6 +177,7 @@ function bindStage(){const stage=document.querySelector('.record-stage');if(!sta
  },{passive:false});
  wireCrate(stage,advance);
 }
+const handledCloseEvents=new WeakMap();
 function bind(){
  app.onclick=event=>{
  if(handleCuratedShelfClick(event,app,records,lang,cover))return;
@@ -156,8 +196,16 @@ function bind(){
  const item=event.target.closest('[data-record]');if(item){openRecord(Number(item.dataset.record),true,item.querySelector('img')||document.querySelector('.front-sleeve img'),item);return;}
  const action=event.target.closest('[data-action]')?.dataset.action;
  if(action==='next')advance(1);if(action==='prev')advance(-1);
- if(action==='random'){if(filtered.length>1)advance(1+Math.floor(Math.random()*(filtered.length-1)));}
- if(action==='grid'||action==='stack'){view=action==='grid'?'grid':'stack';renderRecord();document.querySelector('.collection-player').scrollIntoView({behavior:motion==='on'?'smooth':'instant',block:'start'});}
+ if(action==='random'&&filtered.length){
+  if(view==='grid'){
+   view='stack';
+   const shift=filtered.length>1?1+Math.floor(Math.random()*(filtered.length-1)):0;
+   index=nextIndex(index,shift,filtered.length);
+   renderRecord();
+   document.querySelector('.collection-player').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});
+  }else if(filtered.length>1)advance(1+Math.floor(Math.random()*(filtered.length-1)));
+ }
+ if(action==='grid'||action==='stack'){view=action==='grid'?'grid':'stack';renderRecord();document.querySelector('.collection-player').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});}
  if(action==='mood'){
   document.querySelector('#sort').value=filters.sort='mood';
   view='grid';index=0;
@@ -170,12 +218,31 @@ function bind(){
   document.querySelector(searchOpen?'#search':'.search-toggle').focus();
  }
  if(action==='reset'){filters={query:'',genre:'all',mood:'all',format:'all',sort:'collection'};index=0;document.querySelector('#filter-panel').innerHTML=filterMarkup();bindFilters();renderRecord();document.querySelector(searchOpen?'#search':'.grid-heading,.front-sleeve')?.focus({preventScroll:true});}
- if(action==='about')openAbout();if(action==='close')closeDialogs();
+ if(action==='about')openAbout();
+ if(action==='collection-home')closeDialogs(true,true);
+ if(action==='close')closeDialogs();
  if(action==='motion'){motion=motion==='on'?'off':'on';save('vinyl-motion',motion);document.documentElement.dataset.motion=motion;event.target.closest('button').textContent=`${t('motion')}: ${motion==='on'?t('on'):t('off')}`;}
  if(action==='rotation'){const turntable=document.querySelector('.turntable');const paused=turntable.classList.toggle('paused');event.target.closest('button').textContent=paused?t('spin'):t('pause');event.target.closest('button').setAttribute('aria-pressed',String(!paused));}
  if(action==='install')install();
  };
- bindFilters();for(const dialog of document.querySelectorAll('dialog')){dialog.addEventListener('cancel',event=>{if(dialog.id==='detail-dialog'&&!reduced()){event.preventDefault();closeDialogs();}});dialog.addEventListener('click',event=>{if(event.target===dialog){if(dialog.id==='photo-dialog')dialog.close();else closeDialogs();}});dialog.addEventListener('close',()=>{if(dialog.open)return;if(dialog.id==='photo-dialog'){if(document.querySelector('#detail-dialog').open)document.body.classList.add('modal-open');return;}document.body.classList.remove('modal-open');if(dialog.id==='detail-dialog'&&location.hash===dialog.dataset.hash){if(history.state?.wgRecord)history.back();else{const shelf=new URLSearchParams(location.search).has('shelf');history.replaceState(null,'',location.pathname+location.search+(shelf?'#from-my-shelf':''));if(shelf)requestAnimationFrame(()=>document.querySelector('#from-my-shelf')?.scrollIntoView());}}selected=null;lightAlbum(filtered[index]?.cover);if(priorFocus?.isConnected&&priorFocus!==document.body)priorFocus.focus({preventScroll:true});else if(dialog.id==='detail-dialog')focusCrateFallback();});}
+ bindFilters();
+ for(const dialog of document.querySelectorAll('dialog')){
+  dialog.addEventListener('cancel',event=>{
+   if(dialog.id!=='photo-dialog'){event.preventDefault();closeDialogs();}
+  });
+  dialog.addEventListener('click',event=>{
+   if(event.target===dialog){
+    if(dialog.id==='photo-dialog'){if(typeof dialog.requestClose==='function')dialog.requestClose();else dialog.close();}
+    else closeDialogs();
+   }
+  });
+  dialog.addEventListener('close',()=>{
+   // Scripted closes are cleaned up immediately; the native close event is queued.
+   const count=handledCloseEvents.get(dialog)||0;
+   if(count){if(count===1)handledCloseEvents.delete(dialog);else handledCloseEvents.set(dialog,count-1);return;}
+   onDialogClosed(dialog);
+  });
+ }
 }
 function setFiltersOpen(open){
  searchOpen=open;
@@ -217,10 +284,10 @@ function bookletImage(record,printed){
  const image=`<img src="${e(src)}" alt="${e(visual.alt||visual.title||visual.scan)}" loading="lazy" decoding="async" width="${Number(photo.width)||600}" height="${Number(photo.height)||600}">`;
  return inspect(thumb?`<picture><source media="(max-width:760px)" srcset="${e(thumb)}">${image}</picture>`:image);
 }
-function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.find(r=>r.id===id);if(!r)return;dialogSequence++;selected=r;lightAlbum(r.cover);closing=false;returnRect=(origin||document.querySelector('.front-sleeve img'))?.getBoundingClientRect();priorFocus=trigger||document.activeElement;
- const dialog=document.querySelector('#detail-dialog');const fact=(label,value)=>`<div><dt>${t(label)}</dt><dd>${e(value||t('unknown'))}</dd></div>`;
- dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="close">${icon('left')}${t('back')}</button><span class="eyebrow">№ ${String(r.number).padStart(2,'0')} / ${records.length}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${recordHookMarkup(r)}</header><div class="detail-layout"><div class="detail-visual"><div class="turntable ${motion==='off'?'paused':''}"><div class="platter"></div>${disk(r,'playing-disc')}<div class="tonearm"><span></span></div><span class="turntable-brand">WARM GROOVES <small>DIRECT DRIVE / STEREO</small></span><span class="power-light"></span><span class="speed">${r.format.includes('45 RPM')?'45':'33⅓'}</span></div><div class="unpacking-sleeve">${cover(r,'',false)}</div><div class="turntable-controls"><button class="text-button" data-action="rotation" aria-pressed="${motion==='on'}">${motion==='on'?t('pause'):t('spin')}</button><span>${t('visual')}</span></div><section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${markdown(summary(r))}</div>${storyNotes(r)}<h3 class="track-heading">${t('tracks')}<span>${r.tracks.length}</span></h3><ol class="tracklist">${r.tracks.map(track=>`<li><span class="track-position">${e(track.position)}</span><span>${e(track.title)}</span><span class="duration">${e(track.duration)}</span></li>`).join('')}</ol><details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
- dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;renderGallery();wireTurntable(dialog,{flip:t('flip'),side:t('side'),all:t('allTracks'),hold:t('hold'),arm:t('arm'),spin:t('spin'),pause:t('pause')});arrangeInserts(dialog,lang);const printed=printedSleeveFor(r,lang,galleries[String(r.id)]);dialog.querySelector('#album-history').insertAdjacentHTML('afterbegin',bookletMarkup(r,lang,bookletImage(r,printed),printed));transitionPromise=transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash},'',`#record-${r.id}`);
+function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.find(r=>r.id===id);if(!r)return;dialogSequence++;selected=r;lightAlbum(r.cover);closing=false;returnRect=origin?.getBoundingClientRect();priorFocus=trigger||document.activeElement;
+ const dialog=document.querySelector('#detail-dialog');const still=reduced();const fact=(label,value)=>`<div><dt>${t(label)}</dt><dd>${e(value||t('unknown'))}</dd></div>`;
+ dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t('back')}</button><span class="eyebrow">№ ${String(r.number).padStart(2,'0')} / ${records.length}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${recordHookMarkup(r)}</header><div class="detail-layout"><div class="detail-visual"><div class="turntable ${still?'paused':''}"><div class="platter"></div>${disk(r,'playing-disc')}<div class="tonearm"><span></span></div><span class="turntable-brand">WARM GROOVES <small>DIRECT DRIVE / STEREO</small></span><span class="power-light"></span><span class="speed">${r.format.includes('45 RPM')?'45':'33⅓'}</span></div><div class="unpacking-sleeve">${cover(r,'',false)}</div><div class="turntable-controls"><button class="text-button" data-action="rotation" aria-pressed="${!still}" ${still?'disabled':''}>${still?t('spin'):t('pause')}</button><span>${t('visual')}</span></div><section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${markdown(summary(r))}</div>${storyNotes(r)}<h3 class="track-heading">${t('tracks')}<span>${r.tracks.length}</span></h3><ol class="tracklist">${r.tracks.map(track=>`<li><span class="track-position">${e(track.position)}</span><span>${e(track.title)}</span><span class="duration">${e(track.duration)}</span></li>`).join('')}</ol><details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
+ delete dialog.dataset.closeTarget;dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;renderGallery();wireTurntable(dialog,{flip:t('flip'),side:t('side'),all:t('allTracks'),hold:t('hold'),arm:t('arm'),spin:t('spin'),pause:t('pause')});arrangeInserts(dialog,lang);const printed=printedSleeveFor(r,lang,galleries[String(r.id)]);dialog.querySelector('#album-history').insertAdjacentHTML('afterbegin',bookletMarkup(r,lang,bookletImage(r,printed),printed));if(isVisibleRect(returnRect))transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash,historyDocument},'',`#record-${r.id}`);
 }
 function renderGallery(){
  if(!selected)return;
@@ -231,19 +298,88 @@ function renderGallery(){
   record:selected,pressing,archive:archives[String(selected.id)]||[],lang,t,icon,asset
  });
 }
-function closeDialogs(animate=true){
+let pendingCollectionTop=false;
+function onDialogClosed(dialog){
+ if(dialog.open)return;
+ if(dialog.id==='photo-dialog'){
+  if(document.querySelector('#detail-dialog').open)document.body.classList.add('modal-open');
+  return;
+ }
+ document.body.classList.remove('modal-open');
+ const detail=dialog.id==='detail-dialog';
+ const toTop=detail&&dialog.dataset.closeTarget==='top';
+ if(detail){
+  delete dialog.dataset.closeTarget;
+  if(location.hash===dialog.dataset.hash){
+   const url=location.pathname+location.search;
+   if(toTop){
+    // Reuse a plain collection entry when there is one. Preserve a distinct
+    // shelf URL in history rather than sending the visible button back there.
+    if(ownsRecordEntry()&&history.state.returnHash===''){
+     pendingCollectionTop=true;
+     history.back();
+    }else history.replaceState(null,'',url);
+   }else if(ownsRecordEntry()){
+    history.back();
+   }else{
+    const shelf=new URLSearchParams(location.search).has('shelf');
+    history.replaceState(null,'',url+(shelf?'#from-my-shelf':''));
+    if(shelf)document.querySelector('#from-my-shelf')?.scrollIntoView({block:'start',behavior:'instant'});
+   }
+  }
+  selected=null;
+  lightAlbum(filtered[index]?.cover);
+ }
+ if(toTop){
+  document.querySelector('[data-home]')?.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+ }else if(priorFocus?.isConnected&&priorFocus!==document.body)priorFocus.focus({preventScroll:true});
+ else if(detail)focusCrateFallback();
+}
+let dismissAnimation;
+const isVisibleRect=(r,top=0,bottom=innerHeight)=>r&&r.width>0&&r.height>0&&r.top+r.height/2>=top&&r.top+r.height/2<=bottom;
+function closeDialogs(animate=true,toTop=false){
  const detail=document.querySelector('#detail-dialog');
- const dismiss=()=>document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+ if(toTop&&detail?.open)detail.dataset.closeTarget='top';
+ const dismiss=()=>{
+  for(const dialog of [...document.querySelectorAll('dialog[open]')].reverse()){
+   const immediate=dialog.id!=='photo-dialog';
+   if(immediate)handledCloseEvents.set(dialog,(handledCloseEvents.get(dialog)||0)+1);
+   dialog.close();
+   if(immediate)onDialogClosed(dialog);
+  }
+ };
  if(animate&&!reduced()&&detail?.open&&!detail.classList.contains('transferring')){
   if(closing)return;
-  closing=true;const sequence=dialogSequence;
-  transitionPromise.then(()=>{
-   if(sequence!==dialogSequence||!detail.open)return;
-   detail.scrollTop=0;return transferRecord(detail,returnRect,detail.querySelector('.unpacking-sleeve'),detail.querySelector('.playing-disc'),true);
-  }).finally(()=>{if(sequence===dialogSequence){dismiss();closing=false;}});
- }else{
-  dialogSequence++;detail?._transferCancel?.();dismiss();closing=false;
+  closing=true;
+  const sequence=dialogSequence;
+  const panel=detail.getBoundingClientRect();
+  const chrome=detail.querySelector('.detail-chrome')?.getBoundingClientRect();
+  const disc=detail.querySelector('.playing-disc');
+  // Never scroll the open release to start a closing animation. Reverse the
+  // shared element only when both objects are visible and context is retained.
+  if(!toTop&&isVisibleRect(returnRect)&&isVisibleRect(disc?.getBoundingClientRect(),chrome?.bottom??panel.top,panel.bottom)){
+   transferRecord(detail,returnRect,detail.querySelector('.unpacking-sleeve'),disc,true)
+    .finally(()=>{if(sequence===dialogSequence){dismiss();closing=false;}});
+   return;
+  }
+  if(typeof detail.animate==='function'){
+   dismissAnimation=detail.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 9px'}],{duration:170,easing:'cubic-bezier(.4,0,.7,1)',fill:'forwards'});
+   const effect=dismissAnimation;
+   let timer;
+   const finish=()=>{
+    clearTimeout(timer);
+    if(dismissAnimation===effect)dismissAnimation=null;
+    if(sequence===dialogSequence){dismiss();closing=false;}
+    effect.cancel();
+   };
+   timer=setTimeout(finish,230);
+   effect.finished.then(finish,()=>clearTimeout(timer));
+   return;
+  }
  }
+ dialogSequence++;dismissAnimation?.cancel();dismissAnimation=null;
+ detail?._transferCancel?.();dismiss();closing=false;
 }
 function openAbout(){priorFocus=document.activeElement;const d=document.querySelector('#about-dialog');d.innerHTML=`<button class="icon-button about-close" data-action="close" aria-label="${t('close')}">${icon('close')}</button><span class="about-disc">${icon('disc')}</span><p class="eyebrow">${t('tag')}</p><h2 id="about-title">${t('aboutTitle').replace('\n','<br>')}</h2><p>${t('aboutText')}</p><p>${t('aboutMore').replace('{count}',records.length)}</p><em>${t('aboutEnd')}</em>`;document.body.classList.add('modal-open');d.showModal();}
 function focusCrateFallback(){
@@ -266,6 +402,12 @@ window.addEventListener('popstate',()=>{
  if(!records.length)return;
  syncCuratedShelf(app,records,lang,cover);
  const id=recordIdFromHash(location.hash);
+ if(pendingCollectionTop){
+  pendingCollectionTop=false;
+  if(!id&&!location.hash)requestAnimationFrame(()=>{
+   if(!location.hash&&!document.querySelector('dialog[open]'))window.scrollTo({top:0,behavior:'instant'});
+  });
+ }
  if(id&&records.some(r=>r.id===id)){
   if(selected?.id===id&&document.querySelector('#detail-dialog[open]'))return;
   closeDialogs(false);openRecord(id,false);

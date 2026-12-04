@@ -30,7 +30,7 @@ async page=>{
  assert(await page.locator('.edition-facts').getAttribute('open')===null,'Pressing specs are intentionally collapsed');
  const photoNav=page.getByRole('button',{name:'Фото',exact:true});
  await photoNav.click();await page.waitForFunction(()=>document.querySelector('.insert-nav [aria-current="location"]')?.dataset.section==='album-photos');
- await page.locator('#detail-dialog').getByRole('button',{name:'Назад до колекції',exact:true}).click();
+ await page.keyboard.press('Escape');
  await page.locator('#detail-dialog').waitFor({state:'hidden'});
  assert(await page.locator('.grid-record').count()===2,'Close restores the filtered collection');
  assert(await page.locator('.grid-record').first().evaluate(el=>el===document.activeElement),'Focus returns to the opener');

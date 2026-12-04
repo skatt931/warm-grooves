@@ -38,6 +38,8 @@ The development server intentionally does not register a service worker. Use the
 
 When a scan contains readable printed notes, the booklet offers a labelled excerpt or condensed translation in Ukrainian and English, with a shortcut to that exact scan. Otherwise it keeps the original editorial insert. Disclosures respect both reduced motion and the footer motion setting.
 
+The release’s reading order is **Story → Photos → Tracks**. The explicit **Back to the collection** button returns to the top without dropping filters or the selected editorial shelf. Escape and browser Back retain their contextual dismissal and history behavior.
+
 The turntable is a visual interaction, not an audio player. Some booklets include a clearly labelled, optional source or listening link; nothing autoplays or embeds an external player.
 
 ## Validation

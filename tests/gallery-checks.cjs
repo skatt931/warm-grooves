@@ -77,6 +77,26 @@ async (page) => {
   await page.keyboard.press('Escape');
   await details.waitFor({state:'hidden'});
  }
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.addInitScript(()=>localStorage.setItem('vinyl-motion','on'));
+ await page.goto('http://127.0.0.1:5173/?motion=1#record-943336',{waitUntil:'domcontentloaded'});
+ await preview.click();await modal.waitFor();
+ const started=await stage.evaluate(el=>{
+  const img=el.querySelector('img');
+  const native=img.animate;
+  img.animate=function(frames,...args){if(frames[0]?.opacity===.55)img.dataset.didEase='yes';return native.call(this,frames,...args);};
+  el.closest('dialog').querySelector('[data-action="photo-next"]').click();
+  return el.closest('dialog').querySelector('[data-photo-count]').textContent;
+ });
+ assert(started==='02 / 04','Photo and counter respond immediately');
+ await page.waitForFunction(()=>document.querySelector('.gallery-stage img')?.dataset.didEase==='yes',null,{polling:35});
+ const closing=await close.evaluate(button=>{
+  const dialog=button.closest('dialog');button.click();
+  return dialog.open&&dialog.getAnimations().some(animation=>animation.effect.getTiming().duration===135);
+ });
+ assert(closing,'Viewer closes with a brief fade rather than a jump');
+ await modal.waitFor({state:'hidden'});
+ assert(await preview.evaluate(el=>document.activeElement===el),'Animated close returns to the image opener');
  await touch.detach();
  assert(errors.length===0,'Page errors: '+errors.join('; '));
  console.log('PASS: both Glenn Miller IDs, separate archive, exact focus, persistent controls, real pinch, fit, pan, cancellation, swipe and keyboard.');

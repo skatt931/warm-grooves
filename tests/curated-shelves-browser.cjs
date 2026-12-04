@@ -22,7 +22,7 @@ async page=>{
  await card.click();
  await page.locator('#detail-dialog[open] h2').waitFor();
  assert(new URL(page.url()).searchParams.get('shelf')==='last-tram','Nested release retains shelf');
- await page.locator('#detail-dialog .detail-top [data-action="close"]').first().click();
+ await page.keyboard.press('Escape');
  await page.locator('#detail-dialog').waitFor({state:'hidden'});
  await tram.waitFor();
  await page.waitForFunction(()=>location.hash==='#from-my-shelf');

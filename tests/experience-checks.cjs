@@ -39,13 +39,16 @@ async page => {
  assert(await page.locator('.tracklist li:visible').count()===10,'All tracks restored');
  const arm=page.getByRole('slider',{name:'Tonearm position'});await arm.focus();await page.keyboard.press('Home');
  assert(await page.locator('.turntable').evaluate(el=>el.classList.contains('paused')),'Park tonearm pauses');
- await page.keyboard.press('End');assert(!await page.locator('.turntable').evaluate(el=>el.classList.contains('paused')),'Lower tonearm resumes');
+ await page.keyboard.press('End');assert(!await page.locator('.turntable').evaluate(el=>el.classList.contains('paused'))&&await arm.getAttribute('aria-valuenow')==='35','End moves to the slider maximum and resumes');
+ await page.keyboard.press('ArrowDown');assert(await arm.getAttribute('aria-valuenow')==='32','Down moves the tonearm back');
+ await page.keyboard.press('ArrowUp');assert(await arm.getAttribute('aria-valuenow')==='35','Up moves the tonearm forward');
  await arm.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
- const armBox=await arm.boundingBox();await page.mouse.move(armBox.x+armBox.width/2,armBox.y+armBox.height/2);await page.mouse.down();await page.mouse.move(armBox.x+armBox.width/2+80,armBox.y+armBox.height/2,{steps:8});await page.mouse.up();assert(Number(await arm.getAttribute('aria-valuenow'))<8,'Physical tonearm drag parks arm');await arm.focus();await page.keyboard.press('End');
+ const armBox=await arm.boundingBox();await page.mouse.move(armBox.x+armBox.width/2,armBox.y+armBox.height/2);await page.mouse.down();await page.mouse.move(armBox.x+armBox.width/2+105,armBox.y+armBox.height/2,{steps:8});await page.mouse.up();assert(Number(await arm.getAttribute('aria-valuenow'))<8,'Physical tonearm drag parks arm');await arm.focus();await page.keyboard.press('End');
  const disc=page.getByRole('button',{name:'Hold to slow the record'});await disc.focus();await page.keyboard.down('Space');
  await page.waitForFunction(()=>document.querySelector('.playing-disc').getAnimations().some(a=>a.animationName==='spin'&&a.playbackRate<.2));
  await page.keyboard.up('Space');await page.waitForFunction(()=>document.querySelector('.playing-disc').getAnimations().some(a=>a.animationName==='spin'&&a.playbackRate>.95));
  await page.screenshot({path:'output/playwright/interactive-turntable.png'});
+ await page.locator('#detail-dialog').evaluate(el=>{el.scrollTop=0;});
  await page.keyboard.press('Escape');
  await page.locator('.transfer-layer').waitFor({state:'visible'});await page.locator('#detail-dialog').waitFor({state:'hidden'});
  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
@@ -56,7 +59,7 @@ async page => {
  await page.locator('.artist-archive button').first().click();
  await page.locator('#photo-dialog img').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
  assert(await page.locator('#photo-dialog').isVisible(),'Contact print lifts to viewer');
- await page.keyboard.press('Escape');await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
+ await page.keyboard.press('Escape');await page.locator('#photo-dialog').waitFor({state:'hidden'});await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
  await page.emulateMedia({reducedMotion:'reduce'});await page.getByRole('button',{name:'Put it on the turntable',exact:true}).click();
  assert(await page.locator('.transfer-layer').count()===0,'Reduced motion skips transfer');
  assert(errors.length===0,'Runtime errors: '+errors.join(';'));

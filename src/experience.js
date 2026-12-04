@@ -1,72 +1,193 @@
 // Physical interactions use transforms only; no animation framework or remote assets.
 export const reduced = () => document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-let lightingToken=0;
+let lightingToken=0,lightContext,departure=null;
 const palettes=new Map();
-export async function lightAlbum(src){
- const token=++lightingToken;
- try{
-  if(!palettes.has(src)){
-   const img=new Image();img.src=/^https?:/.test(src)?src:`${import.meta.env.BASE_URL}${String(src).replace(/^\/+/, '')}`;await img.decode();
-   const canvas=document.createElement('canvas');canvas.width=canvas.height=24;
-   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,24,24);
-   const pixels=ctx.getImageData(0,0,24,24).data;let r=0,g=0,b=0,total=0;
-   for(let i=0;i<pixels.length;i+=4){const max=Math.max(...pixels.slice(i,i+3)),min=Math.min(...pixels.slice(i,i+3));if(max<40||min>220)continue;const weight=1+(max-min)/24;r+=pixels[i]*weight;g+=pixels[i+1]*weight;b+=pixels[i+2]*weight;total+=weight;}
-   // A copper component keeps cooler sleeves within the stage's warm lighting.
-   palettes.set(src,total?[Math.round(r/total*.75+60),Math.round(g/total*.75+33),Math.round(b/total*.75+18)]:[172,117,76]);
-  }
-  if(token!==lightingToken)return;
-  const rgb=palettes.get(src).join(' ');document.documentElement.style.setProperty('--album-light',rgb);palettes.get(src).forEach((value,i)=>document.documentElement.style.setProperty(['--light-r','--light-g','--light-b'][i],String(value)));
-  document.documentElement.dataset.lighting=src;
- }catch{/* Existing copper light is the fallback. */}
+const fallback=[172,117,76];
+const lightChannels=['--light-r','--light-g','--light-b'];
+
+function paletteFor(src){
+ if(!palettes.has(src)){
+  const loading=(async()=>{
+   const img=new Image();
+   img.decoding='async';
+   img.src=/^https?:/.test(src)?src:`${import.meta.env.BASE_URL}${src.replace(/^\/+/, '')}`;
+   await img.decode();
+   if(!lightContext){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=16;
+    lightContext=canvas.getContext('2d',{willReadFrequently:true});
+   }
+   if(!lightContext)return fallback;
+   lightContext.clearRect(0,0,16,16);
+   lightContext.drawImage(img,0,0,16,16);
+   const pixels=lightContext.getImageData(0,0,16,16).data;
+   let r=0,g=0,b=0,total=0;
+   for(let i=0;i<pixels.length;i+=4){
+    const red=pixels[i],green=pixels[i+1],blue=pixels[i+2];
+    const max=Math.max(red,green,blue),min=Math.min(red,green,blue);
+    if(pixels[i+3]<128||max<40||min>220)continue;
+    const weight=1+(max-min)/24;
+    r+=red*weight;g+=green*weight;b+=blue*weight;total+=weight;
+   }
+   // A copper tint keeps cooler sleeves within the stage's warm lighting.
+   return total?[Math.round(r/total*.75+60),Math.round(g/total*.75+33),Math.round(b/total*.75+18)]:fallback;
+  })().catch(()=>{palettes.delete(src);return fallback;});
+  palettes.set(src,loading);
+ }
+ return palettes.get(src);
 }
+
+export async function lightAlbum(src){
+ if(!src)return;
+ const token=++lightingToken,root=document.documentElement;
+ if(root.dataset.lighting===src)return;
+ const values=await paletteFor(src);
+ if(token!==lightingToken)return;
+ const rgb=values.join(' ');
+ if(root.style.getPropertyValue('--album-light')!==rgb){
+  root.style.setProperty('--album-light',rgb);
+  values.forEach((value,i)=>root.style.setProperty(lightChannels[i],String(value)));
+ }
+ root.dataset.lighting=src;
+}
+
 export function wireCrate(stage,onAdvance){
- let drag=null,suppressUntil=0;
+ let drag=null,suppressUntil=0,frame=0,lastPointer=null;
  const record=stage.querySelector('.main-record');
- function reset(){record.style.translate='';record.style.rotate='';record.style.setProperty('--bend','0deg');stage.classList.remove('dragging');}
+ if(!record)return;
+ const tilt=(x,y)=>{
+  record.style.setProperty('--tilt-x',x);
+  record.style.setProperty('--tilt-y',y);
+ };
+ const clearFrame=()=>{
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;lastPointer=null;
+ };
+ const reset=()=>{
+  clearFrame();
+  record.style.translate='';record.style.rotate='';
+  record.style.setProperty('--bend','0deg');
+  stage.style.setProperty('--dig','0');stage.classList.remove('dragging');
+ };
+ const draw=()=>{
+  frame=0;
+  if(!stage.isConnected||!lastPointer||reduced())return;
+  const {x,y,pointerType}=lastPointer;
+  if(drag?.moved){
+   const dx=x-drag.x;
+   record.style.translate=`${dx*.85}px ${Math.abs(dx)*-.08}px`;
+   record.style.rotate=`${clamp(dx/23,-14,14)}deg`;
+   record.style.setProperty('--bend',`${clamp(-dx/18,-12,12)}deg`);
+   stage.style.setProperty('--dig',String(clamp(Math.abs(dx)/160,0,1)));
+  }else if(pointerType==='mouse'){
+   const rect=stage.getBoundingClientRect();
+   if(!rect.width||!rect.height)return;
+   // Transform the sleeve, not the large radial gradient on every pointer event.
+   tilt(`${-clamp((y-rect.y-rect.height/2)/rect.height*8,-4,4)}deg`,`${clamp((x-rect.x-rect.width/2)/rect.width*12,-6,6)}deg`);
+  }
+ };
  stage.addEventListener('pointerdown',event=>{
-  if(event.button!==0)return;drag={x:event.clientX,y:event.clientY,lastX:event.clientX,time:performance.now(),velocity:0,id:event.pointerId,moved:false};
+  if(event.button!==0||drag||event.isPrimary===false)return;
+  suppressUntil=0;
+  const rear=event.pointerType==='touch'?event.target?.closest('.back-sleeve[data-action]'):null;
+  drag={x:event.clientX,y:event.clientY,lastX:event.clientX,time:performance.now(),velocity:0,id:event.pointerId,moved:false,rear};
  });
  stage.addEventListener('pointermove',event=>{
-  const rect=stage.getBoundingClientRect();
-  if(!reduced()){record.style.setProperty('--tilt-y',`${(event.clientX-rect.x-rect.width/2)/rect.width*12}deg`);record.style.setProperty('--tilt-x',`${-(event.clientY-rect.y-rect.height/2)/rect.height*8}deg`);stage.style.setProperty('--light-x',`${(event.clientX-rect.x)/rect.width*100}%`);}
-  if(!drag)return;const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-  if(!drag.moved&&Math.abs(dy)>Math.abs(dx)+12){drag=null;reset();return;}
-  if(Math.abs(dx)>7){drag.moved=true;stage.setPointerCapture(event.pointerId);stage.classList.add('dragging');}
-  if(drag.moved){const now=performance.now();drag.velocity=(event.clientX-drag.lastX)/Math.max(1,now-drag.time);drag.time=now;drag.lastX=event.clientX;
-   record.style.translate=`${dx*.85}px ${Math.abs(dx)*-.08}px`;record.style.rotate=`${clamp(dx/23,-14,14)}deg`;record.style.setProperty('--bend',`${clamp(-dx/18,-12,12)}deg`);
-   stage.style.setProperty('--dig',String(clamp(Math.abs(dx)/160,0,1)));
+  if(event.isPrimary===false||drag&&event.pointerId!==drag.id)return;
+  if(drag){
+   const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+   if(!drag.moved&&Math.abs(dy)>Math.abs(dx)+12){drag=null;reset();return;}
+   if(!drag.moved&&Math.abs(dx)>7){
+    drag.moved=true;
+    try{stage.setPointerCapture(event.pointerId);}catch{/* Capture may have already been released. */}
+    if(!reduced()){
+     for(const animation of record.getAnimations())if(animation.id==='crate-entry')animation.cancel();
+     stage.classList.add('dragging');
+    }
+   }
+   if(drag.moved){
+    const now=performance.now();
+    drag.velocity=(event.clientX-drag.lastX)/Math.max(1,now-drag.time);
+    drag.time=now;drag.lastX=event.clientX;
+   }
   }
+  if(reduced()||(!drag?.moved&&event.pointerType!=='mouse'))return;
+  lastPointer={x:event.clientX,y:event.clientY,pointerType:event.pointerType};
+  if(!frame)frame=requestAnimationFrame(draw);
  });
- function finish(event,cancel=false){if(!drag)return;const current=drag;drag=null;const dx=event.clientX-current.x;reset();stage.style.setProperty('--dig','0');if(current.moved)suppressUntil=performance.now()+500;
-  if(!cancel&&current.moved&&(Math.abs(dx)>45||Math.abs(current.velocity)>.55)){const steps=Math.abs(current.velocity)>1.8?Math.min(3,1+Math.floor(Math.abs(dx)/220)):1;onAdvance((dx<0?1:-1)*steps);}
+ function finish(event,cancel=false){
+  if(!drag||event.pointerId!==drag.id)return;
+  const current=drag,dx=event.clientX-current.x;
+  drag=null;
+  if(current.moved)suppressUntil=performance.now()+500;
+  if(!cancel&&!current.moved&&current.rear&&Math.hypot(dx,event.clientY-current.y)<=8&&event.target?.closest('.back-sleeve[data-action]')===current.rear){
+   // The layered cover can move under a touch; its generated click may go to the
+   // stage instead of the actual button. Handle this confirmed tap once here.
+   const action=current.rear.dataset.action;
+   suppressUntil=performance.now()+500;
+   try{onAdvance(action==='prev'?-1:1);}finally{reset();}
+   return;
+  }
+  if(!cancel&&current.moved&&(Math.abs(dx)>45||Math.abs(current.velocity)>.55)){
+   const steps=Math.abs(current.velocity)>1.8?Math.min(3,1+Math.floor(Math.abs(dx)/220)):1;
+   // Preserve the last drag transform until the departing sleeve is sampled.
+   try{onAdvance((dx<0?1:-1)*steps);}finally{reset();}
+  }else reset();
  }
- stage.addEventListener('pointerup',event=>finish(event));stage.addEventListener('pointercancel',event=>finish(event,true));
- stage.addEventListener('lostpointercapture',event=>{if(event.target===stage&&drag){drag=null;reset();}});
- stage.addEventListener('pointerleave',()=>{if(!drag){record.style.setProperty('--tilt-x','0deg');record.style.setProperty('--tilt-y','0deg');}});
- stage.addEventListener('click',event=>{if(performance.now()<suppressUntil){event.preventDefault();event.stopPropagation();}},true);
+ stage.addEventListener('pointerup',event=>finish(event));
+ stage.addEventListener('pointercancel',event=>finish(event,true));
+ stage.addEventListener('lostpointercapture',event=>{
+  if(event.target===stage&&drag?.id===event.pointerId){drag=null;reset();}
+ });
+ stage.addEventListener('pointerleave',()=>{if(!drag){clearFrame();tilt('0deg','0deg');}});
+ stage.addEventListener('click',event=>{if(event.detail!==0&&performance.now()<suppressUntil){suppressUntil=0;event.preventDefault();event.stopPropagation();}},true);
 }
+
 export function departingSleeve(stage,direction){
+ departure?.dispose();
  if(reduced()||!stage)return;
- const original=stage.querySelector('.main-record'),rect=original.getBoundingClientRect();
- const clone=original.cloneNode(true);clone.className='departing-record';clone.setAttribute('aria-hidden','true');clone.inert=true;
- Object.assign(clone.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',zIndex:8,pointerEvents:'none'});document.body.append(clone);
- const a=clone.animate([{opacity:.85,transform:'rotate(-7deg)'},{opacity:0,transform:`translate(${direction>0?-180:180}px,70px) rotate(${direction>0?-28:18}deg) scale(.82)`}],{duration:480,easing:'cubic-bezier(.2,.7,.3,1)'});a.finished.catch(()=>{}).finally(()=>clone.remove());
+ const original=stage.querySelector('.front-sleeve img');
+ if(!original?.complete||!original.naturalWidth)return;
+ const rect=original.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const image=new Image();
+ image.className='departing-record';image.alt='';image.inert=true;
+ image.setAttribute('aria-hidden','true');
+ image.src=original.currentSrc||original.src;
+ Object.assign(image.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',objectFit:'cover',zIndex:8,pointerEvents:'none'});
+ document.body.append(image);
+ const animation=image.animate([{opacity:.76,transform:'rotate(-3deg)'},{opacity:0,transform:`translate(${direction>0?-170:170}px,56px) rotate(${direction>0?-26:17}deg) scale(.82)`}],{duration:380,easing:'cubic-bezier(.2,.7,.3,1)'});
+ let timer;
+ const overlay={dispose(){
+  clearTimeout(timer);
+  if(departure===overlay)departure=null;
+  animation.cancel();image.remove();
+ }};
+ departure=overlay;timer=setTimeout(overlay.dispose,500);
+ animation.finished.then(overlay.dispose,overlay.dispose);
 }
 export async function transferRecord(dialog,source,targetSleeve,targetDisc,reverse=false){
  if(reduced()||!source||source.width<1||!targetSleeve||!targetDisc)return;
  const owner=Symbol('transfer');dialog._transferOwner=owner;
  const sleeveRect=targetSleeve.getBoundingClientRect(),discRect=targetDisc.getBoundingClientRect();
- const image=targetSleeve.querySelector('img');if(!image)return;
+ const image=targetSleeve.querySelector('img');if(!image||!sleeveRect.width||!sleeveRect.height||!discRect.width||!discRect.height)return;
  const layer=document.createElement('div');layer.className='transfer-layer';layer.setAttribute('aria-hidden','true');layer.inert=true;
  const sleeve=document.createElement('img');sleeve.src=image.src;sleeve.className='transfer-sleeve';
  const disc=targetDisc.cloneNode(true);disc.className='transfer-disc vinyl';
  layer.append(disc,sleeve);dialog.append(layer);dialog.classList.add('transferring');
- const geometry=rect=>({left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+ // Place both pieces once. The shared-element motion then changes only
+ // compositor transforms, not four layout properties on every frame.
+ const place=(element,rect)=>Object.assign(element.style,{
+  left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',transformOrigin:'center'
+ });
+ place(sleeve,sleeveRect);place(disc,discRect);
+ const frame=(base,rect,degrees,scale=1)=>({
+  transform:`translate(${rect.left-base.left+(rect.width-base.width)/2}px,${rect.top-base.top+(rect.height-base.height)/2}px) rotate(${degrees}deg) scale(${rect.width/base.width*scale},${rect.height/base.height*scale})`
+ });
  const lifted={width:source.width,height:source.height,left:source.left+source.width*.55,top:source.top-25};
- const sleeveFrames=[{...geometry(source),transform:'rotate(-7deg)',offset:0},{...geometry(source),transform:'rotate(-3deg)',offset:.35},{...geometry(sleeveRect),transform:'rotate(0deg)',offset:1}];
- const discFrames=[{...geometry(source),transform:'scale(.95) rotate(0deg)',offset:0},{...geometry(lifted),transform:'scale(.95) rotate(25deg)',offset:.38},{...geometry(discRect),transform:'scale(1) rotate(80deg)',offset:1}];
- const duration=1150,options={duration,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.3,.05,.2,1)',fill:'both'};
+ const sleeveFrames=[{...frame(sleeveRect,source,-7),offset:0},{...frame(sleeveRect,source,-3),offset:.35},{...frame(sleeveRect,sleeveRect,0),offset:1}];
+ const discFrames=[{...frame(discRect,source,0,.95),offset:0},{...frame(discRect,lifted,25,.95),offset:.38},{...frame(discRect,discRect,80),offset:1}];
+ const duration=690,options={duration,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.3,.05,.22,1)',fill:'both'};
  const animations=[];
  let timer=0,settle;
  const limit=new Promise(resolve=>{
@@ -106,9 +227,9 @@ export function wireTurntable(dialog,labels){
  disc.addEventListener('pointerdown',event=>{disc.setPointerCapture(event.pointerId);brake();});for(const name of ['pointerup','pointercancel','lostpointercapture'])disc.addEventListener(name,event=>{if(name!=='lostpointercapture'||event.target===disc)release();});
  disc.addEventListener('keydown',event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();brake();}});disc.addEventListener('keyup',release);disc.addEventListener('blur',release);
  arm.setAttribute('role','slider');arm.tabIndex=0;arm.setAttribute('aria-label',labels.arm);arm.setAttribute('aria-valuemin','0');arm.setAttribute('aria-valuemax','35');arm.setAttribute('aria-valuenow','25');
- let drag=null;function angle(value){const v=clamp(value,0,35);arm.style.transform=`rotate(${v}deg)`;arm.style.animation='none';arm.setAttribute('aria-valuenow',String(Math.round(v)));table.classList.toggle('paused',v<8);const button=dialog.querySelector('[data-action="rotation"]');button.textContent=v<8?labels.spin:labels.pause;button.setAttribute('aria-pressed',String(v>=8));}
+ let drag=null;function angle(value){const v=clamp(value,0,35);arm.style.transform=`rotate(${v}deg)`;arm.style.animation='none';arm.setAttribute('aria-valuenow',String(Math.round(v)));const paused=v<8||reduced();table.classList.toggle('paused',paused);const button=dialog.querySelector('[data-action="rotation"]');button.textContent=paused?labels.spin:labels.pause;button.setAttribute('aria-pressed',String(!paused));}
  arm.addEventListener('pointerdown',event=>{drag={x:event.clientX,angle:Number(arm.getAttribute('aria-valuenow'))};arm.setPointerCapture(event.pointerId);event.preventDefault();});arm.addEventListener('pointermove',event=>{if(drag)angle(drag.angle+(drag.x-event.clientX)/3);});for(const name of ['pointerup','pointercancel','lostpointercapture'])arm.addEventListener(name,event=>{if(name!=='lostpointercapture'||event.target===arm)drag=null;});
- arm.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();angle(event.key==='Home'?0:event.key==='End'?25:Number(arm.getAttribute('aria-valuenow'))+(event.key==='ArrowLeft'?-3:3));}});
+ arm.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();angle(event.key==='Home'?0:event.key==='End'?35:Number(arm.getAttribute('aria-valuenow'))+(['ArrowLeft','ArrowDown'].includes(event.key)?-3:3));}});
  return ()=>{table.classList.remove('braking');};
 }
 export function photoLift(dialog,origin){

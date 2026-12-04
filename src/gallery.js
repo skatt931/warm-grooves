@@ -1,5 +1,6 @@
 import {escapeHtml as e,safeUrl,nextIndex} from './catalogue.js';
 import {wirePhotoViewer} from './photo-gestures.js';
+import {reduced} from './experience.js';
 
 const labels={
  uk:{pressing:'Фото мого видання',openArchive:'Відкрити архівне фото',viewer:'Перегляд фото',source:'Відкрити джерело',larger:'Завантажити оригінал',largerError:'Більше зображення недоступне. Залишився локальний знімок.',loading:'Завантаження оригіналу…',offlinePreview:'Офлайн-мініатюра. Більший файл доступний після завантаження.',zoomIn:'Збільшити',zoomOut:'Зменшити',fit:'Вмістити',zoom:'Масштаб фото'},
@@ -15,7 +16,8 @@ const formatCount=(i,n)=>`${String(i+1).padStart(2,'0')} / ${String(n).padStart(
 export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon,asset}){
  const copy=labels[lang]||labels.en;
  const sets={pressing,archive};
- let installed=true,pressingIndex=0,mode='pressing',index=0,opener=null,gesture=null,request=0;
+ let installed=true,pressingIndex=0,mode='pressing',index=0,opener=null,gesture=null,request=0,closing=null;
+ const photoMotion=new WeakMap();
  const sourceLink=(photo,set)=>ext(set==='archive'?photo.source||photo.page:photo.releaseUrl||record.url||photo.source,copy.source);
  function credits(photo,set){
   if(set==='pressing'){
@@ -73,10 +75,37 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   root.querySelector('[data-photo-count]').textContent=formatCount(i,n);
   for(const button of root.querySelectorAll('[data-action]'))button.disabled=n<2;
  }
- function updatePressing(i){
-  pressingIndex=i;
+ function softenPhoto(image){
+  photoMotion.get(image)?.effect?.cancel();
+  const state={effect:null};
+  photoMotion.set(image,state);
+  if(reduced()||typeof image.animate!=='function')return;
+  // Wait for this frame to decode, not for the previous frame or the next tap.
+  image.decode?.().then(()=>{
+   if(photoMotion.get(image)!==state||!image.isConnected||!installed||reduced())return;
+   state.effect=image.animate([{opacity:.55},{opacity:1}],{
+    duration:160,easing:'cubic-bezier(.22,.75,.2,1)'
+   });
+  },()=>{});
+ }
+ function closeViewer(){
+  if(!dialog.open||closing)return;
+  if(reduced()||typeof dialog.animate!=='function'){dialog.close();return;}
+  const effect=dialog.animate([{opacity:1},{opacity:0}],{duration:135,easing:'ease-in',fill:'forwards'});
+  const finish=()=>{
+   if(closing?.effect!==effect)return;
+   clearTimeout(closing.timer);closing=null;
+   if(dialog.open)dialog.close();
+   effect.cancel();
+  };
+  closing={effect,timer:setTimeout(finish,190)};
+  effect.onfinish=finish;
+ }
+ function updatePressing(i,animate=false){
+  const changed=pressingIndex!==i;pressingIndex=i;
   const photo=pressing[i];
   setImage(inlineImg,photo,'pressing',i);inlineCredit.innerHTML=credits(photo,'pressing');
+  if(animate&&changed)softenPhoto(inlineImg);
   updateNav(content.querySelector('[data-photo-nav="inline"]'),i,pressing.length);
   thumbButtons.forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',String(i===j));});
  }
@@ -110,7 +139,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
    dialog.querySelector('[data-zoom="in"]').setAttribute('aria-disabled',String(scale>=3.999));
   }});
   image.addEventListener('load',()=>{if(image.naturalWidth)dialog.querySelector('[data-photo-size]').textContent=`${image.naturalWidth} × ${image.naturalHeight} px`;});
-  dialog.querySelector('[data-action="photo-close"]').onclick=()=>dialog.close();
+  dialog.querySelector('[data-action="photo-close"]').onclick=closeViewer;
   dialog.querySelector('[data-action="photo-prev"]').onclick=()=>navigateViewer(-1);
   dialog.querySelector('[data-action="photo-next"]').onclick=()=>navigateViewer(1);
   const zooms={in:()=>gesture.zoomIn(),out:()=>gesture.zoomOut(),fit:()=>gesture.reset()};
@@ -119,7 +148,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   });
   dialog.querySelector('[data-photo-original]').onclick=loadOriginal;
  }
- function refreshViewer(){
+ function refreshViewer(animate=false){
   request++;
   gesture.reset();
   const list=sets[mode],photo=list[index],size=dims(photo);
@@ -131,7 +160,9 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   const original=dialog.querySelector('[data-photo-original]');
   original.disabled=false;
   original.hidden=!originalPath(photo);
-  setImage(dialog.querySelector('.gallery-stage img'),photo,mode,index);
+  const image=dialog.querySelector('.gallery-stage img');
+  setImage(image,photo,mode,index);
+  if(animate)softenPhoto(image);
  }
  function originalPath(photo){
   const local=photo.highResSrc;
@@ -159,12 +190,12 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   }
  }
  function navigateViewer(delta){
-  if(!dialog.open)return;
+  if(!dialog.open||closing)return;
   const list=sets[mode];
   if(list.length<2)return;
   index=nextIndex(index,delta,list.length);
   if(mode==='pressing')updatePressing(index);
-  refreshViewer();
+  refreshViewer(true);
  }
  function open(set,i,origin){
   request++;
@@ -175,6 +206,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  }
  function close(){
   if(!installed||dialog.open)return;
+  if(closing){clearTimeout(closing.timer);closing.effect.cancel();closing=null;}
   request++;
   gesture?.destroy();gesture=null;
   if(content.closest('dialog')?.open)opener?.focus({preventScroll:true});
@@ -191,11 +223,12 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   }else if(key==='ArrowLeft'||key==='ArrowRight'){event.preventDefault();navigateViewer(key==='ArrowLeft'?-1:1);}
  }
  dialog.onclose=close;
+ dialog.oncancel=event=>{event.preventDefault();closeViewer();};
  dialog.onkeydown=key;
  openerButton.onclick=()=>open('pressing',pressingIndex,openerButton);
- content.querySelector('[data-action="photo-prev"]').onclick=()=>updatePressing(nextIndex(pressingIndex,-1,pressing.length));
- content.querySelector('[data-action="photo-next"]').onclick=()=>updatePressing(nextIndex(pressingIndex,1,pressing.length));
- for(const b of thumbButtons)b.onclick=()=>updatePressing(Number(b.dataset.photo));
+ content.querySelector('[data-action="photo-prev"]').onclick=()=>updatePressing(nextIndex(pressingIndex,-1,pressing.length),true);
+ content.querySelector('[data-action="photo-next"]').onclick=()=>updatePressing(nextIndex(pressingIndex,1,pressing.length),true);
+ for(const b of thumbButtons)b.onclick=()=>updatePressing(Number(b.dataset.photo),true);
  for(const b of content.querySelectorAll('[data-archive]'))b.onclick=()=>open('archive',Number(b.dataset.archive),b);
  let previewTouch=null;
  openerButton.addEventListener('touchstart',event=>{
@@ -204,11 +237,15 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  openerButton.addEventListener('touchend',event=>{
   if(!previewTouch||event.changedTouches.length!==1)return;
   const touch=event.changedTouches[0],x=touch.clientX-previewTouch.x,y=touch.clientY-previewTouch.y;
-  previewTouch=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){event.preventDefault();updatePressing(nextIndex(pressingIndex,x<0?1:-1,pressing.length));}
+  previewTouch=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){event.preventDefault();updatePressing(nextIndex(pressingIndex,x<0?1:-1,pressing.length),true);}
  });
  openerButton.addEventListener('touchcancel',()=>{previewTouch=null;});
  updatePressing(0);
- const dispose=()=>{installed=false;request++;gesture?.destroy();dialog.onclose=dialog.onkeydown=null;};
+ const dispose=()=>{
+  installed=false;request++;gesture?.destroy();
+  if(closing){clearTimeout(closing.timer);closing.effect.cancel();closing=null;}
+  dialog.onclose=dialog.oncancel=dialog.onkeydown=null;
+ };
  dispose.openPressing=(number,origin)=>{
   if(!installed||!Number.isInteger(number)||!pressing[number])return false;
   updatePressing(number);open('pressing',number,origin||openerButton);return true;
