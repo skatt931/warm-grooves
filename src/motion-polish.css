@@ -1,0 +1,43 @@
+/* Record changes cannot move the controls or the start of the shelf below. */
+.record-caption {align-items:start}
+.record-title > p {
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.record-title h2 {
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ block-size:2lh;min-height:0;overflow:hidden;
+}
+.record-tags {block-size:2lh;overflow:hidden;align-content:start;line-height:1.55;row-gap:0}
+@media (max-width:760px) {
+ .record-title h2 {-webkit-line-clamp:3;block-size:3lh}
+}
+@media (max-width:350px) {
+ .record-title h2 {-webkit-line-clamp:4;block-size:4lh}
+}
+
+/* No ambient render loop or inherited gradient interpolation between sleeves.
+   Artwork colour is still sampled; only the affected surfaces repaint once. */
+html {transition:none}
+body::after,.record-stage::before {animation:none;transition:none}
+.record-stage {overflow:clip;overflow-clip-margin:18px}
+.record-stage .main-record,.record-stage .back-sleeve {animation:none}
+.record-stage .departing-record {
+ position:absolute;display:block;object-fit:cover;pointer-events:none;z-index:5;
+}
+.sleeve-open {transition:opacity .15s ease,transform .15s var(--ease)}
+@media (hover:none) {
+ .record-stage .main-record:hover {transform:rotate(-7deg) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+ .record-stage .main-record:hover > .vinyl {transform:translateX(24%)}
+ .record-stage .back-one:hover {transform:translate(56px,-12px) rotate(13deg)}
+ .record-stage .back-two:hover {transform:translate(-70px,4px) rotate(-19deg)}
+}
+
+/* These surfaces appear without sliding their surrounding layout. */
+@media (prefers-reduced-motion:no-preference) {
+ html:not([data-motion="off"]) #about-dialog[open] {animation:quiet-appear .19s var(--ease)}
+}
+@keyframes quiet-appear {from {opacity:0} to {opacity:1}}
+
+/* The arm returns to rest for a flip; direct manipulation never trails a pointer. */
+.turntable .tonearm {animation:none;transition:transform .16s var(--ease)}
+.turntable .tonearm[data-dragging] {transition:none}

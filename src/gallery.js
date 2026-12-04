@@ -142,7 +142,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   dialog.querySelector('[data-action="photo-close"]').onclick=closeViewer;
   dialog.querySelector('[data-action="photo-prev"]').onclick=()=>navigateViewer(-1);
   dialog.querySelector('[data-action="photo-next"]').onclick=()=>navigateViewer(1);
-  const zooms={in:()=>gesture.zoomIn(),out:()=>gesture.zoomOut(),fit:()=>gesture.reset()};
+  const zooms={in:()=>gesture.zoomIn(),out:()=>gesture.zoomOut(),fit:()=>gesture.reset(true)};
   dialog.querySelectorAll('[data-zoom]').forEach(button=>button.onclick=()=>{
    if(button.getAttribute('aria-disabled')!=='true')zooms[button.dataset.zoom]();
   });

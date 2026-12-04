@@ -1,3 +1,5 @@
+import {reduced} from './experience.js';
+
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
 const FIT=Object.freeze({scale:1,x:0,y:0});
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -21,7 +23,8 @@ export function zoomPhotoAt(state,scale,from,to,stage,image){
 
 /** Wire one fitted canvas. The photo and controls survive page navigation. */
 export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
- let state={...FIT},single=null,multi=null,skipSwipe=false;
+ let state={...FIT},single=null,multi=null,skipSwipe=false,zoomEffect=null;
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
  const pointers=new Map();
  const measure=()=>[{width:stage.clientWidth,height:stage.clientHeight},{width:image.clientWidth,height:image.clientHeight}];
  const point=event=>{const box=stage.getBoundingClientRect();return {x:event.clientX-box.left-box.width/2,y:event.clientY-box.top-box.height/2};};
@@ -31,9 +34,21 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
   stage.classList.toggle('is-zoomed',state.scale>1);
   onTransform({...state});
  };
- const zoom=(scale,at={x:0,y:0})=>apply(zoomPhotoAt(state,scale,at,at,...measure()));
- const shift=(x,y)=>apply(fitPhotoTransform({scale:state.scale,x:state.x+x,y:state.y+y},...measure()));
- const reset=()=>{pointers.clear();single=multi=null;skipSwipe=false;apply({...FIT});};
+ const stopZoom=()=>{zoomEffect?.cancel();zoomEffect=null;};
+ const animateZoom=next=>{
+  const before=getComputedStyle(image).transform;
+  stopZoom();apply(next);
+  if(!reduced()&&before!=='none'&&before!==getComputedStyle(image).transform){
+   const effect=image.animate([{transform:before},{transform:image.style.transform}],{
+    id:'photo-zoom',duration:185,easing:'cubic-bezier(.22,.75,.2,1)'
+   });
+   zoomEffect=effect;
+   effect.onfinish=()=>{if(zoomEffect===effect)zoomEffect=null;};
+  }
+ };
+ const zoom=(scale,at={x:0,y:0})=>animateZoom(zoomPhotoAt(state,scale,at,at,...measure()));
+ const shift=(x,y)=>{stopZoom();apply(fitPhotoTransform({scale:state.scale,x:state.x+x,y:state.y+y},...measure()));};
+ const reset=(animate=false)=>{pointers.clear();single=multi=null;skipSwipe=false;if(animate)animateZoom({...FIT});else{stopZoom();apply({...FIT});}};
  function startMulti(){
   const [a,b]=pointers.values();
   multi={state:{...state},from:midpoint(a,b),distance:Math.max(distance(a,b),1)};
@@ -41,6 +56,12 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
  }
  function down(event){
   if(event.button!==0&&event.pointerType==='mouse')return;
+  if(zoomEffect){
+   // Take over the image at the frame the finger actually touched.
+   const visible=new DOMMatrixReadOnly(getComputedStyle(image).transform);
+   stopZoom();
+   apply(state.scale===1?{...FIT}:fitPhotoTransform({scale:visible.a,x:visible.e,y:visible.f},...measure()));
+  }
   const p=point(event);
   pointers.set(event.pointerId,p);
   try{stage.setPointerCapture?.(event.pointerId);}catch{/* Ignore synthetic or already-lost pointers. */}
@@ -84,12 +105,13 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
  stage.onpointercancel=event=>finish(event,true);
  stage.onlostpointercapture=event=>finish(event,true);
  stage.ondragstart=event=>event.preventDefault();
- const refit=()=>apply(fitPhotoTransform(state,...measure()));
+ const refit=()=>{stopZoom();apply(fitPhotoTransform(state,...measure()));};
  const resize=typeof ResizeObserver==='function'?new ResizeObserver(refit):null;
  resize?.observe(stage);resize?.observe(image);
+ preference.addEventListener('change',stopZoom);
  apply({...FIT});
  return {zoomIn:()=>zoom(state.scale*1.35),zoomOut:()=>zoom(state.scale/1.35),reset,shift,
   get scale(){return state.scale;},
-  destroy(){resize?.disconnect();for(const name of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','dragstart'])stage['on'+name]=null;}
+  destroy(){stopZoom();preference.removeEventListener('change',stopZoom);resize?.disconnect();for(const name of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','dragstart'])stage['on'+name]=null;}
  };
 }

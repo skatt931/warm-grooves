@@ -6,7 +6,7 @@ import './release-flow.css';
 
 const cleanupByDialog=new WeakMap();
 
-// Read the layout position rather than a section's temporary reveal transform.
+// Read the destination inside the scrollable dialog.
 function sectionTop(dialog,section){
  let offset=0,node=section;
  for(;node&&node!==dialog;node=node.offsetParent)offset+=node.offsetTop;
@@ -79,11 +79,9 @@ export function arrangeInserts(dialog,lang){
  dialog.addEventListener('scroll',onScroll,{passive:true});
  dialog.addEventListener('wheel',interrupt,{passive:true});dialog.addEventListener('touchstart',interrupt,{passive:true});
  dialog.addEventListener('keydown',keyboardInterrupt);updateRail();
- const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('insert-visible');observer.unobserve(entry.target);}},{root:dialog,threshold:.05});
- [history,tracks,sources,gallery].forEach(section=>{section.classList.add('insert-awaiting');observer.observe(section);});
  const onClose=()=>{if(!dialog.open)cleanup();};
  const cleanup=()=>{
-  observer.disconnect();sizeObserver.disconnect();
+  sizeObserver.disconnect();
   dialog.removeEventListener('scroll',onScroll);dialog.removeEventListener('close',onClose);
   dialog.removeEventListener('wheel',interrupt);dialog.removeEventListener('touchstart',interrupt);dialog.removeEventListener('keydown',keyboardInterrupt);
   cancelAnimationFrame(frame);dropFlight();cleanupTracks();cleanupDisclosures();cleanupByDialog.delete(dialog);

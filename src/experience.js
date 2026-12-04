@@ -132,7 +132,13 @@ export function wireCrate(stage,onAdvance){
    const steps=Math.abs(current.velocity)>1.8?Math.min(3,1+Math.floor(Math.abs(dx)/220)):1;
    // Preserve the last drag transform until the departing sleeve is sampled.
    try{onAdvance((dx<0?1:-1)*steps);}finally{reset();}
-  }else reset();
+  }else{
+   const {translate,rotate}=record.style;
+   reset();
+   if(current.moved&&!reduced()&&translate)record.animate([
+    {translate,rotate:rotate||'none'},{translate:'none',rotate:'none'}
+   ],{id:'crate-entry',duration:185,easing:'cubic-bezier(.22,.75,.2,1)'});
+  }
  }
  stage.addEventListener('pointerup',event=>finish(event));
  stage.addEventListener('pointercancel',event=>finish(event,true));
@@ -146,17 +152,25 @@ export function wireCrate(stage,onAdvance){
 export function departingSleeve(stage,direction){
  departure?.dispose();
  if(reduced()||!stage)return;
- const original=stage.querySelector('.front-sleeve img');
+ const record=stage.querySelector('.main-record'),original=record?.querySelector('.front-sleeve img');
  if(!original?.complete||!original.naturalWidth)return;
- const rect=original.getBoundingClientRect();
- if(!rect.width||!rect.height)return;
+ const {offsetWidth:width,offsetHeight:height,offsetTop:top,offsetLeft:left}=record;
+ if(!width||!height)return;
+ const style=getComputedStyle(record);
+ const {transform,translate,rotate}=style;
+ const x=parseFloat(translate)||0;
+ const y=parseFloat(translate.split(' ')[1])||0;
  const image=new Image();
  image.className='departing-record';image.alt='';image.inert=true;
  image.setAttribute('aria-hidden','true');
  image.src=original.currentSrc||original.src;
- Object.assign(image.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',objectFit:'cover',zIndex:8,pointerEvents:'none'});
- document.body.append(image);
- const animation=image.animate([{opacity:.76,transform:'rotate(-3deg)'},{opacity:0,transform:`translate(${direction>0?-170:170}px,56px) rotate(${direction>0?-26:17}deg) scale(.82)`}],{duration:380,easing:'cubic-bezier(.2,.7,.3,1)'});
+ Object.assign(image.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px',transform,rotate});
+ stage.append(image);
+ // Both pieces stay on the same vertical line. A real drag keeps its last position.
+ const animation=image.animate([
+  {opacity:1,translate:`${x}px ${y}px`},
+  {opacity:0,translate:`${x+(direction>0?-90:90)}px ${y}px`}
+ ],{id:'crate-exit',duration:235,easing:'cubic-bezier(.25,.65,.25,1)'});
  let timer;
  const overlay={dispose(){
   clearTimeout(timer);
@@ -216,7 +230,7 @@ export function wireTurntable(dialog,labels){
  function showSide(){controls.querySelector('.all-tracks').setAttribute('aria-pressed','false');const side=sides[sideIndex]||'A';table.dataset.side=side;indicator.textContent=`${labels.side} ${side}`;disc.dataset.side=side;rows.forEach(row=>{row.hidden=(row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0]||side)!==side;});}
  controls.querySelector('.flip-record').disabled=sides.length<2;
  controls.querySelector('.flip-record').onclick=async()=>{const button=controls.querySelector('.flip-record');button.disabled=true;const wasPaused=table.classList.contains('paused');table.classList.add('paused','flipping');
-  if(!reduced())await disc.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) translateY(-25px) rotateY(90deg)'},{transform:'perspective(700px) rotateY(180deg)'}],{duration:720,easing:'ease-in-out'}).finished.catch(()=>{});
+  if(!reduced())await disc.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) translateY(-25px) rotateY(90deg)'},{transform:'perspective(700px) rotateY(180deg)'}],{duration:540,easing:'cubic-bezier(.36,.04,.24,1)'}).finished.catch(()=>{});
   sideIndex=(sideIndex+1)%sides.length;showSide();table.classList.remove('flipping');if(!wasPaused)table.classList.remove('paused');button.disabled=false;
  };
  const showAll=()=>{rows.forEach(row=>row.hidden=false);controls.querySelector('.all-tracks').setAttribute('aria-pressed','true');};
@@ -228,13 +242,7 @@ export function wireTurntable(dialog,labels){
  disc.addEventListener('keydown',event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();brake();}});disc.addEventListener('keyup',release);disc.addEventListener('blur',release);
  arm.setAttribute('role','slider');arm.tabIndex=0;arm.setAttribute('aria-label',labels.arm);arm.setAttribute('aria-valuemin','0');arm.setAttribute('aria-valuemax','35');arm.setAttribute('aria-valuenow','25');
  let drag=null;function angle(value){const v=clamp(value,0,35);arm.style.transform=`rotate(${v}deg)`;arm.style.animation='none';arm.setAttribute('aria-valuenow',String(Math.round(v)));const paused=v<8||reduced();table.classList.toggle('paused',paused);const button=dialog.querySelector('[data-action="rotation"]');button.textContent=paused?labels.spin:labels.pause;button.setAttribute('aria-pressed',String(!paused));}
- arm.addEventListener('pointerdown',event=>{drag={x:event.clientX,angle:Number(arm.getAttribute('aria-valuenow'))};arm.setPointerCapture(event.pointerId);event.preventDefault();});arm.addEventListener('pointermove',event=>{if(drag)angle(drag.angle+(drag.x-event.clientX)/3);});for(const name of ['pointerup','pointercancel','lostpointercapture'])arm.addEventListener(name,event=>{if(name!=='lostpointercapture'||event.target===arm)drag=null;});
+ arm.addEventListener('pointerdown',event=>{drag={x:event.clientX,angle:Number(arm.getAttribute('aria-valuenow'))};arm.dataset.dragging='';arm.setPointerCapture(event.pointerId);event.preventDefault();});arm.addEventListener('pointermove',event=>{if(drag)angle(drag.angle+(drag.x-event.clientX)/3);});for(const name of ['pointerup','pointercancel','lostpointercapture'])arm.addEventListener(name,event=>{if(name!=='lostpointercapture'||event.target===arm){drag=null;delete arm.dataset.dragging;}});
  arm.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();angle(event.key==='Home'?0:event.key==='End'?35:Number(arm.getAttribute('aria-valuenow'))+(['ArrowLeft','ArrowDown'].includes(event.key)?-3:3));}});
  return ()=>{table.classList.remove('braking');};
-}
-export function photoLift(dialog,origin){
- if(reduced())return;
- const image=dialog.querySelector('.full-photo img');if(!image)return;
- const target=image.getBoundingClientRect();if(origin&&origin.width){image.animate([{transform:`translate(${origin.left-target.left}px,${origin.top-target.top}px) scale(${origin.width/target.width}) rotate(-3deg)`,transformOrigin:'top left',opacity:.5},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});}
- else image.animate([{transform:'translateX(55px) rotate(2deg)',opacity:.2},{transform:'none',opacity:1}],{duration:450,easing:'ease-out'});
 }

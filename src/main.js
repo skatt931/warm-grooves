@@ -14,6 +14,7 @@ import './gallery.css';
 import './navigation.css';
 import './release-polish.css';
 import './hardware-polish.css';
+import './motion-polish.css';
 import {brandMarkup,collectionHome} from './brand.js';
 import {moods} from './moods.js';
 import {filterRecords, nextIndex, escapeHtml as e, safeUrl, markdown} from './catalogue.js';
@@ -107,7 +108,7 @@ function resultSummary(){
  if(!parts.length)return '';
  return `<div class="active-filters"><p>${e(parts.join(' · '))}</p><button class="text-button" data-action="reset">${t('reset')}</button></div>`;
 }
-function renderRecord(direction=0){
+function renderRecord(direction=0,{reveal=false}={}){
  const area=document.querySelector('#record-area');
  if(direction&&view==='stack'&&area.querySelector('.record-stage')){
   updateStack(area,direction);
@@ -118,12 +119,18 @@ function renderRecord(direction=0){
  if(!filtered.length){area.innerHTML=`<div class="empty">${icon('disc')}<h2>${t('empty')}</h2><p>${t('emptyText')}</p><button class="primary" data-action="reset">${t('reset')}</button></div>`;return;}
  if(view==='grid'){
   area.innerHTML=`<div class="grid-heading" tabindex="-1"><span role="status">${filtered.length} ${t('results')}</span><button class="text-button" data-action="stack">${t('back')} ${icon('arrow')}</button></div>${resultSummary()}${recordGrid(filtered)}`;
+  if(reveal)softReveal(area);
   return;
  }
  const r=filtered[index];lightAlbum(r.cover);document.querySelector('.player-speed').textContent=r.format.includes('45 RPM')?'45':'33⅓';const previous=filtered[nextIndex(index,-1,filtered.length)], next=filtered[nextIndex(index,1,filtered.length)];
  area.innerHTML=`<div class="record-stage ${direction>0?'slide-next':direction<0?'slide-prev':''}" aria-label="${t('collection')}"><div class="stage-shadow"></div><button class="back-sleeve back-one" data-action="next" aria-label="${t('next')}" ${filtered.length<2?'hidden':''}>${cover(next,'',false)}</button><button class="back-sleeve back-two" data-action="prev" aria-label="${t('prev')}" ${filtered.length<2?'hidden':''}>${cover(previous,'',false)}</button><div class="main-record">${disk(r)}<button class="front-sleeve" data-record="${r.id}" aria-label="${t('view')}: ${e(r.title)}">${cover(r,'',false)}<span class="sleeve-edge"></span><span class="sleeve-open">${icon('arrow')}</span></button></div></div>
- ${resultSummary()}<div class="record-caption" aria-live="polite"><div class="record-number">${String(index+1).padStart(2,'0')}<span> / ${String(filtered.length).padStart(2,'0')}</span></div><div class="record-title"><p>${e(r.artist)}</p><h2>${e(r.title)}</h2><div class="record-tags"><span>${e(r.original.match(/\d{4}/)?.[0]||r.original)}</span><i></i><span>${e(filters.sort==='mood'||filters.mood!=='all'?moodName(r.mood):r.genres.slice(0,2).join(' / '))}</span><i></i><span>${r.format.includes('7"')?'7″':'LP'}</span></div></div><div class="arrows"><button class="round-button" data-action="prev" aria-label="${t('prev')}" ${filtered.length<2?'disabled':''}>${icon('left')}</button><button class="round-button" data-action="next" aria-label="${t('next')}" ${filtered.length<2?'disabled':''}>${icon('right')}</button></div></div><div class="player-bottom"><span class="scroll-hint" aria-hidden="true"></span><button class="text-button put-on" data-record="${r.id}">${t('explore')} ${icon('arrow')}</button></div>`;
+ ${resultSummary()}<div class="record-caption" aria-live="polite"><div class="record-number">${String(index+1).padStart(2,'0')}<span> / ${String(filtered.length).padStart(2,'0')}</span></div><div class="record-title"><p title="${e(r.artist)}">${e(r.artist)}</p><h2 title="${e(r.title)}">${e(r.title)}</h2><div class="record-tags"><span>${e(r.original.match(/\d{4}/)?.[0]||r.original)}</span><i></i><span>${e(filters.sort==='mood'||filters.mood!=='all'?moodName(r.mood):r.genres.slice(0,2).join(' / '))}</span><i></i><span>${r.format.includes('7"')?'7″':'LP'}</span></div></div><div class="arrows"><button class="round-button" data-action="prev" aria-label="${t('prev')}" ${filtered.length<2?'disabled':''}>${icon('left')}</button><button class="round-button" data-action="next" aria-label="${t('next')}" ${filtered.length<2?'disabled':''}>${icon('right')}</button></div></div><div class="player-bottom"><span class="scroll-hint" aria-hidden="true"></span><button class="text-button put-on" data-record="${r.id}">${t('explore')} ${icon('arrow')}</button></div>`;
  bindStage();
+ if(reveal)softReveal(area);
+}
+function softReveal(element){
+ for(const effect of element.getAnimations())if(effect.id==='view-reveal')effect.cancel();
+ if(!reduced())element.animate([{opacity:.76},{opacity:1}],{id:'view-reveal',duration:165,easing:'ease-out'});
 }
 let crateEntry;
 function updateStack(area,direction){
@@ -141,8 +148,9 @@ function updateStack(area,direction){
  area.querySelector('.vinyl-label').style.backgroundImage=`url('${asset(r.cover)}')`;
  const number=area.querySelector('.record-number');
  number.firstChild.nodeValue=String(index+1).padStart(2,'0');
- area.querySelector('.record-title p').textContent=r.artist;
- area.querySelector('.record-title h2').textContent=r.title;
+ const artist=area.querySelector('.record-title p'), title=area.querySelector('.record-title h2');
+ artist.title=artist.textContent=r.artist;
+ title.title=title.textContent=r.title;
  const [year,genre,format]=area.querySelectorAll('.record-tags span');
  year.textContent=r.original.match(/\d{4}/)?.[0]||r.original;
  genre.textContent=filters.sort==='mood'||filters.mood!=='all'?moodName(r.mood):r.genres.slice(0,2).join(' / ');
@@ -152,9 +160,9 @@ function updateStack(area,direction){
  crateEntry?.cancel();
  if(!reduced()){
   crateEntry=area.querySelector('.main-record').animate([
-   {opacity:.55,transform:`translateY(${direction>0?22:-18}px) rotate(${direction>0?1:-13}deg)`},
-   {opacity:1,transform:'translateY(0) rotate(-7deg)'}
-  ],{id:'crate-entry',duration:270,easing:'cubic-bezier(.22,.75,.2,1)'});
+   {opacity:.72,translate:`${direction>0?25:-25}px 0`,rotate:direction>0?'2deg':'-2deg'},
+   {opacity:1,translate:'none',rotate:'none'}
+  ],{id:'crate-entry',duration:245,easing:'cubic-bezier(.22,.75,.2,1)'});
  }
  lightAlbum(r.cover);
 }
@@ -201,21 +209,28 @@ function bind(){
    view='stack';
    const shift=filtered.length>1?1+Math.floor(Math.random()*(filtered.length-1)):0;
    index=nextIndex(index,shift,filtered.length);
-   renderRecord();
+   renderRecord(0,{reveal:true});
    document.querySelector('.collection-player').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});
   }else if(filtered.length>1)advance(1+Math.floor(Math.random()*(filtered.length-1)));
  }
- if(action==='grid'||action==='stack'){view=action==='grid'?'grid':'stack';renderRecord();document.querySelector('.collection-player').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});}
+ if(action==='grid'||action==='stack'){
+  const next=action==='grid'?'grid':'stack';
+  if(view!==next){
+   view=next;renderRecord(0,{reveal:true});
+   if(action==='stack')document.querySelector('[data-action=grid]').focus({preventScroll:true});
+   else if(event.detail===0)document.querySelector('.grid-heading')?.focus({preventScroll:true});
+  }
+ }
  if(action==='mood'){
   document.querySelector('#sort').value=filters.sort='mood';
   view='grid';index=0;
   setFiltersOpen(false);
-  renderRecord();
+  renderRecord(0,{reveal:true});
   document.querySelector('.grid-heading')?.focus({preventScroll:true});
  }
  if(action==='search'){
   setFiltersOpen(!searchOpen);
-  document.querySelector(searchOpen?'#search':'.search-toggle').focus();
+  document.querySelector(searchOpen?'#search':'.search-toggle').focus({preventScroll:true});
  }
  if(action==='reset'){filters={query:'',genre:'all',mood:'all',format:'all',sort:'collection'};index=0;document.querySelector('#filter-panel').innerHTML=filterMarkup();bindFilters();renderRecord();document.querySelector(searchOpen?'#search':'.grid-heading,.front-sleeve')?.focus({preventScroll:true});}
  if(action==='about')openAbout();
@@ -246,7 +261,9 @@ function bind(){
 }
 function setFiltersOpen(open){
  searchOpen=open;
- document.querySelector('#filter-panel').hidden=!open;
+ const panel=document.querySelector('#filter-panel');
+ panel.hidden=!open;
+ if(open)softReveal(panel);
  document.querySelector('.search-toggle').setAttribute('aria-expanded',String(open));
 }
 function bindFilters(){document.querySelector('#search').oninput=event=>{filters.query=event.target.value;index=0;renderRecord();};for(const name of ['genre','mood','format','sort'])document.querySelector(`#${name}`).onchange=event=>{filters[name]=event.target.value;if(name==='sort'&&filters.sort==='mood')view='grid';index=0;renderRecord();};}
