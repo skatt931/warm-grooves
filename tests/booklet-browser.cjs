@@ -1,0 +1,30 @@
+async page => {
+ const assert=(ok,message)=>{if(!ok)throw Error(message);};
+ await page.addInitScript(()=>localStorage.setItem('vinyl-language',new URLSearchParams(location.search).has('en')?'en':'uk'));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('http://127.0.0.1:4173/#record-773190');
+ const booklet=page.locator('#album-booklet');
+ await booklet.locator('summary').waitFor();
+ assert(await booklet.getAttribute('open')===null,'Insert opens folded');
+ await booklet.locator('summary').focus();
+ await page.keyboard.press('Enter');
+ assert(await booklet.locator('a').first().isVisible(),'Keyboard unfolds the insert');
+ assert(await booklet.getByText('Голос машини').isVisible(),'Ukrainian copy');
+ assert(await page.locator('#detail-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth),'No horizontal overflow');
+ const photo=page.locator('.gallery-image img');
+ await photo.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('.gallery-image img')?.naturalWidth>0);
+ assert(await page.locator('.gallery-thumbnails button').count()>=7,'Pressing gallery remains intact');
+ await page.keyboard.press('Escape');
+ await page.locator('#detail-dialog').waitFor({state:'hidden'});
+ await page.goto('http://127.0.0.1:4173/#record-12112689');
+ await page.getByRole('heading',{name:'Yeni Bir Gün',exact:true}).waitFor();
+ assert(await page.locator('#album-booklet').count()===0,'Other records remain unchanged');
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('http://127.0.0.1:4173/?en#record-773190');
+ await booklet.locator('summary').click();
+ assert(await booklet.getByText('The voice of the machine').isVisible(),'English copy');
+ assert(await booklet.locator('a').first().isVisible(),'Mouse unfolds the insert');
+ console.log('PASS: sleeve booklet on mobile and desktop, bilingual, keyboard, gallery and scope.');
+}

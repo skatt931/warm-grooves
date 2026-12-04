@@ -13,3 +13,43 @@
 .turntable{box-shadow:0 12px 0 #2d1c10,0 24px 32px #0009,0 0 90px rgb(var(--light-r) var(--light-g) var(--light-b)/.32),inset 0 0 0 2px #916943}
 @media(prefers-reduced-motion:no-preference){html:not([data-motion=off]) .insert-awaiting.insert-visible{animation:insert-unfold .9s cubic-bezier(.16,.8,.25,1) both;transform-origin:50% 0}}
 @keyframes insert-unfold{0%{opacity:.15;transform:perspective(1100px) translateY(48px) rotateX(-7deg) rotate(-.7deg) scale(.97)}65%{opacity:1}100%{opacity:1;transform:perspective(1100px) translateY(0) rotateX(0) rotate(0) scale(1)}}
+
+/* I Robot pilot: a paper insert tucked into the existing sleeve. */
+.album-booklet {
+ margin: 0 0 1.4rem;
+ color: #242a24;
+ background: #e8e4d3;
+ border: 1px solid #8e927e;
+ border-radius: .2rem;
+ box-shadow: .2rem .25rem 0 #1117;
+ overflow-wrap: anywhere;
+}
+.album-booklet summary {
+ cursor: pointer;
+ position: relative;
+ display: grid;
+ gap: .4rem;
+ padding: 1.2rem 2.8rem 1.2rem 1.2rem;
+ list-style: none;
+}
+.album-booklet summary::-webkit-details-marker { display: none; }
+.album-booklet summary::after {
+ content: "+";
+ position: absolute;
+ right: 1rem;
+ top: 50%;
+ transform: translateY(-50%);
+ font-size: 1.5rem;
+}
+.album-booklet[open] summary::after { content: "−"; }
+.album-booklet summary:focus-visible { outline: 2px solid #304d40; outline-offset: -4px; }
+.album-booklet summary strong { font-family: Georgia, serif; font-size: clamp(1.35rem, 3vw, 2.25rem); }
+.booklet-kicker { font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; }
+.booklet-fold { font-size: .8rem; }
+.booklet-pages { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); border-top: 1px solid #8e927e; }
+.booklet-pages > div { padding: 1rem 1.2rem; }
+.booklet-pages h3 { margin: 0; color: inherit; font-size: 1.05rem; }
+.booklet-pages p { margin: .25rem 0 .85rem; color: inherit; line-height: 1.55; }
+.booklet-pages a { color: #294d3f; text-decoration: underline; }
+
+.booklet-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
