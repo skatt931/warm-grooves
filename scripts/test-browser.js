@@ -22,6 +22,7 @@ try{
  run(['run-code','--filename','tests/booklet-browser.cjs'],'sleeve-booklet');
  run(['run-code','--filename','tests/cinema-shelf-browser.cjs'],'cinema-shelf-mobile');
  run(['run-code','--filename','tests/shelf-visual-browser.cjs'],'shelf-visual');
+ run(['run-code','--filename','tests/shelf-simplification-browser.cjs'],'shelf-simplification');
  run(['run-code','--filename','tests/mobile-search.cjs'],'mobile-search');
  run(['run-code','--filename','tests/experience-checks.cjs'],'physical-experience');
  run(['run-code','--filename','tests/presentation-regressions.cjs'],'presentation-regressions');
