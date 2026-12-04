@@ -120,7 +120,7 @@ test('printed notes show verified bilingual text only with its exact pressing sc
    assert.doesNotMatch(html,/class="printed-history"/);
    const readable=printedHistoryMarkup(printed,lang);
    assert.match(readable,/class="printed-history"/);
-   assert.doesNotMatch(readable,/<details/);
+   assert.match(readable,/<details class="printed-history" open>/);
    assert.match(readable,/data-booklet-photo="/);
    assert.doesNotMatch(html,/Зазирни за лаштунки|Go behind the sessions/);
    assert.equal(printedSleeveFor(record,lang,[]),undefined);

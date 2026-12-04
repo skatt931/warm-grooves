@@ -12,8 +12,14 @@ async page=>{
  assert(await booklet.getAttribute('open')===null,'Insert opens folded');
  await historyTab.click();
  assert(await history.getByText(/винайдення колеса/i).isVisible(),'Ukrainian printed text is visible in History while booklet stays folded');
- assert(await history.evaluate(el=>!el.closest('details')&&el.getBoundingClientRect().top<innerHeight),'Clicking History leads to the actual printed text');
+ assert(await history.evaluate(el=>el.open&&!el.parentElement.closest('details')&&el.getBoundingClientRect().top<innerHeight),'Clicking History leads to the actual printed text');
  assert(await booklet.getAttribute('open')===null,'No additional click is required');
+ await history.locator('summary').click();
+ assert(!await history.locator('.printed-history-body').isVisible(),'The text can be folded independently');
+ await history.locator('summary').focus();
+ await page.keyboard.press('Enter');
+ assert(await history.getByText(/винайдення колеса/i).isVisible(),'Keyboard can reopen the exact same inline note');
+
  await booklet.locator('summary').focus();
  await page.keyboard.press('Enter');
  assert(await booklet.locator('a').first().isVisible(),'The separate insert still opens and has listening links');

@@ -1,4 +1,4 @@
-const disclosureSelector = 'details:is(.album-booklet,.story-note,.edition-facts)';
+const disclosureSelector = 'details:is(.album-booklet,.story-note,.edition-facts,.printed-history)';
 
 function margins(element) {
  const style=getComputedStyle(element);
@@ -20,6 +20,7 @@ export function animateDetailDisclosures(dialog) {
   details.open=state.open;
   state.effect.cancel();
   delete details.dataset.folding;
+  delete details.dataset.disclosureClosing;
   for(const node of state.inert)node.inert=false;
  };
 
@@ -44,6 +45,7 @@ export function animateDetailDisclosures(dialog) {
    for(const node of previous.inert)node.inert=false;
   }
   details.dataset.folding='';
+  details.toggleAttribute('data-disclosure-closing',!open);
   details.open=true;
   const to=open?details.offsetHeight:foldedHeight(details,summary);
   const inert=[];

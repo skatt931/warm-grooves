@@ -107,3 +107,9 @@
   animation:gallery-veil-out .215s ease-in both;
  }
 }
+.artist-archive .archive-exhibit {font-size:.84rem;line-height:1.55;margin:.9rem 0 0}
+.artist-archive .archive-exhibit a {
+ color:var(--rust);text-decoration:underline;text-underline-offset:.2em;
+}
+.artist-archive .archive-strip span {font-size:.72rem;line-height:1.45}
+.artist-archive .archive-strip small {font-size:.65rem;line-height:1.4}

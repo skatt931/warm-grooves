@@ -7,12 +7,29 @@
 .booklet-photo-open:focus-visible {outline:2px solid #304d40;outline-offset:3px}
 #detail-dialog .booklet-pages .printed-cover img {height:auto;max-height:14rem;object-fit:contain;object-position:left center}
 
-/* Let the source read like a sleeve note, not another card or disclosure. */
+/* Keep a readable open note in History, with a quiet, accessible fold. */
 #detail-dialog .printed-history {
- margin:1.2rem 0 1.65rem;padding:0 0 1.3rem;
+ margin:1.2rem 0 1.65rem;padding:0 .15rem .6rem 0;
  border-bottom:1px solid color-mix(in srgb,var(--line),transparent 25%);
 }
-#detail-dialog .printed-history h4 {font:inherit;font-weight:650;font-size:1.08rem;margin:0 0 .4rem}
+#detail-dialog .printed-history summary {
+ position:relative;display:flex;align-items:center;min-height:44px;
+ font:inherit;font-weight:650;font-size:1.08rem;line-height:1.4;padding-right:2.1rem;
+ list-style:none;cursor:pointer;
+}
+#detail-dialog .printed-history summary::-webkit-details-marker {display:none}
+#detail-dialog .printed-history summary::after {
+ content:'';position:absolute;right:.4rem;top:50%;width:.5rem;height:.5rem;
+ border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+ color:var(--rust);transform:translateY(-65%) rotate(-45deg);
+ transition:transform .19s var(--ease);
+}
+#detail-dialog .printed-history[open]:not([data-disclosure-closing]) summary::after {
+ transform:translateY(-75%) rotate(45deg);
+}
+#detail-dialog .printed-history[data-folding] {overflow:clip}
+#detail-dialog .printed-history-body {padding:0 0 .65rem}
+
 #detail-dialog .printed-history p {
  max-width:67ch;font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.72;margin:.55rem 0;
 }

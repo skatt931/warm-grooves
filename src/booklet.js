@@ -142,19 +142,21 @@ export function editorialAuditLinks() {
 
 const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
 
-/** The actual printed material belongs in the open History section, not in a fold. */
+/** The printed material stays in History and starts open; readers can fold it. */
 export function printedHistoryMarkup(printed,lang){
  if(!printed)return '';
  const language=printed.language?` · ${e(printed.language)}`:'';
  const link=printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):
   `<button type="button" class="printed-history-source" data-booklet-photo="${printed.galleryIndex}">${e(printed.drawing)}</button>`;
- return `<section class="printed-history" aria-labelledby="printed-history-title">
-  <h4 id="printed-history-title">${e(printed.label)}</h4>
+ return `<details class="printed-history" open>
+  <summary id="printed-history-title">${e(printed.label)}</summary>
+  <div class="printed-history-body">
   <p class="printed-history-type">${e(printed.readMode)}${language}</p>
   ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
   ${printed.excerpt?`<p class="printed-history-type">${e(printed.excerpt.label)}</p><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
   <p class="printed-history-credit">${e(printed.credit)} · ${link}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>
- </section>`;
+  </div>
+ </details>`;
 }
 
 /** coverMarkup is trusted HTML from the existing local gallery renderer. */

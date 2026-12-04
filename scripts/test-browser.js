@@ -19,6 +19,7 @@ try{
  run(['open','http://127.0.0.1:5173/'],'browser-open');
  run(['run-code','--filename','tests/browser-checks.cjs'],'browser-regression');
  run(['run-code','--filename','tests/gallery-checks.cjs'],'gallery-regression');
+ run(['run-code','--filename','tests/gallery-expansion-browser.cjs'],'prague-archive-and-printed-fold');
  run(['run-code','--filename','tests/booklet-browser.cjs'],'sleeve-booklet');
  run(['run-code','--filename','tests/editorial-browser.cjs'],'editorial-booklets');
  run(['run-code','--filename','tests/cinema-shelf-browser.cjs'],'cinema-shelf-mobile');

@@ -15,6 +15,12 @@ const formatCount=(i,n)=>`${String(i+1).padStart(2,'0')} / ${String(n).padStart(
 
 export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon,asset}){
  const copy=labels[lang]||labels.en;
+ const photoCaption=photo=>(lang==='uk'?photo.captionUk:photo.captionEn)||photo.caption;
+ const prague=record.id===13980605;
+ const archiveHeading=prague?(lang==='uk'?'«Люцерна» і тур Армстронґа':'Lucerna and Armstrong’s tour'):t('archive');
+ const pragueExhibit='https://www.louisarmstronghouse.org/virtual-exhibits/to-remember-your-visit-in-prague-a-60th-anniversary-photographic-celebration/';
+ const museumLink=prague?ext(pragueExhibit,lang==='uk'?'Фото з концерту й закулісся, березень 1965 · музейний архів':'Concert and backstage photographs, March 1965 · museum archive'):'';
+
  const sets={pressing,archive};
  let installed=true,pressingIndex=0,mode='pressing',index=0,opener=null,openedIndex=0,gesture=null,request=0,closing=null,lift=null;
  const pages=new Map();
@@ -26,11 +32,11 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   }
   const license=ext(photo.licenseUrl,photo.license)||e(photo.license||'');
   const provenance=ext(photo.source||photo.page,'Wikimedia Commons');
-  const line=[e(photo.author||''),license,provenance].filter(Boolean).join(' · ');
-  return `<strong>${e(photo.caption||record.artist)}</strong><br>${e(t('archiveDate'))}: ${e(photo.date||t('archiveUnknown'))}${line?`<br>${line}`:''}`;
+  const line=[e(photo.author||''),license,provenance,photo.localMaxEdge?(lang==='uk'?'зменшена копія':'resized copy'):''].filter(Boolean).join(' · ');
+  return `<strong>${e(photoCaption(photo)||record.artist)}</strong><br>${e(t('archiveDate'))}: ${e(photo.date||t('archiveUnknown'))}${line?`<br>${line}`:''}`;
  }
  function alt(photo,set,i){
-  return set==='archive'&&photo.caption?photo.caption:`${record.artist} — ${record.title} · ${t('photo')} ${i+1}`;
+  return set==='archive'&&photoCaption(photo)?photoCaption(photo):`${record.artist} — ${record.title} · ${t('photo')} ${i+1}`;
  }
  const thumbPath=photo=>/^\/(?:gallery|archive|covers)\//.test(photo.src)&&!import.meta.env.DEV?
   asset(photo.thumb||`/thumbs${photo.src}`):'';
@@ -50,8 +56,9 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   ${nav('inline')}<div class="gallery-thumbnails" role="group" aria-label="${e(copy.pressing)}">
   ${pressing.map((photo,i)=>`<button type="button" data-photo="${i}" aria-label="${e(alt(photo,'pressing',i))}" aria-pressed="false">${thumb(photo)}</button>`).join('')}
   </div><p class="photo-credit"></p></section>
-  ${archive.length?`<section class="artist-archive" aria-label="${e(t('archive'))}"><h4>${e(t('archive'))}</h4>
+  ${archive.length?`<section class="artist-archive" aria-label="${e(archiveHeading)}"><h4>${e(archiveHeading)}</h4>
    <div class="archive-strip">${archive.map((photo,i)=>`<button type="button" data-archive="${i}" aria-label="${e(copy.openArchive)}: ${e(alt(photo,'archive',i))}">${thumb(photo)}<span>${e(alt(photo,'archive',i))}</span><small>${e(photo.date||t('archiveUnknown'))}</small></button>`).join('')}</div>
+   ${museumLink?`<p class="archive-exhibit">${museumLink}</p>`:''}
   </section>`:''}`;
  const openerButton=content.querySelector('.gallery-image');
  const inlineImg=openerButton.querySelector('img');
@@ -256,7 +263,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  function refreshViewer(direction=0){
   request++;
   const list=sets[mode],photo=list[index],size=dims(photo);
-  dialog.querySelector('[data-photo-set]').textContent=mode==='archive'?t('archive'):copy.pressing;
+  dialog.querySelector('[data-photo-set]').textContent=mode==='archive'?archiveHeading:copy.pressing;
   updateNav(dialog.querySelector('[data-photo-nav="viewer"]'),index,list.length);
   dialog.querySelector('.photo-credit').innerHTML=credits(photo,mode);
   dialog.querySelector('[data-original-status]').textContent='';
