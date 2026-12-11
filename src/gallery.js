@@ -43,7 +43,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  const thumb=(photo)=>{
   const fallback=asset(photo.src);
   const src=thumbPath(photo)||fallback;
-  return `<img src="${e(src)}" data-fallback="${e(fallback)}" alt="" loading="lazy" decoding="async" width="160" height="160">`;
+  return `<img src="${e(src)}" data-fallback="${e(fallback)}" alt="" loading="${src===fallback?'lazy':'eager'}" decoding="async" width="160" height="160">`;
  };
  const nav=(where)=>`<div class="gallery-navigation" data-photo-nav="${where}">
    <button type="button" class="round-button" data-action="photo-prev" aria-label="${e(t('previousPhoto'))}">${icon('left')}</button>

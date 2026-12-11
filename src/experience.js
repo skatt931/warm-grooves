@@ -221,7 +221,7 @@ export async function transferRecord(dialog,source,targetSleeve,targetDisc,rever
  const sleeveFrames=[
   {...frame(sleeveRect,jacket,source.size?-5:0),offset:0},
   {...frame(sleeveRect,lift(jacket,sleeveRect,-jacket.width*.12),-11),offset:.42},
-  {...frame(sleeveRect,sleeveRect,-13),offset:1}
+  {...frame(sleeveRect,sleeveRect,-5),offset:1}
  ];
  const discFrames=[
   {...frame(discRect,vinyl,source.size?-5:0),offset:0},
@@ -251,10 +251,25 @@ export async function transferRecord(dialog,source,targetSleeve,targetDisc,rever
 export function wireTurntable(dialog,labels){
  const table=dialog.querySelector('.turntable'),disc=table.querySelector('.playing-disc'),arm=table.querySelector('.tonearm');
  const rows=[...dialog.querySelectorAll('.tracklist li')];
- const sides=[...new Set(rows.map(row=>row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0]).filter(Boolean))];
+ const sideOf=row=>row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0];
+ const sides=[...new Set(rows.map(sideOf).filter(Boolean))];
  let sideIndex=0;
  const controls=document.createElement('div');controls.className='side-controls';controls.innerHTML=`<button class="flip-record" type="button">${labels.flip}</button><span class="side-indicator" aria-live="polite"></span><button class="all-tracks" type="button">${labels.all}</button>`;dialog.querySelector('.turntable-controls').after(controls);
  const indicator=controls.querySelector('.side-indicator');
+ const rotation=dialog.querySelector('[data-action="rotation"]');
+ const motor=table.querySelector('.motor');
+ motor.title=rotation.textContent;
+ motor.onclick=()=>rotation.click();
+ function setPaused(paused){
+  if(table.classList.contains('paused')===paused)return;
+  table.classList.toggle('paused',paused);
+  adjustSpeed();
+  rotation.textContent=paused?labels.spin:labels.pause;
+  rotation.setAttribute('aria-pressed',String(!paused));
+  motor.title=rotation.textContent;
+ }
+ rotation.onclick=()=>setPaused(!table.classList.contains('paused'));
+
  function showSide(){
   controls.querySelector('.all-tracks').setAttribute('aria-pressed','false');
   const side=sides[sideIndex]||'A';
@@ -262,20 +277,25 @@ export function wireTurntable(dialog,labels){
   indicator.textContent=`${labels.side} ${side}`;
   disc.dataset.side=side;
   disc.querySelector('.vinyl-label').style.backgroundImage=labels.label(sideIndex);
-  rows.forEach(row=>{row.hidden=(row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0]||side)!==side;});
+  const tracks=rows.filter(row=>(sideOf(row)||side)===side);
+  disc.style.setProperty('--tracks',Math.max(1,tracks.length));
+  rows.forEach(row=>{row.hidden=!tracks.includes(row);});
  }
  const flip=controls.querySelector('.flip-record');
  flip.disabled=sides.length<2;
  flip.onclick=async()=>{
   flip.disabled=true;
   const animate=!reduced();
+  const spin=disc.getAnimations().find(effect=>effect.animationName==='spin');
+  // Flip about a vertical axis regardless of the record's rotation at pickup.
+  if(spin)disc.querySelector('.vinyl-label').style.rotate=getComputedStyle(disc).rotate;
   table.classList.add('flipping');
   const flat='perspective(850px) rotateY(0deg)';
   const edge=angle=>`perspective(850px) translateY(-9%) scale(1.05) rotateY(${angle}deg)`;
   try{
    if(animate){
     await disc.animate([{transform:flat},{transform:edge(90)}],{
-     delay:180,duration:290,easing:'ease-in'
+     delay:260,duration:350,easing:'ease-in'
     }).finished;
    }
    // Swap labels while the disc is edge-on and the tonearm is parked.
@@ -289,6 +309,7 @@ export function wireTurntable(dialog,labels){
   }catch(error){
    if(error.name!=='AbortError')throw error;
   }finally{
+   disc.querySelector('.vinyl-label').style.rotate='';
    table.classList.remove('flipping');
    flip.disabled=false;
   }
@@ -296,13 +317,90 @@ export function wireTurntable(dialog,labels){
  const showAll=()=>{rows.forEach(row=>row.hidden=false);controls.querySelector('.all-tracks').setAttribute('aria-pressed','true');};
  controls.querySelector('.all-tracks').onclick=showAll;showSide();showAll();
  disc.removeAttribute('aria-hidden');disc.setAttribute('role','button');disc.tabIndex=0;disc.setAttribute('aria-label',labels.hold);
- let speedFrame=0;function speedTo(target){cancelAnimationFrame(speedFrame);const spin=disc.getAnimations().find(a=>a.animationName==='spin');if(!spin||reduced())return;const start=spin.playbackRate,time=performance.now();function step(now){const progress=Math.min(1,(now-time)/380);spin.updatePlaybackRate(start+(target-start)*(1-Math.pow(1-progress,3)));if(progress<1)speedFrame=requestAnimationFrame(step);}speedFrame=requestAnimationFrame(step);}
- const brake=()=>{table.classList.add('braking');speedTo(.08);};const release=()=>{table.classList.remove('braking');speedTo(1);};
- disc.addEventListener('pointerdown',event=>{disc.setPointerCapture(event.pointerId);brake();});for(const name of ['pointerup','pointercancel','lostpointercapture'])disc.addEventListener(name,event=>{if(name!=='lostpointercapture'||event.target===disc)release();});
+ // Run the CSS animation at a variable rate so the platter coasts to a stop.
+ let speedFrame=0;
+ function adjustSpeed(){
+  cancelAnimationFrame(speedFrame);
+  if(reduced())return;
+  const spin=disc.getAnimations().find(a=>a.animationName==='spin');
+  if(!spin)return;
+  const start=spin.playbackRate;
+  const target=table.classList.contains('paused') ? 0 : table.classList.contains('braking') ? .08 : 1;
+  const began=performance.now();
+  function step(now){
+   if(!disc.isConnected||!dialog.open)return;
+   const fraction=clamp((now-began)/380,0,1);
+   spin.updatePlaybackRate(start+(target-start)*(1-Math.pow(1-fraction,3)));
+   if(fraction<1)speedFrame=requestAnimationFrame(step);
+  }
+  speedFrame=requestAnimationFrame(step);
+ }
+ function brake(){
+  if(table.classList.contains('braking'))return;
+  table.classList.add('braking');
+  adjustSpeed();
+ }
+ function release(){
+  if(table.classList.contains('braking')){
+   table.classList.remove('braking');
+   adjustSpeed();
+  }
+ }
+ disc.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  disc.setPointerCapture(event.pointerId);
+  brake();
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])disc.addEventListener(name,release);
  disc.addEventListener('keydown',event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();brake();}});disc.addEventListener('keyup',release);disc.addEventListener('blur',release);
- arm.setAttribute('role','slider');arm.tabIndex=0;arm.setAttribute('aria-label',labels.arm);arm.setAttribute('aria-valuemin','0');arm.setAttribute('aria-valuemax','35');arm.setAttribute('aria-valuenow','25');
- let drag=null;function angle(value){const v=clamp(value,0,35);arm.style.transform=`rotate(${v}deg)`;arm.style.animation='none';arm.setAttribute('aria-valuenow',String(Math.round(v)));const paused=v<8||reduced();table.classList.toggle('paused',paused);const button=dialog.querySelector('[data-action="rotation"]');button.textContent=paused?labels.spin:labels.pause;button.setAttribute('aria-pressed',String(!paused));}
- arm.addEventListener('pointerdown',event=>{drag={x:event.clientX,angle:Number(arm.getAttribute('aria-valuenow'))};arm.dataset.dragging='';arm.setPointerCapture(event.pointerId);event.preventDefault();});arm.addEventListener('pointermove',event=>{if(drag)angle(drag.angle+(drag.x-event.clientX)/3);});for(const name of ['pointerup','pointercancel','lostpointercapture'])arm.addEventListener(name,event=>{if(name!=='lostpointercapture'||event.target===arm){drag=null;delete arm.dataset.dragging;}});
- arm.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();angle(event.key==='Home'?0:event.key==='End'?35:Number(arm.getAttribute('aria-valuenow'))+(['ArrowLeft','ArrowDown'].includes(event.key)?-3:3));}});
- return ()=>{table.classList.remove('braking');};
+ // The smaller playing surface starts closer to the spindle.
+ const [outer,initial,inner]=disc.dataset.size==='7'?[33,36,41]:[17,25,35];
+ arm.setAttribute('role','slider');
+ arm.tabIndex=0;
+ arm.setAttribute('aria-label',labels.arm);
+ arm.setAttribute('aria-valuemin','0');
+ arm.setAttribute('aria-valuemax',String(inner));
+ arm.setAttribute('aria-valuenow',String(initial));
+ arm.style.transform=`rotate(${initial}deg)`;
+ let drag=null;
+ function angle(value){
+  const v=clamp(value,0,inner);
+  arm.style.transform=`rotate(${v}deg)`;
+  arm.setAttribute('aria-valuenow',String(Math.round(v)));
+  setPaused(v<outer||reduced());
+ }
+ const bearing=(event,pivot)=>Math.atan2(pivot.x-event.clientX,event.clientY-pivot.y)*180/Math.PI;
+ arm.addEventListener('pointerdown',event=>{
+  if(event.button!==0||drag)return;
+  // The bearing in the deck render is 386 mm from the left and 86 mm down.
+  const rect=table.getBoundingClientRect();
+  const pivot={x:rect.left+rect.width*386/460,y:rect.top+rect.height*86/360};
+  // Catch the arm wherever it is in its return arc, even during a side change.
+  const matrix=new DOMMatrix(getComputedStyle(arm).transform);
+  const current=Math.atan2(matrix.b,matrix.a)*180/Math.PI;
+  drag={id:event.pointerId,pivot,offset:current-bearing(event,pivot)};
+  arm.dataset.dragging='';
+  angle(current);
+  arm.setPointerCapture(event.pointerId);
+  event.preventDefault();
+ });
+ arm.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId)return;
+  const delta=drag.offset+bearing(event,drag.pivot);
+  angle(delta>180?delta-360:delta < -180?delta+360:delta);
+ });
+ arm.addEventListener('lostpointercapture',event=>{
+  if(drag?.id!==event.pointerId)return;
+  drag=null;
+  delete arm.dataset.dragging;
+  if(Number(arm.getAttribute('aria-valuenow'))<outer)angle(0);
+ });
+ arm.addEventListener('keydown',event=>{
+  const current=Number(arm.getAttribute('aria-valuenow'));
+  const keys={ArrowLeft:current-3,ArrowDown:current-3,ArrowRight:current+3,ArrowUp:current+3,Home:0,End:inner};
+  if(Object.hasOwn(keys,event.key)){
+   event.preventDefault();
+   angle(keys[event.key]);
+  }
+ });
 }

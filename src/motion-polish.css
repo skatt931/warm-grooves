@@ -7,9 +7,7 @@ body::after,.record-stage::before {animation:none;transition:none}
 }
 @keyframes quiet-appear {from {opacity:0} to {opacity:1}}
 
-/* The arm returns to rest for a flip; direct manipulation never trails a pointer. */
-.turntable .tonearm {animation:none;transition:transform .16s var(--ease)}
-.turntable .tonearm[data-dragging] {transition:none}
+
 
 /* A virtual or hardware keyboard keeps the same visible focus treatment. */
 html[data-input=pointer] :is(a,button,summary,[tabindex]):not(input,textarea,select):focus-visible {outline:none!important}

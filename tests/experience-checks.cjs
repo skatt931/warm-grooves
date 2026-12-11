@@ -70,5 +70,23 @@ async page => {
  assert(errors.length===0,'Runtime errors: '+errors.join(';'));
  await page.keyboard.press('Escape');await page.emulateMedia({reducedMotion:'no-preference'});
  await page.locator('.front-sleeve').click();await page.keyboard.press('Escape');await page.goto('http://127.0.0.1:5173/#record-12112689');await page.locator('#detail-title').waitFor();await page.locator('.transfer-layer').waitFor({state:'detached'});assert(await page.locator('#detail-dialog').isVisible(),'Interrupted close preserves new release');assert(await page.locator('#detail-title').textContent()==='Yeni Bir Gün','New release after interrupted transition');await page.keyboard.press('Escape');await page.locator('#detail-dialog').waitFor({state:'hidden'});
+ // The deck accepts both 12-inch LPs and 7-inch singles, with separate
+ // rotational speeds and cue positions. The button on the deck coasts to a stop.
+ for(const [id,diameter,seconds,cue] of [[773190,300,1.8,25],[6473649,178,4/3,36]]){
+  await page.goto('http://127.0.0.1:5173/#record-'+id);
+  await page.locator('.playing-disc').waitFor();
+  const geometry=await page.locator('.turntable').evaluate(deck=>{
+   const vinyl=deck.querySelector('.playing-disc');
+   return [vinyl.offsetWidth/deck.offsetWidth,parseFloat(getComputedStyle(vinyl).animationDuration)];
+  });
+  assert(Math.abs(geometry[0]-diameter/460)<.01,'Platter scale for '+id);
+  assert(Math.abs(geometry[1]-seconds)<.001,'Rotation period for '+id);
+  assert(Number(await arm.getAttribute('aria-valuenow'))===cue,'Cue position for '+id);
+  for(const rate of [0,1]){
+   await page.locator('.motor').click();
+   await page.waitForFunction(rate=>document.querySelector('.playing-disc').getAnimations().some(a=>a.animationName==='spin'&&a.playbackRate===rate),rate);
+   assert(await page.locator('[data-action=rotation]').getAttribute('aria-pressed')===String(!!rate),'Motor sync');
+  }
+ }
  console.log('PASS: drag/inertia, adaptive light, forward/reverse transfer, sides/tracks, tonearm, braking, contact sheet, reduced motion and mobile.');
 }

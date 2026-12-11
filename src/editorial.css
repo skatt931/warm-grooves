@@ -12,19 +12,19 @@
  margin:1.2rem 0 1.65rem;padding:0 .15rem .6rem 0;
  border-bottom:1px solid color-mix(in srgb,var(--line),transparent 25%);
 }
-#detail-dialog .printed-history summary {
+#detail-dialog :is(.printed-history,.story-note,.edition-facts) summary {
  position:relative;display:flex;align-items:center;min-height:44px;
  font:inherit;font-weight:650;font-size:1.08rem;line-height:1.4;padding-right:2.1rem;
  list-style:none;cursor:pointer;
 }
-#detail-dialog .printed-history summary::-webkit-details-marker {display:none}
-#detail-dialog .printed-history summary::after {
+#detail-dialog :is(.printed-history,.story-note,.edition-facts) summary::-webkit-details-marker {display:none}
+#detail-dialog :is(.printed-history,.story-note,.edition-facts) summary::after {
  content:'';position:absolute;right:.4rem;top:50%;width:.5rem;height:.5rem;
  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
  color:var(--rust);transform:translateY(-65%) rotate(-45deg);
  transition:transform .19s var(--ease);
 }
-#detail-dialog .printed-history[open]:not([data-disclosure-closing]) summary::after {
+#detail-dialog :is(.printed-history,.story-note,.edition-facts)[open]:not([data-disclosure-closing]) summary::after {
  transform:translateY(-75%) rotate(45deg);
 }
 #detail-dialog .printed-history[data-folding] {overflow:clip}

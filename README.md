@@ -1,6 +1,6 @@
 # Vinyl collection
 
-A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline photo previews. The collection opens on a featured pressing with an interactive sleeve, a position dial and a strip of album covers. The turntable and reading view use a darker palette.
+A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline photo previews. The collection opens on a featured pressing with an interactive sleeve, a position dial and a strip of album covers. The collection, curated shelves and release reader share the original charcoal and copper palette.
 
 ## Run locally
 
@@ -40,7 +40,17 @@ When the exact pressing has readable print, a labelled excerpt or faithful summa
 
 The release’s reading order is **Story → Photos → Tracks**. The explicit **Back to the collection** button returns to the top without dropping filters or the selected editorial shelf. Escape and browser Back retain their contextual dismissal and history behavior.
 
-The turntable is a visual interaction, not an audio player. Some booklets include a clearly labelled, optional source or listening link; nothing autoplays or embeds an external player.
+The walnut deck and pivoting S-shaped tonearm are separate 3D renders. Press the start/stop button, drag the arm, hold the vinyl to slow it down, or flip the record. Playback is visual only. Some booklets include a labelled, optional source or listening link. Nothing autoplays or embeds an external player.
+
+### Editing the turntable
+
+The site uses two pre-rendered WebP layers. Blender is optional and only needed to change the 3D model or lighting. Run the following from the repository root with Blender 4.3 to render both transparent layers into `output/turntable/`.
+
+```sh
+blender --background --factory-startup --python scripts/render_turntable.py
+```
+
+Export the PNGs as `src/deck.webp` and `src/arm.webp` with transparency and the original canvas sizes. Keep the arm pivot at (386, 86) mm on the 460 × 360 mm deck, or update the placement in `src/hardware-polish.css` and the drag coordinates in `src/experience.js` together.
 
 ## Validation
 
@@ -76,7 +86,7 @@ npm run catalogue
 
 Optional maintenance scripts `scripts/upgrade_covers.py` and `scripts/prepare_galleries.py` fetch images from Discogs. They require network access and respect a delay between API requests. They are not needed to build or run the delivered site.
 
-Release information and images come from the supplied catalogue and Discogs contributors. Artwork rights remain with their respective owners. Manrope and Source Serif 4 are bundled locally under the SIL Open Font License (`public/fonts/OFL.txt` and `public/fonts/source-serif-OFL.txt`).
+Release information and images come from the supplied catalogue and Discogs contributors. Artwork rights remain with their respective owners. Manrope is bundled locally under the SIL Open Font License (`public/fonts/OFL.txt`).
 
 ### Artist archives
 

@@ -15,7 +15,7 @@ import './navigation.css';
 import './release-polish.css';
 import './hardware-polish.css';
 import './motion-polish.css';
-import {brandMarkup,collectionHome} from './brand.js';
+import {brandMarkup,collectionHome,grooveMark} from './brand.js';
 import {moods} from './moods.js';
 import {defaultOrder, filterRecords, nextIndex, escapeHtml as e, safeUrl, markdown} from './catalogue.js';
 import {labelPhoto} from './pressing.js';
@@ -73,8 +73,11 @@ function labelStyle(record, side=0){
  const photo=labelPhoto(record,galleries[record.id],side);
  return `url('${asset(photo)}')`;
 }
+function isSingle(record){
+ return record.format.includes('7"');
+}
 function disk(r,cls=''){
- return `<div class="vinyl ${cls}" aria-hidden="true">
+ return `<div class="vinyl ${cls}" data-size="${isSingle(r)?7:12}" aria-hidden="true">
    <div class="vinyl-label" style="background-image:${labelStyle(r)}"><span></span></div>
  </div>`;
 }
@@ -233,6 +236,7 @@ function updateStack(area,direction){
  coverButton.dataset.record=String(r.id);
  coverButton.setAttribute('aria-label',t('view')+': '+r.title);
  area.querySelector('.explore').dataset.record=String(r.id);
+ area.querySelector('.vinyl').dataset.size=isSingle(r)?7:12;
  area.querySelector('.vinyl-label').style.backgroundImage=labelStyle(r);
  area.querySelector('.record-number').firstChild.nodeValue=pad(index+1);
  const dial=area.querySelector('.gauge');
@@ -247,7 +251,7 @@ function updateStack(area,direction){
  year.textContent=r.original.match(/\d{4}/g)?.at(-1)||r.date;
  genre.textContent=filters.genre==='all'?r.genres[0]:filters.genre;
  if(filters.mood!=='all')genre.textContent=moodName(r.mood);
- format.textContent=r.format.includes('7"')?'7″':'LP';
+ format.textContent=isSingle(r)?'7″':'LP';
  speed.textContent=r.format.includes('45 RPM')?'45 RPM':'33⅓ RPM';
  const row=area.querySelector('.crate-row');
  const last=row.querySelector('[aria-current]');
@@ -396,7 +400,6 @@ function bind(){
  if(action==='collection-home')closeDialogs(true,true);
  if(action==='close')closeDialogs();
  if(action==='motion'){motion=motion==='on'?'off':'on';save('vinyl-motion',motion);document.documentElement.dataset.motion=motion;event.target.closest('button').textContent=`${t('motion')}: ${motion==='on'?t('on'):t('off')}`;}
- if(action==='rotation'){const turntable=document.querySelector('.turntable');const paused=turntable.classList.toggle('paused');event.target.closest('button').textContent=paused?t('spin'):t('pause');event.target.closest('button').setAttribute('aria-pressed',String(!paused));}
  if(action==='install')install();
  };
  bindFilters();
@@ -426,13 +429,15 @@ function setFiltersOpen(open){
  document.querySelector('.search-toggle').setAttribute('aria-expanded',String(open));
 }
 function bindFilters(){document.querySelector('#search').oninput=event=>{filters.query=event.target.value;index=0;renderRecord();};for(const name of ['genre','mood','format','sort'])document.querySelector(`#${name}`).onchange=event=>{filters[name]=event.target.value;if(name==='sort'&&filters.sort==='mood')view='grid';index=0;renderRecord();};}
-function recordHookMarkup(record){
- const hook=editorialFor(record,lang)?.hook;
- if(hook)return `<p class="record-hook">${e(hook)}</p>`;
- const first=(summary(record)||'').split(/\n\s*\n/)[0].replace(/\*\*/g,'').trim();
+function releaseIntro(record){
+ const notes=summary(record).trim();
+ const first=notes.split(/\n\s*\n/)[0].replace(/\*\*/g,'').trim();
  const sentence=first.match(/^.{25,155}?[.?!](?=\s|$)/u)?.[0]||first;
  const short=sentence.length>155?sentence.slice(0,151).replace(/\s+\S*$/u,'')+'…':sentence;
- return short?`<p class="record-hook">${e(short)}</p>`:'';
+ const hook=editorialFor(record,lang)?.hook||short;
+ // Keep the text intact when the introduction is an excerpt or a separate note.
+ const remainder=hook&&notes.startsWith(hook)?notes.slice(hook.length).trim():notes;
+ return {intro:hook&&remainder?`<p class="record-hook">${e(hook)}</p>`:'',body:markdown(remainder||notes)};
 }
 function releaseSources(record){
  const entries=[[record.url,t('discogs')],...(record.sources||[]).filter(url=>!genericMediaSearch(url)).flatMap(url=>{
@@ -460,6 +465,23 @@ function bookletImage(record,printed){
  const image=`<img src="${e(src)}" alt="${e(visual.alt||visual.title||visual.scan)}" loading="lazy" decoding="async" width="${Number(photo.width)||600}" height="${Number(photo.height)||600}">`;
  return inspect(thumb?`<picture><source media="(max-width:760px)" srcset="${e(thumb)}">${image}</picture>`:image);
 }
+function deckMarkup(record,still){
+ const rpm=record.format.includes('45 RPM')?45:33;
+ return `<div class="turntable ${still?'paused':''}" data-rpm="${rpm}">
+   ${disk(record,'playing-disc')}
+   <div class="tonearm"></div>
+   <span class="power-light"></span>
+   <span class="speed">${rpm===45?'45':'33⅓'}</span>
+   <span class="motor" aria-hidden="true" ${still?'hidden':''}></span>
+  </div>
+  <div class="deck-console">
+   <div class="unpacking-sleeve">${cover(record,'',false)}</div>
+   <div class="turntable-controls">
+    <button data-action="rotation" aria-pressed="${!still}" ${still?'disabled':''}>${still?t('spin'):t('pause')}</button>
+   </div>
+   <span class="deck-caption">${t('visual')}</span>
+  </div>`;
+}
 function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.find(r=>r.id===id);if(!r)return;dialogSequence++;selected=r;lightAlbum(r.cover);closing=false;returnRect=origin?.getBoundingClientRect();priorFocus=trigger||document.activeElement;
  if(origin?.closest('.front-sleeve')){
   const stage=origin.closest('.main-record');
@@ -469,13 +491,14 @@ function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.
    size:stage.offsetWidth
   };
  }
+ const {intro,body}=releaseIntro(r);
  const dialog=document.querySelector('#detail-dialog');const still=reduced();const fact=(label,value)=>`<div><dt>${t(label)}</dt><dd>${e(value||t('unknown'))}</dd></div>`;
- dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t('back')}</button><span class="eyebrow">№ ${String(r.number).padStart(2,'0')} / ${records.length}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${recordHookMarkup(r)}</header><div class="detail-layout"><div class="detail-visual"><div data-rpm="${r.format.includes('45 RPM')?45:33}" class="turntable ${still?'paused':''}"><div class="platter"></div>${disk(r,'playing-disc')}<div class="tonearm"><span></span></div><span class="turntable-brand">WARM GROOVES <small>DIRECT DRIVE / STEREO</small></span><span class="power-light"></span><span class="speed">${r.format.includes('45 RPM')?'45':'33⅓'}</span></div><div class="unpacking-sleeve">${cover(r,'',false)}</div><div class="turntable-controls"><button class="text-button" data-action="rotation" aria-pressed="${!still}" ${still?'disabled':''}>${still?t('spin'):t('pause')}</button><span>${t('visual')}</span></div><section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${markdown(summary(r))}</div>${storyNotes(r)}<h3 class="track-heading">${t('tracks')}<span>${r.tracks.length}</span></h3><ol class="tracklist">${r.tracks.map(track=>`<li><span class="track-position">${e(track.position)}</span><span>${e(track.title)}</span><span class="duration">${e(track.duration)}</span></li>`).join('')}</ol><details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
+ dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t('back')}</button><span class="eyebrow">№ ${String(r.number).padStart(2,'0')} / ${records.length}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${intro}</header><div class="detail-layout"><div class="detail-visual">${deckMarkup(r,still)}<section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${body}</div>${storyNotes(r)}<h3 class="track-heading">${t('tracks')}<span>${r.tracks.length}</span></h3><ol class="tracklist">${r.tracks.map(track=>`<li><span class="track-position">${e(track.position)}</span><span>${e(track.title)}</span><span class="duration">${e(track.duration)}</span></li>`).join('')}</ol><details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
  delete dialog.dataset.closeTarget;dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;renderGallery();wireTurntable(dialog,{flip:t('flip'),side:t('side'),all:t('allTracks'),hold:t('hold'),arm:t('arm'),label:side=>labelStyle(r,side),spin:t('spin'),pause:t('pause')});arrangeInserts(dialog,lang);const printed=printedSleeveFor(r,lang,galleries[String(r.id)]);
  const historySection=dialog.querySelector('#album-history');
  const historyHeading=historySection.querySelector(':scope > h3');
  historyHeading.insertAdjacentHTML('afterend',printedHistoryMarkup(printed,lang));
- historySection.querySelector('.summary').insertAdjacentHTML('beforebegin',`<h4 class="history-context">${lang==='uk'?'Контекст від фонотеки':'Editorial context'}</h4>`);
+ if(printed)historySection.querySelector('.summary').insertAdjacentHTML('beforebegin',`<h4 class="history-context">${lang==='uk'?'Контекст від фонотеки':'Editorial context'}</h4>`);
  historySection.insertAdjacentHTML('beforeend',bookletMarkup(r,lang,bookletImage(r,printed),printed));
  if(isVisibleRect(returnRect))transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));else softReveal(dialog);if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash,historyDocument},'',`#record-${r.id}`);
 }
@@ -586,7 +609,7 @@ function closeDialogs(animate=true,toTop=false){
  dialogSequence++;dismissAnimation?.cancel();dismissAnimation=null;aboutExit?.cancel();aboutExit=null;
  detail?._transferCancel?.();dismiss();closing=false;
 }
-function openAbout(){priorFocus=document.activeElement;const d=document.querySelector('#about-dialog');d.innerHTML=`<button class="icon-button about-close" data-action="close" aria-label="${t('close')}">${icon('close')}</button><span class="about-disc">${icon('disc')}</span><p class="eyebrow">${t('tag')}</p><h2 id="about-title">${t('aboutTitle').replace('\n','<br>')}</h2><p>${t('aboutText')}</p><p>${t('aboutMore').replace('{count}',records.length)}</p><em>${t('aboutEnd')}</em>`;document.body.classList.add('modal-open');d.showModal();}
+function openAbout(){priorFocus=document.activeElement;const d=document.querySelector('#about-dialog');d.innerHTML=`<button class="icon-button about-close" data-action="close" aria-label="${t('close')}">${icon('close')}</button><span class="about-disc"><svg viewBox="0 0 32 32" aria-hidden="true">${grooveMark}</svg></span><p class="eyebrow">${t('tag')}</p><h2 id="about-title">${t('aboutTitle').replace('\n','<br>')}</h2><p>${t('aboutText')}</p><p>${t('aboutMore').replace('{count}',records.length)}</p><em>${t('aboutEnd')}</em>`;document.body.classList.add('modal-open');d.showModal();}
 function focusCrateFallback(){
  const shelf=document.querySelector('#cinema-title'), cover=document.querySelector('.front-sleeve'), grid=document.querySelector('.grid-heading');
  (location.hash==='#from-my-shelf'&&shelf?shelf:cover||grid||shelf)?.focus({preventScroll:true});
