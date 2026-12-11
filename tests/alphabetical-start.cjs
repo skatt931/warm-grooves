@@ -8,10 +8,11 @@ async page=>{
  await page.goto(base);
  await opener.waitFor();
  const first=await current();
- assert(await page.locator('.record-title p').textContent()==='Віктор Морозов','First listed artist starts the catalogue');
+ assert(first==='3925223','The featured pressing opens the catalogue');
+ assert(await page.locator('.crate-row [aria-current] img').getAttribute('src')===await opener.locator('img').getAttribute('src'),'Crate highlights the featured record');
  for(let i=0;i<2;i++){
   await page.reload();await opener.waitFor();
-  assert(await current()===first,'Reload starts at the same first artist');
+  assert(await current()===first,'Reload starts at the same featured pressing');
  }
  const route=()=>page.locator('.arrows [data-action=next]').evaluate(button=>{
   const selected=()=>document.querySelector('.front-sleeve').dataset.record;
@@ -20,17 +21,19 @@ async page=>{
   for(let i=0;i<n;i++){ids.push(selected());button.click();}
   return ids;
  });
+ const featuredPosition=await page.locator('.crate-row [aria-current]').evaluate(el=>Number(el.dataset.index));
  const stack=await route();
  assert(new Set(stack).size===68&&await current()===first,'All 68 in sequence and wraps to the first');
  await page.locator('[data-action=grid]').click();
+ assert(await page.locator('.grid-record strong').first().textContent()==='Віктор Морозов','Grid starts at the first artist');
  const grid=await page.locator('.grid-record').evaluateAll(cards=>cards.map(c=>c.dataset.record));
- assert(JSON.stringify(grid)===JSON.stringify(stack),'Grid matches the complete crate ordering');
+ assert(JSON.stringify([...grid.slice(featuredPosition),...grid.slice(0,featuredPosition)])===JSON.stringify(stack),'Grid matches the complete crate ordering');
  await page.locator('.search-toggle').click();
  assert(await page.locator('#sort').inputValue()==='artist','Filters reflect the default sort');
  await page.locator('#sort').selectOption('collection');
- assert(await page.locator('.grid-record').first().getAttribute('data-record')!==first,'Original order remains available');
+ assert(await page.locator('.grid-record').first().getAttribute('data-record')!==grid[0],'Original order remains available');
  await page.locator('#sort').selectOption('artist');
- assert(await page.locator('.grid-record').first().getAttribute('data-record')===first,'Can return to alphabetical');
+ assert(await page.locator('.grid-record').first().getAttribute('data-record')===grid[0],'Can return to alphabetical');
  await page.goto(base+'#record-12112689');
  await page.locator('#detail-dialog[open]').waitFor();
  assert(await page.locator('#detail-title').textContent()==='Yeni Bir Gün','Direct links are unaffected');

@@ -13,5 +13,5 @@ export function brandMarkup(href,lang){
  const label=lang==='uk'?'До колекції':'Home';
  return `<a class="brand brand-home" data-home href="${e(collectionHome(href))}" aria-label="Warm Grooves · ${e(label)}">
  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">${grooveMark}</svg>
- <span aria-hidden="true" class="brand-wordmark">Warm<span>Grooves</span></span></a>`;
+ <span aria-hidden="true" class="brand-wordmark">Warm <span>Grooves</span></span></a>`;
 }

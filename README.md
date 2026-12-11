@@ -1,6 +1,6 @@
 # Vinyl collection
 
-A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline photo previews. The landing page focuses on the animated record stack, with a charcoal, copper and ivory palette.
+A local, mobile-first vinyl catalogue with 68 editions, bilingual listening notes and offline photo previews. The collection opens on a featured pressing with an interactive sleeve, a position dial and a strip of album covers. The turntable and reading view use a darker palette.
 
 ## Run locally
 
@@ -27,11 +27,11 @@ The development server intentionally does not register a service worker. Use the
 ## Controls
 
 - Normal vertical scrolling remains page scrolling. Swipe/scroll horizontally over the crate, use the arrows while focused in the crate, or use the previous/next buttons to change records.
-- Click or tap the sleeve itself to open a release. It is also a keyboard-operable button.
-- **All records** opens the grid of matching records. Both views default to alphabetical artist and album order; the shuffle button picks a different record.
+- Click or tap the sleeve or exposed disc to open a release. Select a thumbnail to change the featured pressing or drag the position dial to move through the collection. The sleeve, dial and thumbnail strip support keyboard navigation.
+- **All records** opens the grid of matching records. Both views use alphabetical artist and album order. The crate starts at Pink Floyd’s *The Dark Side Of The Moon*, and the grid starts at the first artist. Shuffle picks a different record.
 - **Filters** in the header (or `/`) opens search, genre, format and sorting controls.
 - **By mood** opens the nine mood groups without automatically opening the filter panel. These are exclusive browsing categories. Three optional editorial routes under **From my shelf** can overlap and have shareable URLs, e.g. `/?shelf=last-tram#from-my-shelf`.
-- Change between Ukrainian and English using the header controls. The choice is remembered.
+- The first visit uses Ukrainian for a Ukrainian browser locale and English otherwise. The header language switch remembers your choice.
 - The pressing gallery and artist archive are separate. The photo viewer keeps navigation visible; pinch to magnify, then drag to pan. A horizontal swipe at fit moves between photos. With keyboard focus in the viewer, +/− zoom and 0 fits the image; Escape closes and returns to the opener. A larger original is offered when a trusted direct asset exists.
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
@@ -76,7 +76,7 @@ npm run catalogue
 
 Optional maintenance scripts `scripts/upgrade_covers.py` and `scripts/prepare_galleries.py` fetch images from Discogs. They require network access and respect a delay between API requests. They are not needed to build or run the delivered site.
 
-Release information and images come from the supplied catalogue and Discogs contributors. Artwork rights remain with their respective owners. Manrope is bundled locally under the SIL Open Font License (`public/fonts/OFL.txt`).
+Release information and images come from the supplied catalogue and Discogs contributors. Artwork rights remain with their respective owners. Manrope and Source Serif 4 are bundled locally under the SIL Open Font License (`public/fonts/OFL.txt` and `public/fonts/source-serif-OFL.txt`).
 
 ### Artist archives
 
@@ -88,9 +88,9 @@ The reviewed sources are preserved in `scripts/archive-sources.json`. Run `pytho
 
 ### Physical interactions
 
-- Drag a sleeve horizontally to reveal its neighbours. Longer, faster flicks carry farther through the crate; horizontal wheel and crate-focused arrow navigation still work.
+- Drag the featured sleeve horizontally to change records. The strip below the stage scrolls by touch, mouse drag or trackpad. Longer, faster flicks carry farther through the crate; horizontal wheel and crate-focused arrow navigation still work.
 - Album artwork supplies the ambient light color. The light stays still between actions instead of running a background animation.
-- As each sleeve settles in the crate, its disc slides out independently. Opening a release then carries the sleeve and disc from the crate to the turntable when the source is visible.
+- As each sleeve settles in the crate, its disc slides out independently. Label photos use reviewed gallery positions from `src/pressing.js`, with cover art as a fallback. Opening a release then carries the sleeve and disc from the crate to the turntable when the source is visible.
 - Drag the tonearm left to lower it or right to park it. With keyboard focus, use the arrow keys, Home (park), and End (lower).
 - Hold the vinyl with a pointer or hold Space/Enter while it is focused to slow its rotation; release to restore its speed.
 - “Flip record” turns to the next documented side and shows its tracks. “All tracks” restores the complete tracklist.

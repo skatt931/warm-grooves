@@ -5,8 +5,8 @@ async page=>{
  await page.setViewportSize({width:1600,height:1200});
  await page.goto('http://127.0.0.1:5173/');
  await page.locator('.front-sleeve').waitFor();
- const desktop=await page.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();const record=box('.main-record'),caption=box('.record-caption');return {recordBottom:record.bottom,captionTop:caption.top};});
- assert(desktop.recordBottom<=desktop.captionTop,'Desktop sleeve overlaps caption');
+ const desktop=await page.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();const record=box('.main-record');return {recordLeft:record.left,captionRight:box('.record-title h2').right};});
+ assert(desktop.recordLeft>=desktop.captionRight,'Desktop sleeve overlaps caption');
  await page.setViewportSize({width:390,height:844});
  await page.goto('http://127.0.0.1:5173/#record-12112689');
  await page.locator('#detail-dialog[open]').waitFor();

@@ -1,11 +1,3 @@
-/* Keep the record in its own stage on laptop screens; captions never sit under a sleeve. */
-@media (min-width:761px){
-  .record-stage{overflow:clip}
-  .record-caption{position:relative;z-index:4;background:linear-gradient(180deg,#1b1f19 0%,#1b1f19ed 86%,transparent);box-shadow:0 -16px 24px #1b1f1988}
-  .record-stage .main-record{max-width:min(460px,45svh);max-height:min(460px,45svh)}
-  .record-stage .back-sleeve{max-width:min(435px,43svh);max-height:min(435px,43svh)}
-}
-
 /* The minimal viewer preserves its existing album-coloured atmosphere. */
 #photo-dialog{perspective:1200px}
 .full-photo{touch-action:none;display:grid;place-items:center}
@@ -35,28 +27,4 @@
   padding-bottom: .6rem;
   border-bottom: 1px solid var(--line);
   font-size: .82rem;
-}
-
-.header .search-toggle {
-  width: auto;
-  gap: .45rem;
-  padding-inline: .65rem .15rem;
-  font-size: .75rem;
-  color: #e7dbc8;
-}
-
-.mood-toggle {
-  min-height: 44px;
-  padding: 0 .55rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: .75rem;
-  white-space: nowrap;
-}
-
-.mood-toggle:hover,
-.mood-toggle:focus-visible {
-  color: var(--rust);
 }

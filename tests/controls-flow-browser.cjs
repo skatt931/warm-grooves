@@ -26,12 +26,19 @@ async sharedPage=>{
  assert(await action('next','.arrows').evaluate(el=>document.activeElement===el),'Next maintains focus');
  await action('prev','.arrows').click();
  assert(await current()===first,'Previous returns to same album');
- await page.locator('.back-one').focus();
+ await page.locator('.crate-row [aria-current] + button').focus();
  await page.keyboard.press('Enter');await waitRecord(first);
- await page.locator('.back-two').focus();
+ await page.locator('.crate-row button:has(+ [aria-current])').focus();
  await page.keyboard.press('Enter');
- assert(await current()===first,'Background sleeve keyboard controls move both ways');
- await action('random').click();await waitRecord(first);
+ assert(await current()===first,'Crate thumbnail keyboard controls move both ways');
+ const dial=page.locator('.gauge');
+ await dial.focus();
+ await page.keyboard.press('End');
+ assert(await dial.inputValue()==='68'&&await page.locator('.crate-row [aria-current]').getAttribute('data-index')==='67','Position dial can reach the last sleeve');
+ await page.keyboard.press('Home');
+ assert(await dial.inputValue()==='1'&&await page.locator('.crate-row [aria-current]').getAttribute('data-index')==='0','Dial, stage and crate stay aligned');
+ const previous=await current();
+ await action('random').click();await waitRecord(previous);
  await action('grid').click();
  const grid=page.locator('.grid-record'), n=await grid.count();
  assert(n>30,'Grid shows full catalogue');
@@ -103,6 +110,6 @@ async sharedPage=>{
  await pause.click();
  assert(await turntable.evaluate(el=>!el.classList.contains('paused'))&&await pause.getAttribute('aria-pressed')==='true','Resume restarts turntable rotation');
  assert(errors.length===0,'No page errors: '+errors.join('; '));
- console.log('PASS: player arrows, background sleeves, shuffle, grid, search, format, genre, sort, mood, resets, About, locales, disabled transfer, rotation, and motion persistence.');
+ console.log('PASS: player arrows, crate thumbnails, shuffle, grid, search, format, genre, sort, mood, resets, About, locales, disabled transfer, rotation, and motion persistence.');
  }finally{if(context)await context.close();else await page.close();}
 }

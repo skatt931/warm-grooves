@@ -1,13 +1,6 @@
-.view-tools [data-action="grid"] {
- width:auto; min-width:44px; min-height:44px; display:inline-flex; gap:.3rem;
- padding-inline:.25rem; font-size:.75rem; white-space:nowrap; color:var(--ink);
-}
-.view-tools [data-action="grid"] svg { width:.85rem; height:.85rem; }
-.view-tools [data-action="grid"]:hover,.mood-toggle[aria-pressed="true"] { color:var(--rust); }
 .active-filters {display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;margin:0 0 1.15rem;color:var(--muted);font-size:.85rem}
 .active-filters p {margin:0;overflow-wrap:anywhere}
 .active-filters button {flex:none}
-.grid-heading:focus-visible {outline:1px solid var(--rust);outline-offset:.25rem}
 .detail-intro {
  max-width:1100px;margin:0 auto;width:100%;padding:clamp(1.3rem,4vw,2.7rem) clamp(1.5rem,5vw,3rem) .1rem;
 }

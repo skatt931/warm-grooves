@@ -39,19 +39,18 @@ async page=>{
  await page.locator('.departing-record').waitFor({state:'detached'});
  const cdp=await page.context().newCDPSession(page);
  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
- const tap=await stage.evaluate(stage=>{
-  const rear=stage.querySelector('.back-one'),rect=rear.getBoundingClientRect();
-  for(let y=Math.max(0,rect.top+2);y<Math.min(innerHeight,rect.bottom-2);y+=5)
-   for(let x=Math.min(innerWidth-2,rect.right-2);x>Math.max(0,rect.left+2);x-=5)
-    if(document.elementFromPoint(x,y)?.closest('.back-sleeve')===rear)return {x,y};
+ const nextCover=page.locator('.crate-row [aria-current] + button');
+ await nextCover.scrollIntoViewIfNeeded();
+ const tap=await nextCover.evaluate(button=>{
+  const box=button.getBoundingClientRect();
+  return {x:box.x+box.width/2,y:box.y+box.height/2};
  });
- assert(tap,'Find a visible edge of the rear sleeve');
  const active=await page.locator('.record-number').evaluate(el=>Number(el.firstChild.nodeValue));
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[tap]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  await page.waitForFunction(({active,count})=>Number(document.querySelector('.record-number').firstChild.nodeValue)===active%count+1,{active,count:burst.count});
  await page.waitForTimeout(100);
- assert(await page.locator('.record-number').evaluate(el=>Number(el.firstChild.nodeValue))===active%burst.count+1,'A real rear-sleeve touch advances exactly once');
+ assert(await page.locator('.record-number').evaluate(el=>Number(el.firstChild.nodeValue))===active%burst.count+1,'A real thumbnail touch advances exactly once');
  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.locator('.arrows [data-action="next"]').click();

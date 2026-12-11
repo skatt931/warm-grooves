@@ -10,7 +10,7 @@ async page=>{
    const lum=rgb=>{const [r,g,b]=rgb.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b;};
    const contrast=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05);};
    return {
-    readerFont:style('.cinema-shelf h2').fontFamily, baseFont:style('body').fontFamily,
+    readerFont:style('.cinema-shelf h2').fontFamily, titleFont:style('.record-title h2').fontFamily,
     shelfBg:style('.cinema-shelf').backgroundColor, shelfImage:style('.cinema-shelf').backgroundImage,
     cardBg:style('.cinema-card').backgroundColor, cardBorder:style('.cinema-card').borderTopWidth,
     moodBorder:style('.mood-toggle').borderTopWidth, moodHeight:document.querySelector('.mood-toggle').getBoundingClientRect().height,
@@ -19,7 +19,7 @@ async page=>{
     overflow:document.documentElement.scrollWidth>innerWidth
    };
   });
-  assert(actual.readerFont===actual.baseFont,'Use the same typeface');
+  assert(actual.readerFont===actual.titleFont,'Use the same typeface');
   assert(actual.shelfBg==='rgba(0, 0, 0, 0)'&&actual.shelfImage==='none','The shelf shares the site background');
   assert(actual.cardBg==='rgba(0, 0, 0, 0)'&&actual.cardBorder==='0px','No boxed cards');
   assert(actual.contr.every(n=>n>=4.5),'Text contrast on warm dark surface: '+actual.contr.map(n=>n.toFixed(2)));

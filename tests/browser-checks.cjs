@@ -2,6 +2,7 @@ async (page) => {
  const assert=(condition,message)=>{if(!condition)throw new Error(message);};
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:5173/');
+ await page.locator('[data-lang="uk"]').click();
  await page.locator('.record-title h2').waitFor();
  await page.getByRole('button',{name:'За настроєм',exact:true}).waitFor();
  assert((await page.getByRole('button',{name:'Пошук і фільтри',exact:true}).innerText()).includes('Фільтри'),'Filters have a visible label');

@@ -16,7 +16,9 @@ async page => {
  assert(await detail.locator('#detail-title').innerText()==='I Robot','Shelf opens I Robot');
  const booklet=detail.locator('#album-booklet');
  await booklet.locator('summary').click();
- assert(await booklet.getByRole('heading').count()===3,'Booklet has a visual, studio and listening section');
+ assert(await detail.locator('#album-history .story-note[data-section="making"]').count()===1,'Studio notes live in Story');
+ assert(await booklet.locator('.printed-cover h3').isVisible(),'Booklet identifies the printed scan');
+ assert(await booklet.locator('.editorial-cue').isVisible(),'Booklet includes a listening cue');
  await booklet.locator('img').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('#album-booklet img')?.naturalWidth>0);
  const photo=detail.locator('.gallery-image');

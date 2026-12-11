@@ -67,7 +67,7 @@ export function wireCrate(stage,onAdvance){
   clearFrame();
   record.style.translate='';record.style.rotate='';
   record.style.setProperty('--bend','0deg');
-  stage.style.setProperty('--dig','0');stage.classList.remove('dragging');
+  stage.classList.remove('dragging');
  };
  const draw=()=>{
   frame=0;
@@ -78,7 +78,7 @@ export function wireCrate(stage,onAdvance){
    record.style.translate=`${dx*.85}px ${Math.abs(dx)*-.08}px`;
    record.style.rotate=`${clamp(dx/23,-14,14)}deg`;
    record.style.setProperty('--bend',`${clamp(-dx/18,-12,12)}deg`);
-   stage.style.setProperty('--dig',String(clamp(Math.abs(dx)/160,0,1)));
+
   }else if(pointerType==='mouse'){
    const rect=stage.getBoundingClientRect();
    if(!rect.width||!rect.height)return;
@@ -89,8 +89,7 @@ export function wireCrate(stage,onAdvance){
  stage.addEventListener('pointerdown',event=>{
   if(event.button!==0||drag||event.isPrimary===false)return;
   suppressUntil=0;
-  const rear=event.pointerType==='touch'?event.target?.closest('.back-sleeve[data-action]'):null;
-  drag={x:event.clientX,y:event.clientY,lastX:event.clientX,time:performance.now(),velocity:0,id:event.pointerId,moved:false,rear};
+  drag={x:event.clientX,y:event.clientY,lastX:event.clientX,time:performance.now(),velocity:0,id:event.pointerId,moved:false};
  });
  stage.addEventListener('pointermove',event=>{
   if(event.isPrimary===false||drag&&event.pointerId!==drag.id)return;
@@ -120,14 +119,6 @@ export function wireCrate(stage,onAdvance){
   const current=drag,dx=event.clientX-current.x;
   drag=null;
   if(current.moved)suppressUntil=performance.now()+500;
-  if(!cancel&&!current.moved&&current.rear&&Math.hypot(dx,event.clientY-current.y)<=8&&event.target?.closest('.back-sleeve[data-action]')===current.rear){
-   // The layered cover can move under a touch; its generated click may go to the
-   // stage instead of the actual button. Handle this confirmed tap once here.
-   const action=current.rear.dataset.action;
-   suppressUntil=performance.now()+500;
-   try{onAdvance(action==='prev'?-1:1);}finally{reset();}
-   return;
-  }
   if(!cancel&&current.moved&&(Math.abs(dx)>45||Math.abs(current.velocity)>.55)){
    const steps=Math.abs(current.velocity)>1.8?Math.min(3,1+Math.floor(Math.abs(dx)/220)):1;
    // Preserve the last drag transform until the departing sleeve is sampled.
@@ -161,11 +152,7 @@ export function departingSleeve(stage,direction){
  const x=parseFloat(translate)||0;
  const y=parseFloat(translate.split(' ')[1])||0;
  const disc=record.querySelector(':scope > .vinyl');
- const originalFace=original.getBoundingClientRect(),discFace=disc?.getBoundingClientRect();
- const minX=Math.min(originalFace.left,discFace?.left??Infinity);
- const maxX=Math.max(originalFace.right,discFace?.right??-Infinity);
- const room=direction>0?minX-4:innerWidth-maxX-4;
- const distance=clamp(room,0,96);
+ const distance=Math.min(145,width*.43);
  const image=document.createElement('div');
  image.className='departing-record';image.inert=true;image.setAttribute('aria-hidden','true');
  if(disc){
@@ -179,17 +166,18 @@ export function departingSleeve(stage,direction){
  sleeve.append(art);image.append(sleeve);
  Object.assign(image.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px',transform,rotate});
  stage.append(image);
- // The whole outgoing record stays on the same vertical line. Keep its travel
- // within the real viewport where possible, not the inner gutter.
  const endX=x+(direction>0?-distance:distance);
  const at=fraction=>`${x+(endX-x)*fraction}px ${y}px`;
  const animation=image.animate([
-  {opacity:1,translate:at(0),zIndex:5,offset:0},
-  {opacity:1,translate:at(.73),zIndex:5,offset:.39},
-  // Tuck the opaque sleeve behind the incoming record before fading its edge.
-  {opacity:1,translate:at(.73),zIndex:-1,offset:.391},
-  {opacity:0,translate:at(1),zIndex:-1,offset:1}
- ],{id:'crate-exit',duration:270,easing:'cubic-bezier(.25,.65,.25,1)'});
+  {opacity:1,translate:at(0),scale:'1'},
+  {opacity:1,translate:at(.42),scale:'.98',offset:.27},
+  {opacity:0,translate:at(1),scale:'.85'}
+ ],{id:'crate-exit',duration:350,easing:'cubic-bezier(.28,.2,.17,1)'});
+ // Slide the disc back into its sleeve as the old jacket leaves the foreground.
+ image.querySelector('.vinyl')?.animate([
+  {transform:getComputedStyle(disc).transform},
+  {transform:'translateX(6%)'}
+ ],{duration:320,easing:'cubic-bezier(.25,.65,.25,1)',fill:'forwards'});
  let timer;
  const overlay={dispose(){
   clearTimeout(timer);
@@ -202,7 +190,14 @@ export function departingSleeve(stage,direction){
 export async function transferRecord(dialog,source,targetSleeve,targetDisc,reverse=false){
  if(reduced()||!source||source.width<1||!targetSleeve||!targetDisc)return;
  const owner=Symbol('transfer');dialog._transferOwner=owner;
- const sleeveRect=targetSleeve.getBoundingClientRect(),discRect=targetDisc.getBoundingClientRect();
+ // A rotated square's bounding box grows as it turns. Anchor its actual size
+ // on the projected centre to avoid a scale jump when the real deck takes over.
+ const square=(bounds,size)=>({
+  width:size,height:size,
+  left:bounds.left+(bounds.width-size)/2,top:bounds.top+(bounds.height-size)/2
+ });
+ const sleeveRect=square(targetSleeve.getBoundingClientRect(),targetSleeve.offsetWidth);
+ const discRect=square(targetDisc.getBoundingClientRect(),targetDisc.offsetWidth);
  const image=targetSleeve.querySelector('img');if(!image||!sleeveRect.width||!sleeveRect.height||!discRect.width||!discRect.height)return;
  const layer=document.createElement('div');layer.className='transfer-layer';layer.setAttribute('aria-hidden','true');layer.inert=true;
  const sleeve=document.createElement('img');sleeve.src=image.src;sleeve.className='transfer-sleeve';
@@ -217,10 +212,24 @@ export async function transferRecord(dialog,source,targetSleeve,targetDisc,rever
  const frame=(base,rect,degrees,scale=1)=>({
   transform:`translate(${rect.left-base.left+(rect.width-base.width)/2}px,${rect.top-base.top+(rect.height-base.height)/2}px) rotate(${degrees}deg) scale(${rect.width/base.width*scale},${rect.height/base.height*scale})`
  });
- const lifted={width:source.width,height:source.height,left:source.left+source.width*.55,top:source.top-25};
- const sleeveFrames=[{...frame(sleeveRect,source,-7),offset:0},{...frame(sleeveRect,source,-3),offset:.35},{...frame(sleeveRect,sleeveRect,0),offset:1}];
- const discFrames=[{...frame(discRect,source,0,.95),offset:0},{...frame(discRect,lifted,25,.95),offset:.38},{...frame(discRect,discRect,80),offset:1}];
- const duration=690,options={duration,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.3,.05,.22,1)',fill:'both'};
+ const jacket=source.size?square(source,source.size):source;
+ const vinyl=source.disc?square(source.disc,source.size*.96):square(source,source.width*.92);
+ const lift=(from,to,amount)=>({
+  width:(from.width+to.width)/2,height:(from.height+to.height)/2,
+  left:(from.left+to.left)/2+amount,top:(from.top+to.top)/2-Math.min(55,innerHeight*.05)
+ });
+ const sleeveFrames=[
+  {...frame(sleeveRect,jacket,source.size?-5:0),offset:0},
+  {...frame(sleeveRect,lift(jacket,sleeveRect,-jacket.width*.12),-11),offset:.42},
+  {...frame(sleeveRect,sleeveRect,-13),offset:1}
+ ];
+ const discFrames=[
+  {...frame(discRect,vinyl,source.size?-5:0),offset:0},
+  {...frame(discRect,lift(vinyl,discRect,jacket.width*.15),-18,1.04),offset:.44},
+  {...frame(discRect,discRect,0),offset:1}
+ ];
+ const duration=reverse?560:850;
+ const options={duration,direction:reverse?'reverse':'normal',easing:'cubic-bezier(.32,.08,.19,1)',fill:'both'};
  const animations=[];
  let timer=0,settle;
  const limit=new Promise(resolve=>{
@@ -246,11 +255,43 @@ export function wireTurntable(dialog,labels){
  let sideIndex=0;
  const controls=document.createElement('div');controls.className='side-controls';controls.innerHTML=`<button class="flip-record" type="button">${labels.flip}</button><span class="side-indicator" aria-live="polite"></span><button class="all-tracks" type="button">${labels.all}</button>`;dialog.querySelector('.turntable-controls').after(controls);
  const indicator=controls.querySelector('.side-indicator');
- function showSide(){controls.querySelector('.all-tracks').setAttribute('aria-pressed','false');const side=sides[sideIndex]||'A';table.dataset.side=side;indicator.textContent=`${labels.side} ${side}`;disc.dataset.side=side;rows.forEach(row=>{row.hidden=(row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0]||side)!==side;});}
- controls.querySelector('.flip-record').disabled=sides.length<2;
- controls.querySelector('.flip-record').onclick=async()=>{const button=controls.querySelector('.flip-record');button.disabled=true;const wasPaused=table.classList.contains('paused');table.classList.add('paused','flipping');
-  if(!reduced())await disc.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) translateY(-25px) rotateY(90deg)'},{transform:'perspective(700px) rotateY(180deg)'}],{duration:540,easing:'cubic-bezier(.36,.04,.24,1)'}).finished.catch(()=>{});
-  sideIndex=(sideIndex+1)%sides.length;showSide();table.classList.remove('flipping');if(!wasPaused)table.classList.remove('paused');button.disabled=false;
+ function showSide(){
+  controls.querySelector('.all-tracks').setAttribute('aria-pressed','false');
+  const side=sides[sideIndex]||'A';
+  table.dataset.side=side;
+  indicator.textContent=`${labels.side} ${side}`;
+  disc.dataset.side=side;
+  disc.querySelector('.vinyl-label').style.backgroundImage=labels.label(sideIndex);
+  rows.forEach(row=>{row.hidden=(row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0]||side)!==side;});
+ }
+ const flip=controls.querySelector('.flip-record');
+ flip.disabled=sides.length<2;
+ flip.onclick=async()=>{
+  flip.disabled=true;
+  const animate=!reduced();
+  table.classList.add('flipping');
+  const flat='perspective(850px) rotateY(0deg)';
+  const edge=angle=>`perspective(850px) translateY(-9%) scale(1.05) rotateY(${angle}deg)`;
+  try{
+   if(animate){
+    await disc.animate([{transform:flat},{transform:edge(90)}],{
+     delay:180,duration:290,easing:'ease-in'
+    }).finished;
+   }
+   // Swap labels while the disc is edge-on and the tonearm is parked.
+   sideIndex=(sideIndex+1)%sides.length;
+   showSide();
+   if(animate){
+    await disc.animate([{transform:edge(-90)},{transform:flat}],{
+     duration:330,easing:'cubic-bezier(.15,.55,.3,1)'
+    }).finished;
+   }
+  }catch(error){
+   if(error.name!=='AbortError')throw error;
+  }finally{
+   table.classList.remove('flipping');
+   flip.disabled=false;
+  }
  };
  const showAll=()=>{rows.forEach(row=>row.hidden=false);controls.querySelector('.all-tracks').setAttribute('aria-pressed','true');};
  controls.querySelector('.all-tracks').onclick=showAll;showSide();showAll();
