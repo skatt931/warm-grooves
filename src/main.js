@@ -1,6 +1,6 @@
 import {curatedShelfMarkup,shelfIdFromUrl,syncCuratedShelf,handleCuratedShelfClick} from './curated-shelf.js';
 import {horizontalWheelDirection,crateKeyDirection,recordIdFromHash} from './navigation.js';
-import {bookletMarkup,bookletFor,printedSleeveFor,printedHistoryMarkup,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
+import {bookletMarkup,bookletFor,printedSleeveFor,printedHistoryMarkup,readingHead,printedHistoryBody,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
 import './editorial.css';
 import {reduced,lightAlbum,wireCrate,departingSleeve,transferRecord,wireTurntable} from './experience.js';
 import './style.css';
@@ -22,11 +22,14 @@ import {labelPhoto} from './pressing.js';
 import './collection.css';
 import {trackMarkup,wireLyrics} from './lyrics.js';
 import './folds.css';
+import {laterKey,laterWords,savedRecords,laterMarkup} from './listen-later.js';
+import './listen-later.css';
 const words = {
  en:{crate:'Record crate',shelf:'From my shelf',hold:'Hold to slow the record',arm:'Tonearm position',archive:'Artist archive',archiveDate:'Photo date',archiveUnknown:'Date not documented',photographs:'Photography',photoHint:'The sleeve, the artists, the era',photo:'Photograph',previousPhoto:'Previous photograph',nextPhoto:'Next photograph',enlarge:'View full size',photoCredit:'Release photographs · Discogs contributors',ukNotes:'Original Ukrainian collection notes',brand:'Warm grooves',tag:'A PERSONAL VINYL COLLECTION',collection:'Collection',about:'A little about it',title:'Some things',italic:'sound better',last:'on vinyl.',intro:'A sleeve to hold. A needle to drop.\nA little time to get lost in the music.',browse:'TAKE YOUR TIME. FIND YOUR RECORD.',records:'records',years:'years of music',countries:'countries',featured:'ON THE SLEEVE',hint:'Scroll or swipe to dig through',search:'Search & filter',filters:'Filters',placeholder:'Artist, album, label…',allGenres:'All genres',allMoods:'All mood stations',moodSort:'By mood',allFormats:'All formats',lp:'Albums / LPs',single:'7-inch singles',order:'Collection order',artist:'Artist A–Z / А–Я',year:'Original year · newest',reset:'Clear filters',empty:'No records in this crate.',emptyText:'Try a different artist or give your filters a fresh start.',back:'Back to the collection',original:'ORIGINAL MATERIAL',pressing:'YOUR PRESSING',country:'COUNTRY / MARKET',label:'LABEL & CATALOGUE',format:'FORMAT',condition:'MEDIA / SLEEVE',rating:'MY RATING',story:'Behind the record',tracks:'Tracks & lyrics',sources:'Sources & artwork',discogs:'View this pressing on Discogs',gallery:'Explore the sleeve & labels',notes:'Collection notes',pause:'Pause rotation',spin:'Spin the record',close:'Close',prev:'Previous record',next:'Next record',random:'Surprise me',footer:'Collected with care. Played with love.',made:'ANALOG SOUL. DIGITAL HOME.',install:'Install collection',offline:'Offline · catalogue and photo previews',ready:'Available offline',aboutTitle:'A small collection.\nA whole world of sound.',aboutText:'This is Ihor’s personal record shelf: Ukrainian releases, progressive rock, jazz, old favourites and unexpected finds. Every pressing has its own place, and every sleeve has a story.',aboutMore:'{count} releases, documented in a personal Discogs catalogue. Pressing dates are kept separate from the original recording dates. Artwork and release details belong to their respective artists, labels and contributors. Listening notes are available in Ukrainian and English.',aboutEnd:'Pick a record. Give it a little time.',results:'matching records',grid:'All records',view:'Explore record',unrated:'Not rated',unknown:'Not documented',motion:'Motion',on:'On',off:'Off'},
  uk:{crate:'Скринька платівок',shelf:'З моєї полиці',hold:'Утримуйте, щоб сповільнити платівку',arm:'Положення тонарма',archive:'Архів виконавця',archiveDate:'Дата фото',archiveUnknown:'Дату не зазначено',photographs:'Фотографії',photoHint:'Конверт, виконавці та епоха',photo:'Фотографія',previousPhoto:'Попереднє фото',nextPhoto:'Наступне фото',enlarge:'На весь екран',photoCredit:'Фотографії видання · спільнота Discogs',ukNotes:'Оригінальні нотатки українською',brand:'Теплий звук',tag:'ОСОБИСТА ВІНІЛОВА КОЛЕКЦІЯ',collection:'Колекція',about:'Трохи про неї',title:'Деякі речі',italic:'краще звучать',last:'на вінілі.',intro:'Взяти конверт. Опустити голку.\nНа мить загубитися в музиці.',browse:'НЕ ПОСПІШАЙТЕ. ЗНАЙДІТЬ СВОЮ ПЛАТІВКУ.',records:'платівок',years:'років музики',countries:'країн',featured:'НА КОНВЕРТІ',hint:'Гортайте коліщатком або свайпом',search:'Пошук і фільтри',filters:'Фільтри',placeholder:'Виконавець, альбом, лейбл…',allGenres:'Усі жанри',allMoods:'Усі станції настрою',moodSort:'За настроєм',allFormats:'Усі формати',lp:'Альбоми / LP',single:'7-дюймові сингли',order:'Порядок колекції',artist:'Виконавець А–Я / A–Z',year:'Рік оригіналу · новіші',reset:'Скинути фільтри',empty:'У цьому ящику поки порожньо.',emptyText:'Спробуйте іншого виконавця або скиньте фільтри.',back:'Назад до колекції',original:'ОРИГІНАЛЬНИЙ МАТЕРІАЛ',pressing:'ВАШЕ ВИДАННЯ',country:'КРАЇНА / РИНОК',label:'ЛЕЙБЛ І КАТАЛОЖНИЙ НОМЕР',format:'ФОРМАТ',condition:'ПЛАТІВКА / КОНВЕРТ',rating:'МОЯ ОЦІНКА',story:'Історія платівки',tracks:'Треки й тексти',sources:'Джерела й оформлення',discogs:'Це видання на Discogs',gallery:'Конверт, розворот та етикетки',notes:'Нотатки колекції',pause:'Зупинити обертання',spin:'Обертати платівку',close:'Закрити',prev:'Попередня платівка',next:'Наступна платівка',random:'Здивуйте мене',footer:'Зібрано дбайливо. Зіграно з любов’ю.',made:'АНАЛОГОВА ДУША. ЦИФРОВИЙ ДІМ.',install:'Встановити колекцію',offline:'Офлайн · каталог і мініатюри',ready:'Доступно офлайн',aboutTitle:'Маленька колекція.\nЦілий світ звуку.',aboutText:'Це особиста полиця Ігоря: українські релізи, прогресивний рок, джаз, давні улюбленці й несподівані знахідки. Кожне видання має своє місце, а кожен конверт — свою історію.',aboutMore:'{count} релізів із особистого каталогу Discogs. Дати конкретного видання відокремлено від дат оригінального матеріалу. Обкладинки й дані належать відповідним виконавцям, лейблам та авторам. Нотатки для прослуховування доступні українською та англійською.',aboutEnd:'Оберіть платівку. Приділіть їй трохи часу.',results:'платівок знайдено',grid:'Усі платівки',view:'Відкрити платівку',unrated:'Без оцінки',unknown:'Не зазначено',motion:'Анімація',on:'Увімк.',off:'Вимк.'}
 };
 const icons={
+ bookmark:'<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/>',
  forward:'<path d="M3 12h18m-7-7 7 7-7 7"/>',
  outward:'<path d="M5 19 19 5M6 5h13v13"/>',
  crate:'<path d="M4 5v14m4-14v14m4-14v14m4-14 4 14"/>',
@@ -42,7 +45,7 @@ const ownsRecordEntry=()=>history.state?.wgRecord&&history.state.historyDocument
 let galleries={},archives={},unmountGallery=null;
 const initialFilters=()=>({query:'',genre:'all',mood:'all',format:'all',sort:defaultOrder});
 let records=[], filtered=[], index=0, view='stack', filters=initialFilters(), searchOpen=false, selected=null, installEvent=null, priorFocus=null;
-const t=key=>words[lang][key]||key;
+const t=key=>words[lang][key]||laterWords[lang][key]||key;
 const asset=path=>{if(!path)return path; if(/^https?:/.test(path))return path; return `${import.meta.env.BASE_URL}${String(path).replace(/^\/+/, '')}`;};
 const fetchCatalogue=name=>fetch(asset(__CATALOGUE_ASSETS__[name]));
 const app=document.querySelector('#app');
@@ -84,6 +87,67 @@ function disk(r,cls=''){
  </div>`;
 }
 function cinemaShelfMarkup(){return curatedShelfMarkup(records,lang,shelfIdFromUrl(),cover);}
+let later=[],laterOpen=false,persistent=true;
+function bookmark(r){
+ const active=later.includes(r);
+ const label=e(t(active?'remove':'add')+' · '+r.title);
+ return `<button data-save="${r.id}" aria-pressed="${active}" title="${label}" aria-label="${label}">${icon('bookmark')}</button>`;
+}
+function syncLater(){
+ const toggle=app.querySelector('.later-toggle');
+ toggle.setAttribute('aria-expanded',String(laterOpen));
+ toggle.setAttribute('aria-label',t('later')+' · '+later.length);
+ toggle.querySelector('small').textContent=later.length||'';
+ for(const button of app.querySelectorAll('[data-save]')){
+  const record=records.find(r=>r.id===Number(button.dataset.save));
+  const active=later.includes(record);
+  button.setAttribute('aria-pressed',String(active));
+  button.title=t(active?'remove':'add')+' · '+record.title;
+  button.setAttribute('aria-label',button.title);
+ }
+ const panel=app.querySelector('#later');
+ if(laterOpen)panel.innerHTML=laterMarkup(later,{t,icon,cover,persistent});
+}
+function showLater(open,focus=true){
+ laterOpen=open;
+ const panel=app.querySelector('#later');
+ panel.hidden=!open;
+ app.querySelector('#record-area').hidden=open;
+ app.querySelector('#filter-panel').hidden=open||!searchOpen;
+ app.querySelector('.search-toggle').setAttribute('aria-expanded',String(!open&&searchOpen));
+ const byMood=view==='grid'&&filters.sort==='mood';
+ app.querySelector('.mood-toggle').setAttribute('aria-pressed',String(!open&&byMood));
+ app.querySelector('.collection-tab').setAttribute('aria-pressed',String(!open&&!byMood));
+ syncLater();
+ if(!open)centerCrate();
+ if(!focus)return;
+ app.querySelector(open?'#later-title':'.later-toggle').focus({preventScroll:true});
+ softReveal(open?panel:app.querySelector('#record-area'));
+}
+function changeLater(id,action){
+ const position=later.findIndex(r=>r.id===id);
+ if(position===-1){
+  if(action!=='toggle')return;
+  later.push(records.find(r=>r.id===id));
+ }else if(action==='toggle'||action==='remove')later.splice(position,1);
+ else{
+  const target=position+(action==='up'?-1:1);
+  if(!later[target])return;
+  [later[position],later[target]]=[later[target],later[position]];
+ }
+ try{localStorage.setItem(laterKey,JSON.stringify(later.map(r=>r.id)));persistent=true;}
+ catch{persistent=false;}
+ syncLater();
+ if(action==='toggle')return;
+ const row=action==='remove'?later[Math.min(position,later.length-1)]?.id:id;
+ const entry=app.querySelector(`[data-entry="${row}"]`);
+ (entry?.querySelector(`[data-order="${action}"]:enabled`)||entry?.querySelector('.later-record')||app.querySelector('#later-title')).focus();
+}
+window.addEventListener('storage',event=>{
+ if(!records.length||(event.key!==laterKey&&event.key!==null))return;
+ later=savedRecords(event.newValue,records);
+ syncLater();
+});
 function render(){
  document.documentElement.lang=lang; document.documentElement.dataset.motion=motion;
  document.title=`${t('brand')} · ${lang==='uk'?'Вінілова колекція':'Vinyl collection'}`;
@@ -96,6 +160,7 @@ function render(){
    <a href="#from-my-shelf">${t('shelf')}</a>
   </nav>
   <div class="header-tools">
+   <button class="later-toggle" data-action="later" aria-controls="later" title="${t('later')}">${icon('bookmark')}<span>${t('later')}</span><small></small></button>
    <button class="icon-button search-toggle" data-action="search" aria-label="${t('search')}" aria-expanded="${searchOpen}" aria-controls="filter-panel">${icon('search')}<span aria-hidden="true">${t('filters')}</span></button>
    <button class="lang ${lang==='en'?'active':''}" data-lang="en" aria-pressed="${lang==='en'}">ENG</button><span>/</span>
    <button class="lang ${lang==='uk'?'active':''}" data-lang="uk" aria-pressed="${lang==='uk'}">УКР</button>
@@ -105,11 +170,12 @@ function render(){
   <div class="collection-player">
    <div id="filter-panel" ${searchOpen?'':'hidden'}>${filterMarkup()}</div>
    <div id="record-area"></div>
+   <section id="later" hidden aria-labelledby="later-title"></section>
   </div>
  </main></div>
  ${cinemaShelfMarkup()}
  <footer><button class="footer-about" data-action="about">${t('about')}</button><button class="motion-toggle" data-action="motion">${t('motion')}: ${motion==='on'?t('on'):t('off')}</button><button id="install" data-action="install" ${installEvent?'':'hidden'}>${t('install')}</button><span id="connection" class="connection" role="status">${navigator.onLine?'':t('offline')}</span></footer><dialog id="detail-dialog" aria-labelledby="detail-title"></dialog><dialog id="about-dialog" aria-labelledby="about-title"></dialog><dialog id="photo-dialog" aria-label="${t('photographs')}"></dialog>`;
- bind(); renderRecord();
+ bind(); renderRecord(); showLater(laterOpen,false);
 }
 function filterMarkup(){
  const genres=[...new Set(records.flatMap(r=>r.genres))].sort();
@@ -127,7 +193,7 @@ function filterMarkup(){
   </div>`;
 }
 function recordGrid(items){
- const grid=group=>`<div class="record-grid">${group.map(r=>`<button class="grid-record" data-record="${r.id}">${cover(r)}<strong>${e(r.artist)}</strong><span>${e(r.title)}</span></button>`).join('')}</div>`;
+ const grid=group=>`<div class="record-grid">${group.map(r=>`<div class="grid-item"><button class="grid-record" data-record="${r.id}">${cover(r)}<strong>${e(r.artist)}</strong><span>${e(r.title)}</span></button>${bookmark(r)}</div>`).join('')}</div>`;
  if(filters.sort!=='mood')return grid(items);
  const groups=new Map();
  for(const record of items){
@@ -212,7 +278,7 @@ function renderRecord(direction=0,{reveal=false}={}){
     <p></p><h2></h2>
     <div class="record-tags"><span></span><i></i><span></span><i></i><span></span><i></i><span class="player-speed"></span></div>
    </div>
-   <div class="record-actions"><button class="explore">${t('view')} ${icon('outward')}</button>${shuffle}</div>
+   <div class="record-actions"><button class="explore">${t('view')} ${icon('outward')}</button>${bookmark(record)}${shuffle}</div>
    <div class="arrows">
     ${arrow('prev')}${arrow('next')}
     <div class="record-number">${pad(index+1)}<span> / ${pad(filtered.length)}</span></div>
@@ -233,6 +299,12 @@ function updateStack(area,direction){
  const r=filtered[index];
  const coverButton=area.querySelector('.front-sleeve');
  const image=coverButton.querySelector('img');
+ const saveButton=area.querySelector('[data-save]');
+ if(Number(saveButton.dataset.save)!==r.id){
+  const focused=document.activeElement===saveButton;
+  saveButton.outerHTML=bookmark(r);
+  if(focused)area.querySelector('[data-save]').focus({preventScroll:true});
+ }
  image.src=asset(r.cover);
  image.alt=r.artist+' — '+r.title;
  coverButton.dataset.record=String(r.id);
@@ -343,12 +415,16 @@ function bind(){
   event.preventDefault();
   const url=collectionHome(location.href),current=filtered[index]?.id;
   if(url!==location.pathname+location.search+location.hash)history.pushState(null,'',url);
-  filters=initialFilters();view='stack';searchOpen=false;
+  filters=initialFilters();view='stack';searchOpen=false;laterOpen=false;
   index=Math.max(0,filterRecords(records,filters).findIndex(r=>r.id===current));
   render();window.scrollTo({top:0,behavior:'instant'});
   if(event.detail===0)document.querySelector('[data-home]')?.focus({preventScroll:true});
   return;
  }const langButton=event.target.closest('[data-lang]');if(langButton){lang=langButton.dataset.lang;save('vinyl-language',lang);render();return;}
+ const saveButton=event.target.closest('[data-save]');
+ if(saveButton){changeLater(Number(saveButton.dataset.save),'toggle');return;}
+ const order=event.target.closest('[data-order]');
+ if(order){changeLater(Number(order.closest('[data-entry]').dataset.entry),order.dataset.order);return;}
  const bookletPhoto=event.target.closest('[data-booklet-photo]');if(bookletPhoto){unmountGallery?.openPressing(Number(bookletPhoto.dataset.bookletPhoto),bookletPhoto,event.detail>0);return;}
  const item=event.target.closest('.main-record > .vinyl')?app.querySelector('.front-sleeve'):event.target.closest('[data-record]');
  if(item){
@@ -356,6 +432,16 @@ function bind(){
   return;
  }
  const action=event.target.closest('[data-action]')?.dataset.action;
+ if(action==='later'){showLater(!laterOpen);return;}
+ if(action==='pick-later'){
+  const pick=later[Math.floor(Math.random()*later.length)];
+  openRecord(pick.id,true,null,event.target.closest('button'));
+  return;
+ }
+ if(laterOpen&&['collection','mood','search'].includes(action)){
+  showLater(false,false);
+  if(action==='search')searchOpen=false;
+ }
  if(action==='collection'||(action==='stack'&&filters.sort==='mood')){
   const current=filtered[index]?.id;
   if(filters.sort==='mood')filters.sort=defaultOrder;
@@ -399,7 +485,7 @@ function bind(){
  }
  if(action==='reset'){filters=initialFilters();index=0;document.querySelector('#filter-panel').innerHTML=filterMarkup();bindFilters();renderRecord();document.querySelector(searchOpen?'#search':'.grid-heading,.front-sleeve')?.focus({preventScroll:true});}
  if(action==='about')openAbout();
- if(action==='collection-home')closeDialogs(true,true);
+ if(action==='collection-home')closeDialogs(true,!laterOpen);
  if(action==='close')closeDialogs();
  if(action==='motion'){motion=motion==='on'?'off':'on';save('vinyl-motion',motion);document.documentElement.dataset.motion=motion;event.target.closest('button').textContent=`${t('motion')}: ${motion==='on'?t('on'):t('off')}`;}
  if(action==='install')install();
@@ -489,25 +575,43 @@ function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.
  }
  const {intro,body}=releaseIntro(r);
  const dialog=document.querySelector('#detail-dialog');const still=reduced();const fact=(label,value)=>`<div><dt>${t(label)}</dt><dd>${e(value||t('unknown'))}</dd></div>`;
- dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t('back')}</button><span class="eyebrow">№ ${String(r.number).padStart(2,'0')} / ${records.length}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${intro}</header><div class="detail-layout"><div class="detail-visual">${deckMarkup(r,still)}<section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${body}</div>${storyNotes(r)}${trackMarkup(r,lang,t('tracks'))}<details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
- delete dialog.dataset.closeTarget;dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;renderGallery();
+ dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t(laterOpen?'returnLater':'back')}</button><span class="eyebrow"><span>№ ${String(r.number).padStart(2,'0')} / ${records.length}</span>${bookmark(r)}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${intro}</header><div class="detail-layout"><div class="detail-visual">${deckMarkup(r,still)}<section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${body}</div>${storyNotes(r)}${trackMarkup(r,lang,t('tracks'))}<details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
+ delete dialog.dataset.closeTarget;dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;
  const turnTo=wireTurntable(dialog,{hold:t('hold'),arm:t('arm'),label:side=>labelStyle(r,side),spin:t('spin'),pause:t('pause')});
  arrangeInserts(dialog,lang,turnTo,wireLyrics(dialog,r,lang));
  const printed=printedSleeveFor(r,lang,galleries[String(r.id)]);
  const historySection=dialog.querySelector('#album-history');
- const historyHeading=historySection.querySelector(':scope > h3');
- historyHeading.insertAdjacentHTML('afterend',printedHistoryMarkup(printed,lang));
+ renderGallery(()=>{
+  const fold=historySection.querySelector('.printed-history');
+  if(fold)fold.open=true;
+  dialog.querySelector('[aria-controls="album-history"]').click();
+ },!!printed);
+ historySection.querySelector(':scope > h3').insertAdjacentHTML('afterend',printedHistoryMarkup(printed,lang));
+ const reader=historySection.querySelector(printed?'.printed-history-body':'.summary');
+ const collectionText=code=>readingHead(words[code].notes,code)+
+  (code===lang?body:markdown(code==='uk'?r.summaryUk:r.summaryEn));
+ if(!printed){
+  reader.lang=lang;
+  reader.innerHTML=collectionText(lang);
+ }
+ reader.onclick=event=>{
+  const code=event.target.closest('[data-read-lang]')?.dataset.readLang;
+  if(!code||reader.lang===code)return;
+  reader.lang=code;
+  reader.innerHTML=printed?printedHistoryBody(printedSleeveFor(r,code,galleries[String(r.id)]),code):collectionText(code);
+  reader.querySelector(`[data-read-lang="${code}"]`).focus({preventScroll:true});
+ };
  if(printed)historySection.querySelector('.summary').insertAdjacentHTML('beforebegin',`<h4 class="history-context">${lang==='uk'?'Контекст від фонотеки':'Editorial context'}</h4>`);
  historySection.insertAdjacentHTML('beforeend',bookletMarkup(r,lang,bookletImage(r,printed),printed));
  if(isVisibleRect(returnRect))transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));else softReveal(dialog);if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash,historyDocument},'',`#record-${r.id}`);
 }
-function renderGallery(){
+function renderGallery(readNotes,hasPrint){
  if(!selected)return;
  unmountGallery?.();
  const pressing=galleries[String(selected.id)]?.length?galleries[String(selected.id)]:[{src:selected.cover,number:1}];
  unmountGallery=mountGallery({
   content:document.querySelector('#gallery-content'),dialog:document.querySelector('#photo-dialog'),
-  record:selected,pressing,archive:archives[String(selected.id)]||[],lang,t,icon,asset
+  readNotes,hasPrint,record:selected,pressing,archive:archives[String(selected.id)]||[],lang,t,icon,asset
  });
 }
 let pendingCollectionTop=false;
@@ -610,6 +714,7 @@ function closeDialogs(animate=true,toTop=false){
 }
 function openAbout(){priorFocus=document.activeElement;const d=document.querySelector('#about-dialog');d.innerHTML=`<button class="icon-button about-close" data-action="close" aria-label="${t('close')}">${icon('close')}</button><span class="about-disc"><svg viewBox="0 0 32 32" aria-hidden="true">${grooveMark}</svg></span><p class="eyebrow">${t('tag')}</p><h2 id="about-title">${t('aboutTitle').replace('\n','<br>')}</h2><p>${t('aboutText')}</p><p>${t('aboutMore').replace('{count}',records.length)}</p><em>${t('aboutEnd')}</em>`;document.body.classList.add('modal-open');d.showModal();}
 function focusCrateFallback(){
+ if(laterOpen){app.querySelector('#later-title').focus({preventScroll:true});return;}
  const shelf=document.querySelector('#cinema-title'), cover=document.querySelector('.front-sleeve'), grid=document.querySelector('.grid-heading');
  (location.hash==='#from-my-shelf'&&shelf?shelf:cover||grid||shelf)?.focus({preventScroll:true});
 }
@@ -617,6 +722,11 @@ window.addEventListener('keydown',event=>{
  if(event.defaultPrevented||document.querySelector('dialog[open]'))return;
  const active=document.activeElement;
  if(active?.matches('input,select,textarea,[contenteditable="true"]'))return;
+ if(laterOpen){
+  if(event.key==='Escape'){showLater(false);return;}
+  if(event.key!=='/'||event.metaKey||event.ctrlKey||event.altKey)return;
+  showLater(false,false);
+ }
  if(event.key==='Escape'&&searchOpen){
   setFiltersOpen(false);
   app.querySelector('.search-toggle').focus();
@@ -670,6 +780,7 @@ if(restartingAtPlayer){
  }),{once:true});
 }
 async function init(){try{const response=await fetchCatalogue('collection.json');if(!response.ok)throw Error('Catalogue unavailable');records=await response.json();try{const galleryResponse=await fetchCatalogue('gallery.json');if(galleryResponse.ok)galleries=await galleryResponse.json();}catch{/* A record's local cover remains available. */}try{const archiveResponse=await fetchCatalogue('archive.json');if(archiveResponse.ok)archives=await archiveResponse.json();}catch{/* Archives are optional when metadata is unavailable. */}
+ later=savedRecords(read(laterKey,'[]'),records);
  // Feature a pressing on arrival while keeping the entire crate alphabetized.
  index=Math.max(0,filterRecords(records).findIndex(record=>record.id===3925223));
  render();const deep=recordIdFromHash(location.hash);if(deep)openRecord(deep,false);else if(location.hash===shelfAnchor)document.querySelector(shelfAnchor)?.scrollIntoView({block:'start',behavior:'instant'});

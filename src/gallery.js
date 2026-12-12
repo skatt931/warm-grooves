@@ -13,7 +13,7 @@ const ext=(url,text)=>{
 const dims=photo=>({width:Number(photo.width)||600,height:Number(photo.height)||600});
 const formatCount=(i,n)=>`${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
 
-export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon,asset}){
+export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon,asset,readNotes,hasPrint}){
  const copy=labels[lang]||labels.en;
  const photoCaption=photo=>(lang==='uk'?photo.captionUk:photo.captionEn)||photo.caption;
  const prague=record.id===13980605;
@@ -45,13 +45,14 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   const src=thumbPath(photo)||fallback;
   return `<img src="${e(src)}" data-fallback="${e(fallback)}" alt="" loading="${src===fallback?'lazy':'eager'}" decoding="async" width="160" height="160">`;
  };
+ const notesLink=readNotes?`<a href="#album-history" class="read-sleeve">${lang==='uk'?'Читати нотатки':hasPrint?'Read sleeve notes':'Read collection notes'}</a>`:'';
  const nav=(where)=>`<div class="gallery-navigation" data-photo-nav="${where}">
    <button type="button" class="round-button" data-action="photo-prev" aria-label="${e(t('previousPhoto'))}">${icon('left')}</button>
    <span data-photo-count aria-live="polite"></span>
    <button type="button" class="round-button" data-action="photo-next" aria-label="${e(t('nextPhoto'))}">${icon('right')}</button>
   </div>`;
  content.innerHTML=`<section class="pressing-gallery" aria-label="${e(copy.pressing)}">
-  <h4 class="gallery-set-label">${e(copy.pressing)}</h4>
+  <div class="pressing-heading"><h4 class="gallery-set-label">${e(copy.pressing)}</h4>${notesLink}</div>
   <button type="button" class="gallery-image" data-action="photo-full" aria-label="${e(t('enlarge'))}"><span class="photo-plane"><img alt="" decoding="async"></span><span>${e(t('enlarge'))}</span></button>
   ${nav('inline')}<div class="gallery-thumbnails" role="group" aria-label="${e(copy.pressing)}">
   ${pressing.map((photo,i)=>`<button type="button" data-photo="${i}" aria-label="${e(alt(photo,'pressing',i))}" aria-pressed="false">${thumb(photo)}</button>`).join('')}
@@ -60,6 +61,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
    <div class="archive-strip">${archive.map((photo,i)=>`<button type="button" data-archive="${i}" aria-label="${e(copy.openArchive)}: ${e(alt(photo,'archive',i))}">${thumb(photo)}<span>${e(alt(photo,'archive',i))}</span><small>${e(photo.date||t('archiveUnknown'))}</small></button>`).join('')}</div>
    ${museumLink?`<p class="archive-exhibit">${museumLink}</p>`:''}
   </section>`:''}`;
+ if(readNotes)content.querySelector('.read-sleeve').onclick=event=>{event.preventDefault();readNotes();};
  const openerButton=content.querySelector('.gallery-image');
  const inlineImg=openerButton.querySelector('img');
  const inlineCredit=content.querySelector('.pressing-gallery .photo-credit');
@@ -97,8 +99,20 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   pages.get(plane)?.stop();
   pages.delete(plane);
  }
+ const distance=plane=>Math.min(100,Math.max(51,plane.parentElement.clientWidth*.17));
+ function drag(image,x){
+  const plane=image.parentElement;
+  if(pages.has(plane)||reduced())return;
+  if(x){
+   const limit=distance(plane);
+   plane.style.transform=`translateX(${limit*Math.tanh(x/limit)}px)`;
+  }else if(plane.style.transform){
+   plane.animate([{transform:plane.style.transform},{transform:'none'}],{id:'photo-return-drag',duration:165,easing:'ease-out'});
+   plane.style.transform='';
+  }
+ }
  function pagePhoto(image,direction,render){
-  const plane=image.parentElement, viewport=plane.parentElement;
+  const plane=image.parentElement;
   const current=pages.get(plane);
   const oldPlane=usable(image)&&!plane.hasAttribute('data-awaiting-photo')&&
    (Number(getComputedStyle(plane).opacity)>.52||!current?.outgoing)?plane:current?.outgoing;
@@ -107,6 +121,8 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   const oldStyle=oldPlane?getComputedStyle(oldPlane):null;
   const departedFrom=oldStyle?{transform:oldStyle.transform,opacity:oldStyle.opacity}:null;
   stopPage(plane);
+  plane.style.transform='';
+  for(const effect of plane.getAnimations())if(effect.id==='photo-return-drag')effect.cancel();
   if(!direction||reduced()||typeof plane.animate!=='function'){render();return;}
   const outgoing=clone?document.createElement('div'):null;
   const effects=[];
@@ -119,15 +135,19 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
    image.removeEventListener('load',loaded);image.removeEventListener('error',failed);
   }};
   const finish=()=>{if(pages.get(plane)===state)stopPage(plane);};
-  const travel=Math.min(100,Math.max(51,viewport.clientWidth*.17));
-  const animate=(node,frames,duration,id)=>{
-   const effect=node.animate(frames,{id,duration,fill:'both',easing:'cubic-bezier(.22,.71,.24,1)'});
+  const travel=distance(plane);
+  let exit;
+  const animate=(node,frames,id)=>{
+   const effect=node.animate(frames,{id,duration:260,fill:'both',easing:'cubic-bezier(.27,.44,.49,.94)'});
    effects.push(effect);return effect;
   };
   if(outgoing){
    outgoing.className='photo-plane photo-outgoing';outgoing.setAttribute('aria-hidden','true');outgoing.inert=true;
    clone.removeAttribute('id');clone.alt='';outgoing.append(clone);plane.after(outgoing);
-   animate(outgoing,[departedFrom,{transform:`translateX(${-direction*travel}px)`,opacity:.38}],200,'photo-page-out');
+   // Hold the actual previous frame until the replacement has been decoded.
+   exit=animate(outgoing,[departedFrom,{offset:.86,opacity:Math.min(.4,Number(departedFrom.opacity))},
+    {transform:`translateX(${-direction*(travel+26)}px)`,opacity:0}],'photo-page-out');
+   exit.pause();exit.currentTime=0;
   }
   plane.setAttribute('data-awaiting-photo','');
   pages.set(plane,state);
@@ -136,18 +156,15 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
    revealed=true;
    if(reduced()){finish();return;}
    plane.removeAttribute('data-awaiting-photo');
-   if(outgoing){
-    // Continue the departing frame under the incoming image, not back to its starting point.
-    animate(outgoing,[{transform:getComputedStyle(outgoing).transform,opacity:getComputedStyle(outgoing).opacity},
-      {transform:`translateX(${-direction*(travel+26)}px)`,opacity:0}],215,'photo-page-exit');
-   }
-   const effect=animate(plane,[{transform:`translateX(${direction*travel}px)`,opacity:.32},{transform:'translateX(0)',opacity:1}],265,'photo-page-in');
+   const effect=animate(plane,[{transform:`translateX(${direction*travel}px)`,opacity:.24},{transform:'none',opacity:1}],'photo-page-in');
+   // Both planes share a single timeline, even after a slow load or a reversal.
+   if(exit)exit.startTime=effect.startTime=document.timeline.currentTime;
    effect.onfinish=finish;timer=setTimeout(finish,345);
   }
   function loaded(){
    if(ended||ready||!usable(image))return;
    ready=true;clearTimeout(loadTimeout);
-   const displayed=()=>{if(!ended&&!revealed){clearTimeout(readyDelay);readyDelay=setTimeout(reveal,35);}};
+   const displayed=()=>{clearTimeout(readyDelay);reveal();};
    // A decode failure or a suspended animation timeline must not hold the viewer.
    readyDelay=setTimeout(reveal,375);
    if(typeof image.decode==='function')image.decode().then(displayed,displayed);else displayed();
@@ -232,6 +249,11 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   if(changed||!inlineImg.getAttribute('src'))pagePhoto(inlineImg,direction,()=>setImage(inlineImg,photo,'pressing',i));
   inlineCredit.innerHTML=credits(photo,'pressing');
   updateNav(content.querySelector('[data-photo-nav="inline"]'),i,pressing.length);
+  const thumb=thumbButtons[i],strip=thumb.parentElement;
+  const left=thumb.getBoundingClientRect().left-strip.getBoundingClientRect().left;
+  if(changed&&(left<5||left+thumb.offsetWidth>strip.clientWidth-5)){
+   strip.scrollBy({left:left+(thumb.offsetWidth-strip.clientWidth)/2,behavior:reduced()?'instant':'smooth'});
+  }
   thumbButtons.forEach((b,j)=>{b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',String(i===j));});
  }
  function buildViewer(){
@@ -239,7 +261,8 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   dialog.setAttribute('aria-label',copy.viewer);
   dialog.innerHTML=`<div class="photo-top">
     <div><strong data-photo-set></strong><span>${e(record.artist)} — ${e(record.title)}</span></div>
-    <button type="button" class="icon-button" data-action="photo-close" aria-label="${e(t('close'))}">${icon('close')}</button>
+    ${mode==='pressing'?notesLink:''}
+    <button type="button" class="icon-button" data-action="photo-close"  aria-label="${e(t('close'))}">${icon('close')}</button>
    </div>
    <div class="full-photo gallery-stage" tabindex="0" role="group" aria-label="${e(copy.viewer)}" aria-description="${e(copy.keyboard)}"><div class="photo-plane"><img alt="" draggable="false"></div></div>
    <div class="gallery-viewer-kit">
@@ -252,7 +275,16 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
    </div>`;
   const stage=dialog.querySelector('.gallery-stage');
   const image=stage.querySelector('img');
-  gesture=wirePhotoViewer(stage,image,{onSwipe:navigateViewer});
+  gesture=wirePhotoViewer(stage,image,{onSwipe:navigateViewer,onDrag:x=>{
+   if(sets[mode].length>1)drag(image,x);
+  }});
+  const readButton=dialog.querySelector('.read-sleeve');
+  if(readButton)readButton.onclick=event=>{
+   event.preventDefault();
+   opener=null;
+   dialog.close();
+   readNotes();
+  };
   stage.addEventListener('pointerdown',()=>{if(!closing)stopLift();});
   image.addEventListener('load',()=>{if(image.naturalWidth)dialog.querySelector('[data-photo-size]').textContent=`${image.naturalWidth} × ${image.naturalHeight} px`;});
   dialog.querySelector('[data-action="photo-close"]').onclick=closeViewer;
@@ -265,6 +297,7 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
   const list=sets[mode],photo=list[index],size=dims(photo);
   dialog.querySelector('[data-photo-set]').textContent=mode==='archive'?archiveHeading:copy.pressing;
   updateNav(dialog.querySelector('[data-photo-nav="viewer"]'),index,list.length);
+  dialog.querySelector('.gallery-photo-meta').scrollTop=0;
   dialog.querySelector('.photo-credit').innerHTML=credits(photo,mode);
   dialog.querySelector('[data-original-status]').textContent='';
   dialog.querySelector('[data-photo-size]').textContent=`${size.width} × ${size.height} px`;
@@ -353,14 +386,20 @@ export function mountGallery({content,dialog,record,pressing,archive,lang,t,icon
  for(const b of content.querySelectorAll('[data-archive]'))b.onclick=event=>open('archive',Number(b.dataset.archive),b,event.detail>0);
  let previewTouch=null;
  openerButton.addEventListener('touchstart',event=>{
-  previewTouch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+  previewTouch=event.touches.length===1&&pressing.length>1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+ },{passive:true});
+ openerButton.addEventListener('touchmove',event=>{
+  if(!previewTouch||event.touches.length!==1){drag(inlineImg,0);return;}
+  const dx=event.touches[0].clientX-previewTouch.x,dy=event.touches[0].clientY-previewTouch.y;
+  if(Math.abs(dx)>Math.abs(dy)*1.3)drag(inlineImg,dx);
  },{passive:true});
  openerButton.addEventListener('touchend',event=>{
   if(!previewTouch||event.changedTouches.length!==1)return;
   const touch=event.changedTouches[0],x=touch.clientX-previewTouch.x,y=touch.clientY-previewTouch.y;
   previewTouch=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.3){event.preventDefault();updatePressing(nextIndex(pressingIndex,x<0?1:-1,pressing.length),x<0?1:-1);}
+  else drag(inlineImg,0);
  });
- openerButton.addEventListener('touchcancel',()=>{previewTouch=null;});
+ openerButton.addEventListener('touchcancel',()=>{previewTouch=null;drag(inlineImg,0);});
  updatePressing(0);
  const dispose=()=>{
   installed=false;request++;gesture?.destroy();

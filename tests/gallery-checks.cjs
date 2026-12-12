@@ -144,6 +144,12 @@ async (page,base='http://127.0.0.1:5173') => {
  await page.waitForFunction(()=>document.querySelector('#photo-dialog .photo-plane[data-awaiting-photo]'),null,{polling:35});
  assert(await count.innerText()==='04 / 04','Slow wrapped previous updates the counter immediately');
  assert(await modal.locator('.photo-outgoing img').isVisible(),'Slow frame retains its visibly departing predecessor');
+ const held=await stage.evaluate(el=>{
+  const pane=el.querySelector('.photo-outgoing');
+  const effect=pane.getAnimations().find(a=>a.id==='photo-page-out');
+  return effect?.playState==='paused'&&Number(getComputedStyle(pane).opacity)===1;
+ });
+ assert(held,'While a slow image loads, the last frame stays intact without a partial slide');
  const loading=Date.now();
  while(!gated.length&&Date.now()-loading<3000)await page.waitForTimeout(25);
  assert(gated.length>0,'Slow asset was actually intercepted');
@@ -153,7 +159,8 @@ async (page,base='http://127.0.0.1:5173') => {
  await incoming;
  const direction=await stage.evaluate(el=>{
   const plane=el.querySelector('.photo-plane:not(.photo-outgoing)'),effect=plane.getAnimations().find(animation=>animation.id==='photo-page-in');
-  if(!effect)return false;
+  const exit=el.querySelector('.photo-outgoing')?.getAnimations().find(a=>a.id==='photo-page-out');
+  if(!effect||!exit||exit.playState!=='running'||exit.startTime!==effect.startTime)return false;
   effect.currentTime=0;
   return new DOMMatrixReadOnly(getComputedStyle(plane).transform).e<-25&&Number(getComputedStyle(plane).opacity)>.2;
  });

@@ -112,6 +112,10 @@ test('printed notes show verified bilingual text only with its exact pressing sc
   assert.ok(['excerpt','summary'].includes(item.kind),id);
   for(const lang of ['uk','en']){
    const printed=printedSleeveFor(record,lang,images);
+   if(item.secondPath){
+    assert.equal(images[printed.secondIndex].src,item.secondPath);
+    assert.equal(printedSleeveFor(record,lang,images.filter(photo=>photo.src!==item.secondPath)),undefined);
+   }
    assert.deepEqual(printed.text,item.text[lang]);
    assert.ok(printed.text.every(p=>p.trim().length>20),id);
    assert.ok(printed.readMode&&printed.credit&&printed.language,id);

@@ -137,3 +137,17 @@
 }
 .artist-archive .archive-strip span {font-size:.78rem;line-height:1.45}
 .artist-archive .archive-strip small {color:var(--muted);font-size:.72rem;line-height:1.4}
+#detail-dialog .gallery-image {touch-action:pan-y pinch-zoom}
+.pressing-heading,.reading-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.read-sleeve {display:inline-flex;align-items:center;color:var(--rust);min-height:44px;font-size:13px;flex-shrink:0;padding:0}
+.read-sleeve:hover {text-decoration:underline;text-underline-offset:.25em}
+.gallery-viewer .photo-top .read-sleeve {margin-left:auto}
+.gallery-viewer .photo-top>div {min-width:0}
+.gallery-viewer .photo-top>div span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-viewer .gallery-photo-meta {height:min(4rem,12dvh);align-content:start}
+#detail-dialog .reading-head>div {display:flex}
+#detail-dialog .reading-head button[data-read-lang] {
+ width:44px;min-height:44px;font:12px var(--mono);text-decoration:none;color:var(--muted)
+}
+#detail-dialog .reading-head button:is(:hover,[aria-pressed=true]) {color:var(--rust)}
+#detail-dialog .reading-head .printed-history-type {margin:0;color:var(--muted);font-size:.77rem;line-height:1.55}

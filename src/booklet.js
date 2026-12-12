@@ -84,20 +84,22 @@ const cleanCatalogueText=value=>typeof value==='string'?stripGenericMediaSearch(
  .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s*[-*]\s+/gm,'').replace(/\*\*/g,'').trim()).find(Boolean):undefined;
 
 const printedWords={
- uk:{label:'З конверта цього видання',surfaces:{label:'З етикетки платівки',insert:'З вкладки цього видання'},contentTypes:{credits:'Вихідні дані з оригіналу',tracklist:'Як надруковано треклист'},excerpt:'Переклад уривка',summary:'Стислий переказ оригіналу',scan:'Фото з оригінальним текстом',drawing:'Роздивитися оригінальний текст',languages:{cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
- en:{label:'From this pressing',surfaces:{label:'From the record label',insert:'From the original insert'},contentTypes:{credits:'Credits on the original',tracklist:'How the tracks are printed'},excerpt:'Translated excerpt',summary:'Summary of the original text',scan:'Scan of the original text',drawing:'Inspect the original text',languages:{cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
+ uk:{label:'З конверта цього видання',surfaces:{label:'З етикетки платівки',insert:'З вкладки цього видання'},contentTypes:{credits:'Вихідні дані з оригіналу',tracklist:'Як надруковано треклист'},excerpt:'Переклад уривка',summary:'Стислий переказ оригіналу',scan:'Фото з оригінальним текстом',drawing:'Роздивитися оригінальний текст',languages:{ru:'російська',bg:'болгарська',nl:'нідерландська',ja:'японська',cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
+ en:{label:'From this pressing',surfaces:{label:'From the record label',insert:'From the original insert'},contentTypes:{credits:'Credits on the original',tracklist:'How the tracks are printed'},excerpt:'Translated excerpt',summary:'Summary of the original text',scan:'Scan of the original text',drawing:'Inspect the original text',languages:{ru:'Russian',bg:'Bulgarian',nl:'Dutch',ja:'Japanese',cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
 };
 export function printedSleeveFor(record,lang,pressing=[]){
  const source=printedSleeves[record?.id]??onlineSleeves[record?.id];
  if(!source)return undefined;
  const galleryIndex=typeof source.sourcePath==='string'?pressing.findIndex(photo=>photo.src===source.sourcePath):-1;
+ const secondIndex=source.secondPath?pressing.findIndex(photo=>photo.src===source.secondPath):-1;
+ if(source.secondPath&&secondIndex<0)return undefined;
  const external=galleryIndex<0?urlOf(source.sourceUrl)?.href:undefined;
  if(galleryIndex<0&&!external)return undefined;
  const words=printedWords[lang]??printedWords.en;
  const original=source.sourceLanguage===lang;
  const readMode=words.contentTypes[source.contentType]??(original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind]);
  return {
-  galleryIndex,external,larger:urlOf(source.sourceImageUrl)?.href,label:words.surfaces[source.surface]??words.label,
+  galleryIndex,secondIndex,external,larger:urlOf(source.sourceImageUrl)?.href,label:words.surfaces[source.surface]??words.label,
   scan:source.sourceFormat==='publisher'?(lang==='uk'?'Оригінальний текст у видавця':'Original text at the label'):words.scan,
   drawing:source.sourceFormat==='publisher'?(lang==='uk'?'Читати чеський оригінал у видавця':'Read the original at the label'):words.drawing,
   credit:pick(source.credit,lang),
@@ -145,18 +147,29 @@ const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))
 /** The printed material stays in History and starts open; readers can fold it. */
 export function printedHistoryMarkup(printed,lang){
  if(!printed)return '';
- const language=printed.language?` · ${e(printed.language)}`:'';
- const link=printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):
-  `<button type="button" class="printed-history-source" data-booklet-photo="${printed.galleryIndex}">${e(printed.drawing)}</button>`;
  return `<details class="printed-history" open>
   <summary id="printed-history-title">${e(printed.label)}</summary>
-  <div class="printed-history-body">
-  <p class="printed-history-type">${e(printed.readMode)}${language}</p>
+  <div class="printed-history-body" lang="${lang}">${printedHistoryBody(printed,lang)}</div>
+ </details>`;
+}
+
+export function readingHead(label,lang){
+ const option=(code,name)=>`<button type="button" lang="${code}" data-read-lang="${code}" aria-pressed="${lang===code}">${name}</button>`;
+ return `<div class="reading-head">
+   <p class="printed-history-type">${e(label)}</p>
+   <div role="group" aria-label="${lang==='uk'?'Мова нотаток':'Reading language'}">${option('uk','УКР')}${option('en','ENG')}</div>
+  </div>`;
+}
+
+export function printedHistoryBody(printed,lang){
+ const language=printed.language?` · ${printed.language}`:'';
+ const link=printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):
+  `<button type="button" class="printed-history-source" data-booklet-photo="${printed.galleryIndex}">${e(printed.drawing)}</button>`;
+ const second=printed.secondIndex>=0?` · <button type="button" class="printed-history-source" data-booklet-photo="${printed.secondIndex}">${lang==='uk'?'Друге фото':'Second scan'}</button>`:'';
+ return `${readingHead(printed.readMode+language,lang)}
   ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
   ${printed.excerpt?`<p class="printed-history-type">${e(printed.excerpt.label)}</p><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
-  <p class="printed-history-credit">${e(printed.credit)} · ${link}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>
-  </div>
- </details>`;
+  <p class="printed-history-credit">${e(printed.credit)} · ${link}${second}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>`;
 }
 
 /** coverMarkup is trusted HTML from the existing local gallery renderer. */

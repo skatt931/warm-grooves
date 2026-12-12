@@ -1,6 +1,15 @@
 // External photographs of the identical pressing, verified by the catalogue number on the object.
 // Link to the photographer's copy instead of mirroring it or borrowing a different edition.
 export const onlineSleeves={
+ 33448796:{
+  sourceLanguage:'uk',kind:'summary',contentType:'tracklist',
+  sourceUrl:'https://tt-records.com.ua/storage/catalog_products/134/gallery/bek-18-photoroom.png',
+  credit:{uk:'Зворот конверта · TTR022 · ТІЛЬКИТАК Records',en:'Back sleeve · TTR022 · ТІЛЬКИТАК Records'},
+  text:{
+   uk:['Дві колонки під написом «MERTVYJ PIVEN’ RADIO AFRODITA» мають спільну нумерацію. П’ята пісня «Минає день, минає ніч» завершує першу сторону. Шоста, «Над морем», починає другу, на якій останньою звучить «Шахтарочка». Унизу зліва стоять дві дати — 2011 біля назви гурту і 2025 біля назви лейблу.'],
+   en:['The two columns beneath “MERTVYJ PIVEN’ RADIO AFRODITA” share one numbering sequence. The fifth song, “Day Passes, Night Passes”, closes side A. Number six, “By the Sea”, opens the second side, which ends with “Shakhtarochka”. Two years appear at bottom left, 2011 beside the band’s name and 2025 beside the label’s.']
+  }
+ },
  6766666:{
   sourceLanguage:'cs',kind:'summary',contentType:'tracklist',
   sourceUrl:'https://www.antikavion.cz/storage/images/webp/gramo-378631-adventni-pisne-a-koledy-6766666-1.jpg.webp',

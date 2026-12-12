@@ -21,6 +21,7 @@ try{
  run(['run-code','--filename','tests/gallery-checks.cjs'],'gallery-regression');
  run(['run-code','--filename','tests/gallery-expansion-browser.cjs'],'prague-archive-and-printed-fold');
  run(['run-code','--filename','tests/booklet-browser.cjs'],'sleeve-booklet');
+ run(['run-code','--filename','tests/listen-later-browser.cjs'],'listen-later');
  run(['run-code','--filename','tests/editorial-browser.cjs'],'editorial-booklets');
  run(['run-code','--filename','tests/cinema-shelf-browser.cjs'],'cinema-shelf-mobile');
  run(['run-code','--filename','tests/shelf-visual-browser.cjs'],'shelf-visual');

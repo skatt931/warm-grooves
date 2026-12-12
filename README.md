@@ -29,6 +29,7 @@ The development server intentionally does not register a service worker. Use the
 - Normal vertical scrolling remains page scrolling. Swipe/scroll horizontally over the crate, use the arrows while focused in the crate, or use the previous/next buttons to change records.
 - Click or tap the sleeve or exposed disc to open a release. Select a thumbnail to change the featured pressing or drag the position dial to move through the collection. The sleeve, dial and thumbnail strip support keyboard navigation.
 - **All records** opens the grid of matching records. Both views use alphabetical artist and album order. The crate starts at Pink Floyd’s *The Dark Side Of The Moon*, and the grid starts at the first artist. Shuffle picks a different record.
+- Use the bookmark on the featured record, in the grid or inside an LP to save it to **Listen later**. The header bookmark opens the ordered list. Move records up or down, pick one at random or remove a record when finished. Opening a record leaves it on the list. The order lives in this browser’s local storage and works offline. If storage is unavailable, the list lasts until the page closes or reloads.
 - **Filters** in the header (or `/`) opens search, genre, format and sorting controls.
 - **By mood** opens the nine mood groups without automatically opening the filter panel. These are exclusive browsing categories. Three optional editorial routes under **From my shelf** can overlap and have shareable URLs, e.g. `/?shelf=last-tram#from-my-shelf`.
 - The first visit uses Ukrainian for a Ukrainian browser locale and English otherwise. The header language switch remembers your choice.
@@ -36,7 +37,7 @@ The development server intentionally does not register a service worker. Use the
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 
-When the exact pressing has readable print, a labelled excerpt or faithful summary is visible directly in Story, in Ukrainian and English, with its own fold control. Its source opens the matching scan or the label’s reprint. The separate booklet keeps photos and optional listening cues; editorial context is explicitly labelled. Disclosures respect both motion settings.
+When the exact pressing has readable print, a labelled excerpt or faithful summary is visible directly in Story, in Ukrainian and English, with its own fold control. Choose **Read sleeve notes** from Photos or the full-screen viewer. The УКР and ENG controls change the note independently of the rest of the site. Its source opens the matching scan or the label’s reprint. Notes spanning two scans link to both and require both files to be present. The separate booklet keeps photos and optional listening cues; editorial context is explicitly labelled. Disclosures respect both motion settings.
 
 The release’s reading order is **Story → Photos → Tracks**. The explicit **Back to the collection** button returns to the top without dropping filters or the selected editorial shelf. Escape and browser Back retain their contextual dismissal and history behavior.
 

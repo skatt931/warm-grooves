@@ -22,7 +22,7 @@ export function zoomPhotoAt(state,scale,from,to,stage,image){
 }
 
 /** Wire one fitted canvas. The photo and controls survive page navigation. */
-export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
+export function wirePhotoViewer(stage,image,{onSwipe,onDrag=()=>{},onTransform=()=>{}}){
  let state={...FIT},single=null,multi=null,skipSwipe=false,zoomEffect=null;
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
  const pointers=new Map();
@@ -50,6 +50,7 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
  const shift=(x,y)=>{stopZoom();apply(fitPhotoTransform({scale:state.scale,x:state.x+x,y:state.y+y},...measure()));};
  const reset=(animate=false)=>{pointers.clear();single=multi=null;skipSwipe=false;if(animate)animateZoom({...FIT});else{stopZoom();apply({...FIT});}};
  function startMulti(){
+  onDrag(0);
   const [a,b]=pointers.values();
   multi={state:{...state},from:midpoint(a,b),distance:Math.max(distance(a,b),1)};
   single=null;skipSwipe=true;
@@ -77,6 +78,9 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
    apply(zoomPhotoAt(multi.state,multi.state.scale*distance(a,b)/multi.distance,multi.from,midpoint(a,b),...measure()));
   }else if(single?.id===event.pointerId&&single.initial.scale>1){
    apply(fitPhotoTransform({scale:single.initial.scale,x:single.initial.x+p.x-single.start.x,y:single.initial.y+p.y-single.start.y},...measure()));
+  }else if(single?.id===event.pointerId&&!skipSwipe){
+   const dx=p.x-single.start.x,dy=p.y-single.start.y;
+   if(Math.abs(dx)>Math.abs(dy)*1.3)onDrag(dx);
   }
  }
  function finish(event,cancelled=false){
@@ -84,6 +88,7 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
   const p=point(event),start=single;
   pointers.delete(event.pointerId);
   if(cancelled){
+   onDrag(0);
    single=multi=null;
    skipSwipe=true;
    return;
@@ -98,6 +103,7 @@ export function wirePhotoViewer(stage,image,{onSwipe,onTransform=()=>{}}){
   if(skipSwipe||!start||start.id!==event.pointerId)return;
   const dx=p.x-start.start.x,dy=p.y-start.start.y;
   if(start.initial.scale<=1&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3)onSwipe?.(dx<0?1:-1);
+  else onDrag(0);
  }
  stage.onpointerdown=down;
  stage.onpointermove=move;
