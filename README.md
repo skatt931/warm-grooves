@@ -52,6 +52,10 @@ blender --background --factory-startup --python scripts/render_turntable.py
 
 Export the PNGs as `src/deck.webp` and `src/arm.webp` with transparency and the original canvas sizes. Keep the arm pivot at (386, 86) mm on the 460 × 360 mm deck, or update the placement in `src/hardware-polish.css` and the drag coordinates in `src/experience.js` together.
 
+### Reading lyrics
+
+Expand a song under **Tracks** to read its lyrics. Opening the song sends the artist and track title to [LRCLIB](https://lrclib.net/). The reader prefers an album match, preserves line breaks, and keeps results in the current release view only. Coverage varies. If no match is available, a separate link opens a Genius search. Lyrics require a network connection. Other catalogue features still work offline.
+
 ## Validation
 
 ```sh
@@ -102,8 +106,8 @@ The reviewed sources are preserved in `scripts/archive-sources.json`. Run `pytho
 - Album artwork supplies the ambient light color. The light stays still between actions instead of running a background animation.
 - As each sleeve settles in the crate, its disc slides out independently. Label photos use reviewed gallery positions from `src/pressing.js`, with cover art as a fallback. Opening a release then carries the sleeve and disc from the crate to the turntable when the source is visible.
 - Drag the tonearm left to lower it or right to park it. With keyboard focus, use the arrow keys, Home (park), and End (lower).
-- Hold the vinyl with a pointer or hold Space/Enter while it is focused to slow its rotation; release to restore its speed.
-- “Flip record” turns to the next documented side and shows its tracks. “All tracks” restores the complete tracklist.
+- Tap the deck or vinyl to start or stop rotation. The physical motor button also works with the keyboard. Hold the vinyl or press and hold Space to slow it down. Enter toggles rotation.
+- Swipe the vinyl sideways to flip sides, or choose a side under Tracks. Select All to see the full running order. Click the sleeve below the deck to inspect the artwork.
 - A photo lifts from its preview into the full-size viewer and returns to it when the same frame is visible. Paging slides the next or previous print in the direction of navigation.
 
 All new motion respects the footer motion setting and the operating system's reduced-motion preference. The scene uses native browser animations and CSS transforms, with no WebGL dependency. The added browser regression suite covers the motion-enabled transitions and interactive controls as well as reduced motion.

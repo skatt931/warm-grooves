@@ -9,38 +9,6 @@
 .album-insert:after{content:'';position:absolute;inset:3px;pointer-events:none;border:1px solid #e8dfc614;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 3px,#efe1b904 3px 4px);box-shadow:inset 2px 0 2px #f3e5c514,inset -2px 0 3px #0002}
 .album-insert.photo-insert{background:linear-gradient(145deg,rgb(var(--light-r) var(--light-g) var(--light-b)/.15),transparent),#171d16}
 
-/* I Robot pilot: a paper insert tucked into the existing sleeve. */
-.album-booklet {
- margin: 0 0 1.4rem;
- color: #242a24;
- background: #e8e4d3;
- border: 1px solid #8e927e;
- border-radius: .2rem;
- box-shadow: .2rem .25rem 0 #1117;
- overflow-wrap: anywhere;
-}
-.album-booklet summary {
- cursor: pointer;
- position: relative;
- display: grid;
- gap: .4rem;
- padding: 1.2rem 2.8rem 1.2rem 1.2rem;
- list-style: none;
-}
-.album-booklet summary::-webkit-details-marker { display: none; }
-.album-booklet summary::after {
- content: "+";
- position: absolute;
- right: 1rem;
- top: 50%;
- transform: translateY(-50%);
- font-size: 1.5rem;
-}
-.album-booklet[open] summary::after { content: "−"; }
-.album-booklet summary:focus-visible { outline: 2px solid #304d40; outline-offset: -4px; }
-.album-booklet summary strong { font-family: inherit; font-size: clamp(1.35rem, 3vw, 2.25rem); }
-.booklet-kicker { font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; }
-.booklet-fold { font-size: .8rem; }
 .booklet-pages { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); border-top: 1px solid #8e927e; }
 .booklet-pages > div { padding: 1rem 1.2rem; }
 .booklet-pages h3 { margin: 0; color: inherit; font-size: 1.05rem; }

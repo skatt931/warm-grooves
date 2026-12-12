@@ -253,39 +253,32 @@ export function wireTurntable(dialog,labels){
  const rows=[...dialog.querySelectorAll('.tracklist li')];
  const sideOf=row=>row.querySelector('.track-position').textContent.match(/^[A-Za-z]+/)?.[0];
  const sides=[...new Set(rows.map(sideOf).filter(Boolean))];
- let sideIndex=0;
- const controls=document.createElement('div');controls.className='side-controls';controls.innerHTML=`<button class="flip-record" type="button">${labels.flip}</button><span class="side-indicator" aria-live="polite"></span><button class="all-tracks" type="button">${labels.all}</button>`;dialog.querySelector('.turntable-controls').after(controls);
- const indicator=controls.querySelector('.side-indicator');
- const rotation=dialog.querySelector('[data-action="rotation"]');
  const motor=table.querySelector('.motor');
- motor.title=rotation.textContent;
- motor.onclick=()=>rotation.click();
  function setPaused(paused){
   if(table.classList.contains('paused')===paused)return;
   table.classList.toggle('paused',paused);
   adjustSpeed();
-  rotation.textContent=paused?labels.spin:labels.pause;
-  rotation.setAttribute('aria-pressed',String(!paused));
-  motor.title=rotation.textContent;
+  motor.setAttribute('aria-label',paused?labels.spin:labels.pause);
+  motor.setAttribute('aria-pressed',String(!paused));
  }
- rotation.onclick=()=>setPaused(!table.classList.contains('paused'));
+ table.addEventListener('click',event=>{
+  if(motor.disabled||event.target.closest('.tonearm,.playing-disc'))return;
+  setPaused(!table.classList.contains('paused'));
+ });
 
- function showSide(){
-  controls.querySelector('.all-tracks').setAttribute('aria-pressed','false');
-  const side=sides[sideIndex]||'A';
-  table.dataset.side=side;
-  indicator.textContent=`${labels.side} ${side}`;
-  disc.dataset.side=side;
-  disc.querySelector('.vinyl-label').style.backgroundImage=labels.label(sideIndex);
-  const tracks=rows.filter(row=>(sideOf(row)||side)===side);
-  disc.style.setProperty('--tracks',Math.max(1,tracks.length));
-  rows.forEach(row=>{row.hidden=!tracks.includes(row);});
+ function showSide(side){
+  table.dataset.side=disc.dataset.side=side;
+  disc.querySelector('.vinyl-label').style.backgroundImage=labels.label(Math.max(0,sides.indexOf(side)));
+  const count=rows.filter(row=>(sideOf(row)||side)===side).length;
+  disc.style.setProperty('--tracks',Math.max(1,count));
  }
- const flip=controls.querySelector('.flip-record');
- flip.disabled=sides.length<2;
- flip.onclick=async()=>{
-  flip.disabled=true;
-  const animate=!reduced();
+ // A rapid side change replaces the queued destination, never the active animation.
+ let requested=sides[0]||'A';
+ showSide(requested);
+ async function turnTo(side){
+  requested=side;
+  if(table.classList.contains('flipping')||side===table.dataset.side)return;
+  if(reduced()){showSide(side);return;}
   const spin=disc.getAnimations().find(effect=>effect.animationName==='spin');
   // Flip about a vertical axis regardless of the record's rotation at pickup.
   if(spin)disc.querySelector('.vinyl-label').style.rotate=getComputedStyle(disc).rotate;
@@ -293,29 +286,22 @@ export function wireTurntable(dialog,labels){
   const flat='perspective(850px) rotateY(0deg)';
   const edge=angle=>`perspective(850px) translateY(-9%) scale(1.05) rotateY(${angle}deg)`;
   try{
-   if(animate){
-    await disc.animate([{transform:flat},{transform:edge(90)}],{
+   await disc.animate([{transform:flat},{transform:edge(90)}],{
      delay:260,duration:350,easing:'ease-in'
-    }).finished;
-   }
+   }).finished;
    // Swap labels while the disc is edge-on and the tonearm is parked.
-   sideIndex=(sideIndex+1)%sides.length;
-   showSide();
-   if(animate){
-    await disc.animate([{transform:edge(-90)},{transform:flat}],{
+   showSide(requested);
+   await disc.animate([{transform:edge(-90)},{transform:flat}],{
      duration:330,easing:'cubic-bezier(.15,.55,.3,1)'
-    }).finished;
-   }
+   }).finished;
   }catch(error){
    if(error.name!=='AbortError')throw error;
   }finally{
    disc.querySelector('.vinyl-label').style.rotate='';
    table.classList.remove('flipping');
-   flip.disabled=false;
   }
- };
- const showAll=()=>{rows.forEach(row=>row.hidden=false);controls.querySelector('.all-tracks').setAttribute('aria-pressed','true');};
- controls.querySelector('.all-tracks').onclick=showAll;showSide();showAll();
+  if(table.isConnected&&dialog.open&&requested!==table.dataset.side)turnTo(requested);
+ }
  disc.removeAttribute('aria-hidden');disc.setAttribute('role','button');disc.tabIndex=0;disc.setAttribute('aria-label',labels.hold);
  // Run the CSS animation at a variable rate so the platter coasts to a stop.
  let speedFrame=0;
@@ -346,13 +332,28 @@ export function wireTurntable(dialog,labels){
    adjustSpeed();
   }
  }
+ let press;
  disc.addEventListener('pointerdown',event=>{
   if(!event.isPrimary||event.button!==0)return;
+  press={x:event.clientX,y:event.clientY,time:event.timeStamp};
   disc.setPointerCapture(event.pointerId);
   brake();
  });
- for(const name of ['pointerup','pointercancel','lostpointercapture'])disc.addEventListener(name,release);
- disc.addEventListener('keydown',event=>{if([' ','Enter'].includes(event.key)){event.preventDefault();brake();}});disc.addEventListener('keyup',release);disc.addEventListener('blur',release);
+ disc.addEventListener('pointerup',event=>{
+  if(!press||!event.isPrimary)return;
+  const dx=event.clientX-press.x,dy=event.clientY-press.y;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5&&sides.length>1){
+   const next=(sides.indexOf(requested)+(dx<0?1:-1)+sides.length)%sides.length;
+   dialog.querySelector('.track-side-tabs')?.children[next+1]?.click();
+  }else if(event.timeStamp-press.time<300&&Math.hypot(dx,dy)<10)motor.click();
+ });
+ disc.addEventListener('lostpointercapture',()=>{press=null;release();});
+ disc.addEventListener('keydown',event=>{
+  if(event.key===' '){event.preventDefault();brake();}
+  if(event.key==='Enter'&&!event.repeat){event.preventDefault();motor.click();}
+ });
+ disc.addEventListener('keyup',release);
+ disc.addEventListener('blur',release);
  // The smaller playing surface starts closer to the spindle.
  const [outer,initial,inner]=disc.dataset.size==='7'?[33,36,41]:[17,25,35];
  arm.setAttribute('role','slider');
@@ -403,4 +404,5 @@ export function wireTurntable(dialog,labels){
    angle(keys[event.key]);
   }
  });
+ return turnTo;
 }

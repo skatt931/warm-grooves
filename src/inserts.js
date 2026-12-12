@@ -14,7 +14,7 @@ function sectionTop(dialog,section){
  return dialog.scrollTop+section.getBoundingClientRect().top-dialog.getBoundingClientRect().top-dialog.clientTop;
 }
 
-export function arrangeInserts(dialog,lang){
+export function arrangeInserts(dialog,lang,turnTo,cleanupLyrics){
  cleanupByDialog.get(dialog)?.();
  const cleanupDisclosures=animateDetailDisclosures(dialog);
  const article=dialog.querySelector('.record-story');
@@ -25,7 +25,7 @@ export function arrangeInserts(dialog,lang){
  const sources=article.querySelector('.source-links');sources.classList.add('album-insert');
  const gallery=dialog.querySelector('.release-gallery');gallery.id='album-photos';gallery.classList.add('album-insert','photo-insert');
  article.insertBefore(gallery,tracks);
- const cleanupTracks=wireTrackChoices(tracks,dialog,lang);
+ const cleanupTracks=wireTrackChoices(tracks,lang,turnTo);
  const navigation=document.createElement('nav');navigation.className='insert-nav';navigation.setAttribute('aria-label',lang==='uk'?'Розділи альбому':'Album sections');
  const sections=[[history,lang==='uk'?'Історія':'Story'],[gallery,lang==='uk'?'Фото':'Photos'],[tracks,lang==='uk'?'Треки':'Tracks']];
  const setCurrent=id=>{for(const b of navigation.children){if(b.dataset.section===id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');}};
@@ -84,7 +84,7 @@ export function arrangeInserts(dialog,lang){
   sizeObserver.disconnect();
   dialog.removeEventListener('scroll',onScroll);dialog.removeEventListener('close',onClose);
   dialog.removeEventListener('wheel',interrupt);dialog.removeEventListener('touchstart',interrupt);dialog.removeEventListener('keydown',keyboardInterrupt);
-  cancelAnimationFrame(frame);dropFlight();cleanupTracks();cleanupDisclosures();cleanupByDialog.delete(dialog);
+  cancelAnimationFrame(frame);dropFlight();cleanupTracks();cleanupLyrics();cleanupDisclosures();cleanupByDialog.delete(dialog);
  };
  cleanupByDialog.set(dialog,cleanup);
  dialog.addEventListener('close',onClose);

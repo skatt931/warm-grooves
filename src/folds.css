@@ -1,0 +1,106 @@
+/* One hinge for the notes, printed inserts, booklet and song sheets. */
+#detail-dialog .record-story details {
+  padding:0;
+  margin:0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+  color:var(--ink);
+  font-size:15px;
+}
+#detail-dialog .record-story summary {
+  display:flex;
+  align-items:center;
+  position:relative;
+  min-height:56px;
+  padding:14px 32px 14px 0;
+  font:500 15px/1.48 Manrope,sans-serif;
+  color:var(--ink);
+  cursor:pointer;
+  list-style:none;
+  transition:color .22s;
+}
+#detail-dialog summary::-webkit-details-marker {display:none}
+#detail-dialog summary::before,#detail-dialog summary::after {
+  content:"";
+  position:absolute;
+  right:4px;
+  top:50%;
+  width:13px;
+  height:1px;
+  background:var(--rust);
+  transition:transform .28s var(--ease);
+}
+#detail-dialog summary::after {transform:rotate(-90deg)}
+#detail-dialog details[open]:not([data-disclosure-closing]) summary::after {transform:rotate(0deg)}
+#detail-dialog .record-story details[open] summary,
+#detail-dialog .record-story summary:hover {color:var(--rust)}
+#detail-dialog .record-story summary:focus-visible {outline-offset:1px}
+#detail-dialog .record-story .printed-history {margin-bottom:26px}
+#detail-dialog .printed-history-body {padding:0 0 16px}
+#detail-dialog .printed-history-body p:first-child {margin-top:0}
+#detail-dialog .summary {margin-bottom:24px}
+#detail-dialog .summary + details,#detail-dialog .record-story .edition-facts {
+  border-top:1px solid var(--line);
+}
+#detail-dialog .record-story .edition-facts {margin-top:2rem}
+#detail-dialog .edition-facts .pressing-facts {margin:0 0 24px}
+#detail-dialog .edition-facts .pressing-facts>div {border-top:0}
+#detail-dialog .album-insert .story-note p {margin:0 0 1.15rem;line-height:1.75}
+#detail-dialog .booklet-head {display:grid;gap:6px;margin:.3rem 0 1rem}
+#detail-dialog .booklet-kicker {color:var(--muted);font-size:.77rem;line-height:1.55}
+#detail-dialog #booklet-title {font-size:1.22rem;font-weight:500;letter-spacing:-.025em}
+#detail-dialog .booklet-pages {padding-bottom:1.1rem}
+#detail-dialog :is(.tracklist,.track-remnant) li:not([hidden]) {
+  display:block;
+  padding:0;
+  border:0;
+}
+#detail-dialog .track-heading span {letter-spacing:.01em;font-weight:400;font-size:13px}
+#detail-dialog .record-story .song summary {
+  display:grid;
+  grid-template-columns:2em minmax(0,1fr) auto;
+  gap:.65em;
+  min-height:54px;
+  font-weight:400;
+}
+#detail-dialog .song[open] .track-position {color:var(--rust)}
+#detail-dialog .lyrics {
+  white-space:pre-wrap;
+  padding:0 0 1.4rem 2.85rem;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+#detail-dialog .lyrics.has-verse {
+  font-size:clamp(15px,1.22vw,17px);
+  color:var(--ink);
+  line-height:1.85;
+  padding-top:6px;
+}
+.lyrics a,.lyrics button {
+  display:block;
+  width:fit-content;
+  font:400 13px/1.6 Manrope,sans-serif;
+  color:var(--rust);
+  margin-top:.75rem;
+  padding:4px 0;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
+.lyrics.has-verse a {margin-top:1.4rem;color:var(--muted)}
+@media(max-width:480px) {
+  #detail-dialog .lyrics {padding-left:0}
+  #detail-dialog .record-story .song summary {grid-template-columns:1.55em minmax(0,1fr) auto;gap:.45em}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) #detail-dialog details[open]:not([data-disclosure-closing]) > :not(summary) {
+    animation:unfold .32s var(--ease);
+  }
+  html:not([data-motion=off]) #detail-dialog .lyrics[data-loaded] {animation:read-verse .3s ease-out}
+}
+@keyframes unfold {
+  from {opacity:.25;transform:translateY(-5px)}
+}
+@keyframes read-verse {from{opacity:.35}}

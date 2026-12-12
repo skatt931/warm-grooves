@@ -2,7 +2,7 @@ import {reduced} from './experience.js';
 
 const sideOf=row=>row.querySelector('.track-position')?.textContent.match(/^[A-Za-z]+/)?.[0]||'';
 
-export function wireTrackChoices(section,dialog,language){
+export function wireTrackChoices(section,language,turnTo){
  const list=section.querySelector('.tracklist'),rows=[...list.children],sides=[...new Set(rows.map(sideOf).filter(Boolean))];
  const stage=document.createElement('div');stage.className='track-stage';
  list.before(stage);stage.append(list);
@@ -12,11 +12,14 @@ export function wireTrackChoices(section,dialog,language){
  section.querySelector('h3').after(choices);
  if(sides.length<2)choices.hidden=true;
 
- const controls=new Map(),tableAll=dialog.querySelector('.all-tracks');
+ const controls=new Map();
  for(const side of ['',...sides]){
   const button=document.createElement('button');button.type='button';
   button.textContent=side||(language==='uk'?'Усі':'All');
-  button.onclick=()=>rows.forEach(row=>{row.hidden=!!side&&sideOf(row)!==side;});
+  button.onclick=()=>{
+   rows.forEach(row=>{row.hidden=!!side&&sideOf(row)!==side;});
+   if(side)turnTo(side);
+  };
   choices.append(button);controls.set(side,button);
  }
 
@@ -26,7 +29,6 @@ export function wireTrackChoices(section,dialog,language){
   const all=visible.length===rows.length;
   const side=!all&&visible.length&&visible.every(row=>sideOf(row)===sideOf(visible[0]))?sideOf(visible[0]):null;
   for(const [key,button] of controls)button.setAttribute('aria-pressed',String(key?key===side:all));
-  tableAll?.setAttribute('aria-pressed',String(all));
  };
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
  const duration=260,easing='cubic-bezier(.22,.7,.25,1)';

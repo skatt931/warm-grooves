@@ -57,10 +57,11 @@ async (page,base='http://127.0.0.1:4173')=>{
   rows:[...el.querySelectorAll('.tracklist li:not([hidden]) .track-position')].map(e=>e.textContent),ghosts:el.querySelectorAll('.track-remnant').length}));
  assert(after.button==='A'&&after.rows.every(row=>row.startsWith('A'))&&after.ghosts===0,'A rows win, with no remaining outgoing layers');
  await page.emulateMedia({reducedMotion:'reduce'});
- await dialog.locator('.all-tracks').evaluate(el=>el.click());
+ await dialog.locator('.track-side-tabs button').first().evaluate(el=>el.click());
  await page.waitForFunction(()=>document.querySelector('.track-side-tabs button[aria-pressed=true]')?.textContent==='Усі',null,{polling:35});
  assert(await track.locator('.track-stage[data-turning]').count()===0,'Reduced motion skips track animation');
- await dialog.locator('.flip-record').evaluate(el=>el.click());
+ await dialog.locator('.track-side-tabs button').nth(2).evaluate(el=>el.click());
  await page.waitForFunction(()=>document.querySelector('.track-side-tabs button[aria-pressed=true]')?.textContent==='B',null,{polling:35});
+ await page.waitForFunction(()=>document.querySelector('.turntable').dataset.side==='B');
  console.log('PASS: sleeve reading order, rail stops and stable highlight, physical track side transition and synced player controls.');
 };

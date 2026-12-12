@@ -33,6 +33,7 @@ try{
  run(['run-code','--filename','tests/motion-continuity-browser.cjs'],'motion-continuity');
  run(['run-code','--filename','tests/tactile-crate-browser.cjs'],'full-bleed-and-physical-vinyl');
  run(['run-code','--filename','tests/alphabetical-start.cjs'],'alphabetical-catalogue');
+ run(['run-code','--filename','tests/lyrics-browser.cjs'],'lyrics-reader');
  run(['run-code','--filename','tests/release-flow-browser.cjs'],'release-section-and-track-flow');
  run(['run-code','--filename','tests/release-visual-browser.cjs'],'release-visual-coherence');
  run(['run-code','--filename','tests/disclosure-browser.cjs'],'release-disclosures-and-glass');

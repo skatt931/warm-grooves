@@ -2,6 +2,7 @@
    Layout coordinates follow the 460 × 360 mm model. */
 .turntable {
   container-type:inline-size;
+  cursor:pointer;
   position:relative;
   width:100%;
   aspect-ratio:460 / 360;
@@ -108,80 +109,41 @@
 :is(.paused,.flipping,.transferring) .power-light {opacity:0}
 .motor {
   left:calc(416 / 460 * 100%);
-  width:max(7%,32px);
+  width:max(7%,44px);
+  padding:0;
+  z-index:4;
   aspect-ratio:1;
   cursor:pointer;
 }
-.motor:hover {box-shadow:0 0 8px #f4d0a980}
+.motor:enabled:hover {box-shadow:0 0 8px #f4d0a980}
 .motor:active {background:#27150730}
-.motor[hidden] {display:none}
-
-.transferring .deck-console {opacity:0;pointer-events:none;transition:none}
-.deck-console {
-  display:grid;
-  grid-template-columns:clamp(46px,12%,68px) minmax(0,1fr) auto;
-  column-gap:clamp(16px,2vw,28px);
-  align-items:center;
-  margin-top:clamp(28px,4.6vh,52px);
-}
+.turntable:has(.motor:disabled),.motor:disabled {cursor:default}
 .unpacking-sleeve {
-  grid-area:1/1/3;
-  width:100%;
+  position:relative;
+  display:block;
+  width:46%;
   aspect-ratio:1;
+  padding:0;
+  margin:clamp(22px,3.8dvh,44px) auto 0;
   transform:rotate(-5deg);
-  filter:drop-shadow(-1px 1px 0 #ac998855) drop-shadow(0 6px 9px #0009);
+  box-shadow:-1px 1px #bcad97,-2px 3px #473c2e,-3px 4px #84745c,
+    -4px 8px 8px #0007,-12px 21px 26px -8px #0009;
+  transition:transform .46s var(--ease),box-shadow .46s;
+  cursor:zoom-in;
 }
 .unpacking-sleeve img {display:block;width:100%;height:100%;object-fit:cover}
-.turntable-controls,.side-controls {display:contents}
-.deck-console button,.side-indicator {min-height:44px;font-size:13px;padding:0}
-.deck-console button:hover {color:var(--rust)}
-.deck-console button[data-action=rotation],.side-controls .flip-record {
-  display:inline-flex;
-  align-items:center;
-  justify-content:flex-start;
-  gap:.65em;
-}
-.turntable-controls button::before {
+.unpacking-sleeve::after {
   content:"";
-  width:5px;
-  height:11px;
-  border-inline:2px solid currentColor;
-  color:var(--rust);
+  position:absolute;inset:0;
+  background:linear-gradient(112deg,#fff1,transparent 30% 71%,#fff1);
+  box-shadow:inset 0 0 0 1px #fff3,inset 4px 0 2px #fff1,inset -2px 0 2px #0005;
 }
-.turntable-controls button[aria-pressed=false]::before {
-  width:0;
-  height:0;
-  border:6px solid transparent;
-  border-left:9px solid;
-  border-right:none;
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .unpacking-sleeve:hover {transform:translateY(-5px) rotate(-2deg) scale(1.035)}
 }
-.side-controls .flip-record::before {
-  content:"";
-  width:14px;
-  height:14px;
-  border:1.5px solid var(--rust);
-  border-radius:50%;
-  background:radial-gradient(circle,var(--rust) 18%,transparent 23%);
+@media (max-width:929px) {
+  .unpacking-sleeve {width:52%;margin-block:30px 16px}
 }
-.side-indicator,.side-controls .all-tracks {justify-self:end}
-.side-indicator {grid-area:1/3;display:flex;align-items:center;color:var(--rust)}
-.all-tracks[aria-pressed=true] {color:var(--muted)}
-.deck-caption {
-  grid-column:1/-1;
-  margin-top:16px;
-  color:var(--muted);
-  font-size:11px;
-  text-align:center;
-}
-@media (max-width:480px) {
-  .deck-console {column-gap:12px}
-  .deck-console button,.side-indicator {font-size:12px}
-  .deck-console button[data-action=rotation],.side-controls .flip-record {gap:6px}
-}
-@media (max-width:360px) {
-  .deck-console {grid-template-columns:35px 1fr auto;column-gap:9px}
-  .deck-console button,.side-indicator {font-size:11px}
-}
-@media (max-height:640px) and (min-width:930px) {
+@media (max-height:590px) and (min-width:930px) {
   #detail-dialog[open] .detail-visual {position:relative;top:0;width:85%}
 }

@@ -458,7 +458,7 @@ body::after {background:radial-gradient(ellipse at 74% 40%,var(--light),transpar
   #detail-dialog .detail-intro {padding:clamp(42px,6vh,72px) 9% 36px 5%;grid-column:2}
   #detail-dialog .detail-visual {
     grid-area:2/1/4/2;
-    width:min(86%,70dvh);
+    width:min(86%,calc(61dvh - 40px));
     align-self:start;
     position:sticky;
     top:calc(var(--detail-nav-height,54px) + 6dvh);

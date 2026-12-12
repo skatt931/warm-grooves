@@ -168,7 +168,9 @@ export function bookletMarkup(record,lang,coverMarkup='',printed) {
  const m=d.media,c=d.cue;
  const cueText=cue=>[cue.position,cue.track].filter(Boolean).map(e).join(' · ');
  return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" data-booklet-source="${printed?'pressing':'editorial'}" aria-labelledby="booklet-title">
-  <summary><span class="booklet-kicker">${e(printed?.label??(catalogueWords[lang]??catalogueWords.en).fallback)}${d.year?` · ${e(d.year)}`:''}</span><strong id="booklet-title">${e(printed?record.title:d.title)}</strong><span class="booklet-fold">${e(words.open)}</span></summary>
+  <summary>${lang==='uk'?'Буклет':'Album booklet'}</summary>
+  <div class="booklet-head"><span class="booklet-kicker">${e(printed?.label??(catalogueWords[lang]??catalogueWords.en).fallback)}${d.year?` · ${e(d.year)}`:''}</span>
+   <strong id="booklet-title">${e(printed?record.title:d.title)}</strong></div>
   <div class="booklet-pages">
    ${printed?`<div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
     <figure>${printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):coverMarkup}<figcaption>${e(printed.credit)}</figcaption></figure>
