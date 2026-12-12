@@ -1,6 +1,6 @@
 import {curatedShelfMarkup,shelfIdFromUrl,syncCuratedShelf,handleCuratedShelfClick} from './curated-shelf.js';
 import {horizontalWheelDirection,crateKeyDirection,recordIdFromHash} from './navigation.js';
-import {bookletMarkup,bookletFor,printedSleeveFor,printedHistoryMarkup,readingHead,printedHistoryBody,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
+import {bookletMarkup,bookletFor,printedSleeveFor,printedHistoryMarkup,readingHead,printedHistoryBody,creditsMarkup,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
 import './editorial.css';
 import {reduced,lightAlbum,wireCrate,departingSleeve,transferRecord,wireTurntable} from './experience.js';
 import './style.css';
@@ -594,10 +594,18 @@ function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.
   reader.lang=lang;
   reader.innerHTML=collectionText(lang);
  }
+ const creditsAfter=printed?reader.closest('details'):reader;
+ creditsAfter.insertAdjacentHTML('afterend',creditsMarkup(r,lang));
  reader.onclick=event=>{
   const code=event.target.closest('[data-read-lang]')?.dataset.readLang;
   if(!code||reader.lang===code)return;
   reader.lang=code;
+  const credits=historySection.querySelector('.release-credits');
+  if(credits){
+   const open=credits.open;
+   credits.outerHTML=creditsMarkup(r,code);
+   historySection.querySelector('.release-credits').open=open;
+  }
   reader.innerHTML=printed?printedHistoryBody(printedSleeveFor(r,code,galleries[String(r.id)]),code):collectionText(code);
   reader.querySelector(`[data-read-lang="${code}"]`).focus({preventScroll:true});
  };

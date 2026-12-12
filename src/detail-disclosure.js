@@ -1,4 +1,4 @@
-const disclosureSelector = 'details:is(.album-booklet,.story-note,.edition-facts,.printed-history,.song)';
+const disclosureSelector = 'details:is(.release-credits,.album-booklet,.story-note,.edition-facts,.printed-history,.song)';
 
 function margins(element) {
  const style=getComputedStyle(element);

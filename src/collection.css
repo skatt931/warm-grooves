@@ -31,16 +31,14 @@ body::after {background:radial-gradient(ellipse at 74% 40%,var(--light),transpar
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 10px;
-  font:700 11px/1.26 Manrope,sans-serif;
-  letter-spacing:.15em;
-  text-transform:uppercase;
+  min-height:44px;
   color:var(--ink);
-  white-space: nowrap;
 }
-.brand-wordmark span {display:block}
-.brand svg {color: var(--rust); width: 34px; height: auto; transition: transform .6s var(--ease)}
-.brand:hover svg {transform: rotate(-35deg)}
+.brand svg {display:block;width:151px;height:auto;overflow:visible}
+.brand-sun {color:var(--rust);transform-origin:16px 16px;transition:transform .55s var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ html:not([data-motion=off]) .brand:hover .brand-sun {transform:rotate(-12deg)}
+}
 .header nav,.header-tools,.record-actions,.arrows,.crate-head,.crate-head button,.explore,.grid-heading {
   display: flex;
   align-items: center;
@@ -360,7 +358,7 @@ body::after {background:radial-gradient(ellipse at 74% 40%,var(--light),transpar
   .header nav {grid-area:2/1/3/3;justify-content:center;gap:7vw;font-size:13px}
   .header nav [aria-pressed=true]::before {width:5px;height:5px;right:calc(100% + 6px)}
   .header-tools {gap:6px}
-  .brand {font-size:10px;gap:6px}
+  .brand svg {width:clamp(115px,34vw,138px)}
   .showcase {
     display:flex;
     flex-direction:column;
@@ -406,7 +404,7 @@ body::after {background:radial-gradient(ellipse at 74% 40%,var(--light),transpar
 }
 @media (max-width: 374px) {
   .header nav {font-size:12px}
-  .brand svg {width:29px}
+  .brand svg {width:105px}
   .header-tools {font-size:11px;gap:4px}
   .record-title p {font-size:11px}
   .record-tags {font-size:12px;gap:.45em}

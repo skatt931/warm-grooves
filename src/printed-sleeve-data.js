@@ -1,4 +1,10 @@
-// Short editorial translations/summaries of the print visible in the exact local sleeve scan.
+import {police} from './police.js';
+import {miller} from './miller.js';
+import {parsons,parsonsSession} from './parsons.js';
+import {yes90125} from './yes-90125.js';
+import {stokowski} from './stokowski.js';
+
+// Translations and summaries of the print visible in the exact local sleeve scan.
 // sourcePath anchors each entry to that photograph independently of gallery ordering.
 function back(id,sourceLanguage,author,text){
  const attribution=author?' · '+author:'';
@@ -18,10 +24,10 @@ export const printedSleeves={
   en:['The strip identifies a limited edition on a single opaque purple LP. Its introduction to the acoustic set pairs Nirvana’s “Come As You Are” and “Pennyroyal Tea” with two covers, David Bowie’s “The Man Who Sold the World” and the Meat Puppets’ “Lake of Fire”.']
  },{sourcePath:'/covers/59.jpg'}),
  1880076:{
-  ...back(1880076,'cs','Stanislav Titz',{
+  ...back(1880076,'cs','Stanislav Titzl',{
    uk:['У тексті на звороті згадано, що 1933 року Голідей записала свою першу платівку, «Your Mother’s Son-in-Law», з оркестром Бенні Ґудмена. Поряд із портретом надруковано чеські назви пісень, а біля складу музикантів є окрема примітка про заміну барабанщика.','Тітц звертає увагу на те, як Голідей змінює знайомі мелодії: ритмом фраз, ковзанням між нотами й вібрато наприкінці рядків. Він також називає саксофоніста Лестера Янґа автором її прізвиська Lady Day.',
    'Окрема колонка переносить читача до Лос-Анджелеса навесні 1952 року. Тут Голідей записувалася під опікою Нормана Ґранца. Першу сесію датовано 26 березня. У складі — трубач Чарлі Шейверс, тенор-саксофоніст Фліп Філліпс, піаніст Оскар Пітерсон, гітарист Барні Кессел, басист Рей Браун і барабанщик Елвін Столлер.'],
-   en:['The back-sleeve essay recalls Holiday making her first record, “Your Mother’s Son-in-Law”, with Benny Goodman’s orchestra in 1933. The Czech song titles appear next to her portrait, and a footnote to the personnel identifies the change of drummer.','Titz draws attention to how Holiday reshapes a familiar song: with the rhythm of her phrases, slides between notes and vibrato at the ends of lines. He also credits saxophonist Lester Young with giving her the nickname Lady Day.',
+   en:['The back-sleeve essay recalls Holiday making her first record, “Your Mother’s Son-in-Law”, with Benny Goodman’s orchestra in 1933. The Czech song titles appear next to her portrait, and a footnote to the personnel identifies the change of drummer.','Titzl draws attention to how Holiday reshapes a familiar song: with the rhythm of her phrases, slides between notes and vibrato at the ends of lines. He also credits saxophonist Lester Young with giving her the nickname Lady Day.',
    'A separate column takes the reader to Los Angeles in the spring of 1952, when Holiday recorded under the supervision of Norman Granz. The first date printed is 26 March. It lists Charlie Shavers on trumpet, Flip Phillips on tenor saxophone, Oscar Peterson on piano, Barney Kessel on guitar, Ray Brown on bass and Alvin Stoller on drums.']
   }),
   excerpt:{uk:'Той самий склад, лише за барабанами Дж. К. Герд замінив Елвіна Столлера.',en:'Same line-up, except that J. C. Heard replaced Alvin Stoller on drums.'}
@@ -62,45 +68,35 @@ export const printedSleeves={
   uk:['У нотатці наголошено, що ансамбль під керівництвом Ґюнтера Шуллера повернувся до ранніх оркестровок регтаймів, пов’язаних із Джоном Старком і Д. С. Де Лайлом. У переліку п’єс «The Entertainer» стоїть двічі: платівка дає порівняти два трактування однієї мелодії.'],
   en:['The notes emphasise that Gunther Schuller’s ensemble returned to early ragtime arrangements associated with John Stark and D. S. De Lisle. “The Entertainer” appears twice in the printed list, inviting a comparison of two readings of the same tune.']
  }),
- 5041027:back(5041027,'cs',null,{
-  uk:['У нотатці бахівські транскрипції Стоковського подано як спосіб по-новому почути поліфонію: оркестрові барви змінюють звучання, але не скасовують самої музичної побудови. Наприкінці автор згадує, що запис зробили після виступів Стоковського з Чеською філармонією 1972 року.'],
-  en:['The sleeve presents Stokowski’s Bach transcriptions as another way to hear the polyphony: orchestral colours change its sound without replacing the underlying musical structure. The note closes by saying the recording followed Stokowski’s concerts with the Czech Philharmonic in 1972.']
- }),
- 3765228:back(3765228,'cs','Jaromír Tůma',{
-  uk:['Тума пов’язує назву «Ghost in the Machine» з книжкою Артура Кестлера й переказує, як Стінґ відштовхнувся від її ідей, коли писав пісні. Він також називає Монсеррат місцем запису основної частини альбому, окремо згадуючи «Every Little Thing She Does Is Magic».',
-   'Початок історії Тума датує лютим 1977 року. За кілька місяців після заснування The Police виступили в програмі Cherry Vanilla, а перший сингл «Fall Out» випустили власним коштом. Невдовзі гурт уклав контракт з A&M і з’явився сингл «Roxanne».',
-   'Енді Саммерс прийшов на місце першого гітариста Анрі Падовані. Тума наводить пояснення Саммерса, чому він не квапиться грати соло. Трьом музикантам потрібно заповнити весь простір пісні, тож важливіше добирати гітарні співзвуччя й тембри.',
-   'У текстах Стінга автор чує тривогу через політику, злидні й загрозу війни. Він звертає увагу й на суперечність у назві альбому. Сам Стюарт Коупленд жартував, що техніка в студії іноді наче набуває власної волі. У фіналі платівки звучить його «Darkness», на чеському конверті — «Temnota».'],
-  en:['Tůma connects “Ghost in the Machine” with Arthur Koestler’s book and describes how its ideas fed into Sting’s writing. He also identifies Montserrat as the place where most of the album was recorded, treating “Every Little Thing She Does Is Magic” as the exception.',
-   'Tůma dates the beginning to February 1977. Within months of forming, the Police appeared on a bill with Cherry Vanilla and paid for the release of their first single, “Fall Out”. A deal with A&M and the single “Roxanne” followed.',
-   'Andy Summers took over from the first guitarist, Henri Padovani. Tůma relates Summers’ explanation for his reluctance to play solos. In a trio the players have a whole song’s worth of space to fill, so the colours and voicings of the guitar chords matter more.',
-   'The writer hears fears about politics, poverty and war in Sting’s lyrics. He also finds a second reading of the album title in Stewart Copeland’s joke about studio machinery sometimes developing a mind of its own. Copeland’s “Darkness”, printed here as “Temnota”, closes the record.']
- }),
- 943336:back(943336,'en',null,{
-  uk:['На конверті кожна пісня має власну коротку примітку. Автор згадує, як мотив Клода Дебюссі став «My Reverie» в адаптації Ларрі Клінтона, а Міллер записав її з вокалом Рея Еберлі. Окремо виділено «Runnin’ Wild»: швидкий номер служить прикладом точності оркестру.'],
-  en:['The sleeve gives each track a short note of its own. It traces “My Reverie” from a Claude Debussy melody through Larry Clinton’s adaptation to Miller’s recording with Ray Eberle. “Runnin’ Wild” is singled out as a fast number that shows the orchestra’s precision.']
- }),
- 2916376:{
-  galleryIndex:5,sourcePath:'/gallery/2916376-6.jpg',sourceLanguage:'cs',kind:'summary',author:'Jaromír Tůma',
-  credit:{uk:'Друкована вкладка · Jaromír Tůma',en:'Printed insert · Jaromír Tůma'},
-  text:{
-   uk:['Тума веде від чехословацького видання «Na samém kraji útesu» до гурту, який після перерви повернувся з 90125. У центрі нової історії Тревор Рабін і Тревор Горн: перший прийшов із гітарою та піснями, другий після Buggles і короткого періоду в Yes повернувся вже як продюсер.',
-   'Тума повертається до березня 1980 року. Після відходу Джона Андерсона й Ріка Вейкмана до Стіва Гау, Кріса Сквайра та Алана Вайта приєдналися Джефф Даунс і Тревор Горн. За рік до того їхній дует Buggles підкорив хіт-паради з «Video Killed the Radio Star». Після альбому «Drama» й гастролей гурт розійшовся.',
-   'Кожен із новачків пішов своїм шляхом. Даунс опинився в Asia, а Горн почав працювати в студії з ABC, Малколмом Маклареном і Frankie Goes to Hollywood. Успіх «Owner of a Lonely Heart» приніс відновленому гурту перше місце в американському чарті синглів.',
-   'Автор пропонує почути обидві сторони цих змін уже на першій стороні платівки. Після коротких, гострих вступних звуків хіта варто вслухатися в інструментальну «Cinema», партію баса Сквайра та гітару Рабіна, яку він порівнює з манерою Гау.'],
-   en:['Tůma follows the band from the earlier Czechoslovak issue of Close to the Edge to its comeback with 90125. Two Trevors drive the new chapter: Rabin arrives with guitar and songs, and Horn, formerly of the Buggles and briefly of Yes, returns as producer.',
-   'Tůma goes back to March 1980. After Jon Anderson and Rick Wakeman left, Geoff Downes and Trevor Horn joined Steve Howe, Chris Squire and Alan White. A year earlier the newcomers had been in the charts as the Buggles with “Video Killed the Radio Star”. After Drama and a tour the band broke up.',
-   'The two newcomers took different routes. Downes went on to Asia, while Horn worked in the studio with ABC, Malcolm McLaren and Frankie Goes to Hollywood. “Owner of a Lonely Heart” gave the reunited Yes their first American number one single.',
-   'The writer finds both sides of the transformation on the first side of the record. After the sharp opening sounds of the hit he draws attention to the instrumental “Cinema”, Squire’s bass and Rabin’s guitar, which he compares with Howe’s playing.']
+ 5041027:{
+  ...back(5041027,'cs','Miloš Pokora · 1976',stokowski),
+  kind:'translation',
+  session:{
+   en:['Czech Philharmonic · Leopold Stokowski, conductor',
+    'Side A · Toccata and Fugue in D minor, BWV 565 · Prelude in E-flat minor, BWV 853 · Sacred song from Schemelli’s Hymnal, BWV 486',
+    'Side B · Chorale prelude “We All Believe”, BWV 680 · Chorale from the Easter Cantata, BWV 249 · Passacaglia and Fugue in C minor, BWV 582',
+    'Recorded on 7–8 September 1972 in the studio of the House of Artists, Prague. A co-production with Decca Records, London.',
+    'Recording supervisors — Raymond Few and Zdeněk Zahradník. Sound engineers — Arthur Lilley and Miloslav Kulhan. Editing and technical assistance — George Bettyes and Václav Zamazal.',
+    'Cover © Marta Sonnbergová, 1976 · Supraphon, Gramofonový klub 1 10 1953 · Stereo · ZA'],
+   uk:['Чеська філармонія · Диригент Леопольд Стоковський',
+    'Сторона А · Токата і фуга ре мінор, BWV 565 · Прелюдія мі-бемоль мінор, BWV 853 · Духовна пісня зі співаника Шемеллі, BWV 486',
+    'Сторона Б · Хоральна прелюдія «Віруємо всі», BWV 680 · Хорал із Великодньої кантати, BWV 249 · Пасакалія і фуга до мінор, BWV 582',
+    'Записано 7–8 вересня 1972 року у студії празького Будинку митців спільно з лондонською компанією Decca Records.',
+    'Музична режисура — Реймонд Ф’ю та Зденек Заграднік. Звукорежисура — Артур Ліллі й Мілослав Кулган. Монтаж і технічна допомога — Джордж Беттіс та Вацлав Замазал.',
+    'Обкладинка © Марта Зоннберґова, 1976 · Supraphon, Gramofonový klub 1 10 1953 · Стерео · ZA']
   }
  },
+ 3765228:back(3765228,'cs','Jaromír Tůma',police),
+ 943336:{...back(943336,'en',null,miller),kind:'translation'},
+ 2916376:{
+  galleryIndex:5,sourcePath:'/gallery/2916376-6.jpg',sourceLanguage:'cs',kind:'translation',surface:'insert',author:'Jaromír Tůma',
+  credit:{uk:'Друкована вкладка · Jaromír Tůma',en:'Printed insert · Jaromír Tůma'},
+  text:yes90125
+ },
  4527412:{
-  galleryIndex:5,sourcePath:'/gallery/4527412-6.jpg',sourceLanguage:'en',kind:'summary',
+  galleryIndex:5,sourcePath:'/gallery/4527412-6.jpg',sourceLanguage:'en',kind:'translation',surface:'insert',
   credit:{uk:'Друкована сторінка з біографічними нотатками й кредитами',en:'Printed page with biographies and credits'},
-  text:{
-   uk:['У друкованій біографічній нотатці Еріка Вулфсона названо архітектором проєкту: його захоплення Едґаром Алланом По підказало ідею концептуального альбому. Ендрю Пауелла окремо відзначено не лише за оркестровки: він співавтор сюїти «The Fall of the House of Usher».'],
-   en:['The printed biography casts Eric Woolfson as the project’s architect: his interest in Edgar Allan Poe prompted the concept album. Andrew Powell is credited for more than orchestration; he also co-wrote “The Fall of the House of Usher”.']
-  }
+  text:parsons,session:parsonsSession
  },
  444014:back(444014,'de','Rainer Bratfisch',{
   uk:['Братфіш проводить Клептона від Yardbirds і Bluesbreakers до Cream та сольних робіт. Це не підбірка лише власних композицій: уже перші рядки конверта поруч із назвою пісні друкують її автора, зокрема Дж. Дж. Кейла біля «After Midnight» і Боба Марлі біля «I Shot the Sheriff».'],
@@ -264,8 +260,8 @@ export const printedSleeves={
   en:['Beneath the four songs on side one, the label names David Bowie and Nile Rodgers as producers and Bob Clearmountain as engineer for Fast Forward Productions. Only “China Girl” has a second writer alongside Bowie, Iggy Pop. At the foot of the EMI America label is the line “Made in India”.']
  },{surface:'label',contentType:'credits'}),
  3113449:print(3113449,4,'en',{uk:'Етикетка',en:'Record label'},{
-  uk:['Сторону A відкриває «Rock Around the Clock», а завершує власна пісня Білла Гейлі «Rock-a-Beatin’ Boogie». П’ять записів видано в Югославії за ліцензією шведської Sonet Records. Рецензент — Светолік Яковлєвич, головний редактор — Станко Терзич.'],
-  en:['Side A runs from “Rock Around the Clock” to Bill Haley’s own “Rock-a-Beatin’ Boogie”. The five recordings were pressed in Yugoslavia under licence from Sonet Records of Sweden. The label names Svetolik Jakovljević as reviewer and Stanko Terzić as editor-in-chief.']
+  uk:['RTB · 2221632 · Стерео · SOKOJ · 33 об/хв · Виготовлено в Югославії.', 'На етикетці надруковано імена авторів. A1 — M. C. Freedman, A2 — B. Haley, A. Keefer, C. Cafra, M. Gabler, A3 — Mable Godwin, A4 — Grafton, Keene, Bagby, A5 — Bill Haley.', 'Сторону A відкриває «Rock Around the Clock», а завершує власна пісня Білла Гейлі «Rock-a-Beatin’ Boogie». П’ять записів видано в Югославії за ліцензією шведської Sonet Records. Рецензент — Светолік Яковлєвич, головний редактор — Станко Терзич.'],
+  en:['RTB · 2221632 · Stereo · SOKOJ · 33 rpm · Made in Yugoslavia.', 'Songwriters as printed on the label. A1 — M. C. Freedman, A2 — B. Haley, A. Keefer, C. Cafra, M. Gabler, A3 — Mable Godwin, A4 — Grafton, Keene, Bagby, A5 — Bill Haley.', 'Side A runs from “Rock Around the Clock” to Bill Haley’s own “Rock-a-Beatin’ Boogie”. The five recordings were pressed in Yugoslavia under licence from Sonet Records of Sweden. The label names Svetolik Jakovljević as reviewer and Stanko Terzić as editor-in-chief.']
  },{surface:'label',contentType:'credits'}),
  3114789:print(3114789,2,'en',{uk:'Етикетка',en:'Record label'},{
   uk:['На етикетці CBS перед тривалістю кожної з п’яти пісень першої сторони вказано ще один час. Для «3/4 Time» Тоні Джо Вайта надруковано 0:18 і 4:20, для заголовної пісні Дж. Саллінса — 0:14 і 3:07. На зовнішньому обідку зазначено, що видання виготовлено в Югославії.'],

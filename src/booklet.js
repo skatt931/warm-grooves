@@ -1,5 +1,7 @@
 import {escapeHtml as e,safeUrl} from './catalogue.js';
 import {dossiers} from './editorial-data.js';
+import {pressingDetails} from './pressing-details.js';
+import {credits} from './pressing-credits.js';
 import {printedSleeves} from './printed-sleeve-data.js';
 import {onlineSleeves} from './online-sleeve-data.js';
 
@@ -97,12 +99,14 @@ export function printedSleeveFor(record,lang,pressing=[]){
  if(galleryIndex<0&&!external)return undefined;
  const words=printedWords[lang]??printedWords.en;
  const original=source.sourceLanguage===lang;
- const readMode=words.contentTypes[source.contentType]??(original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind]);
+ const readMode=source.kind==='translation'
+  ? (original?'Original liner notes':lang==='uk'?'Переклад супровідного тексту':'Liner notes in translation')
+  : words.contentTypes[source.contentType]??(original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind]);
  return {
   galleryIndex,secondIndex,external,larger:urlOf(source.sourceImageUrl)?.href,label:words.surfaces[source.surface]??words.label,
   scan:source.sourceFormat==='publisher'?(lang==='uk'?'Оригінальний текст у видавця':'Original text at the label'):words.scan,
   drawing:source.sourceFormat==='publisher'?(lang==='uk'?'Читати чеський оригінал у видавця':'Read the original at the label'):words.drawing,
-  credit:pick(source.credit,lang),
+  credit:pick(source.credit,lang),session:source.session?.[lang],
   language:words.languages[source.sourceLanguage],readMode,text:pick(source.text,lang),
   excerpt:source.excerpt?{text:pick(source.excerpt,lang),label:original?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):words.excerpt}:undefined
  };
@@ -167,9 +171,11 @@ export function printedHistoryBody(printed,lang){
   `<button type="button" class="printed-history-source" data-booklet-photo="${printed.galleryIndex}">${e(printed.drawing)}</button>`;
  const second=printed.secondIndex>=0?` · <button type="button" class="printed-history-source" data-booklet-photo="${printed.secondIndex}">${lang==='uk'?'Друге фото':'Second scan'}</button>`:'';
  return `${readingHead(printed.readMode+language,lang)}
+  ${printed.session?`<h4 class="essay-credit">${e(printed.credit)}</h4>`:''}
   ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
+  ${printed.session?`<div class="session-print">${printed.session.map(p=>`<p>${e(p)}</p>`).join('')}</div>`:''}
   ${printed.excerpt?`<p class="printed-history-type">${e(printed.excerpt.label)}</p><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
-  <p class="printed-history-credit">${e(printed.credit)} · ${link}${second}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>`;
+  <p class="printed-history-credit">${printed.session?'':e(printed.credit)+' · '}${link}${second}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>`;
 }
 
 /** coverMarkup is trusted HTML from the existing local gallery renderer. */
@@ -196,5 +202,19 @@ export function bookletMarkup(record,lang,coverMarkup='',printed) {
    ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
    ${d.sources.length?`<div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div>`:''}</div>`:''}
   </div>
+ </details>`;
+}
+
+export function creditsMarkup(record,lang){
+ const rows=credits[record.id]??[];
+ const note=pressingDetails[record.id];
+ if((!note&&!rows.length)||printedSleeves[record.id]?.session)return '';
+ const ukrainian=lang==='uk';
+ const title=rows.length?(ukrainian?'Учасники й автори видання':'Personnel & credits'):(ukrainian?'Про це видання':'Pressing details');
+ return `<details class="release-credits" lang="${lang}">
+  <summary>${title}</summary>
+  ${note?`<p>${e(note[ukrainian?1:0])}</p>`:''}
+  ${rows.length?`<dl>${rows.map(([en,uk,names])=>`<div><dt>${e(ukrainian?uk:en)}</dt><dd>${e(names)}</dd></div>`).join('')}</dl>`:''}
+  ${anchor(record.url,ukrainian?'Дані цього видання на Discogs':'Edition on Discogs')}
  </details>`;
 }

@@ -109,7 +109,7 @@ test('printed notes show verified bilingual text only with its exact pressing sc
   const images=gallery[id];
   const photo=images[item.galleryIndex];
   assert.ok(photo?.kind==='pressing'&&photo.src===item.sourcePath,id);
-  assert.ok(['excerpt','summary'].includes(item.kind),id);
+  assert.ok(['excerpt','summary','translation'].includes(item.kind),id);
   for(const lang of ['uk','en']){
    const printed=printedSleeveFor(record,lang,images);
    if(item.secondPath){
@@ -157,4 +157,41 @@ test('label reprints and high-resolution photos are correctly described in the o
  assert.equal(elvis.galleryIndex,1);
  assert.match(printedHistoryMarkup(elvis,'uk'),/Фото з вищою роздільністю/);
  assert.match(printedHistoryMarkup(elvis,'uk'),/data-booklet-photo="1"/);
+});
+
+test('long-form liner notes retain both languages and recording information',async()=>{
+ const {printedSleeves}=await import('../src/printed-sleeve-data.js');
+ for(const [id,count] of [[5041027,14],[2916376,12],[943336,14],[4527412,6]]){
+  const sleeve=printedSleeves[id];
+  assert.equal(sleeve.kind,'translation');
+  for(const lang of ['en','uk'])assert.ok(sleeve.text[lang].length>=count,id);
+ }
+ assert.match(printedSleeves[5041027].session.uk.join(' '),/BWV 582/);
+ assert.match(printedSleeves[4527412].session.en.join(' '),/Abbey Road/);
+});
+
+test('pressing credits are localized, attributed, and separate from printed sessions',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const {creditsMarkup}=await import('../src/booklet.js');
+ const {credits}=await import('../src/pressing-credits.js');
+ const {pressingDetails}=await import('../src/pressing-details.js');
+ const catalogue=JSON.parse(await readFile(new URL('../public/collection.json',import.meta.url),'utf8'));
+ for(const key of new Set([...Object.keys(credits),...Object.keys(pressingDetails)])){
+  const record=catalogue.find(r=>r.id===Number(key));
+  assert.equal(new URL(record.url).pathname.split('/')[2].split('-')[0],key);
+  for(const row of credits[key]??[]){
+   assert.equal(row.length,3);
+   assert.ok(row.every(text=>text.trim().length),key);
+  }
+  if(key==='5041027'){
+   assert.equal(creditsMarkup(record,'en'),'');
+   continue;
+  }
+  for(const lang of ['uk','en']){
+   const html=creditsMarkup(record,lang);
+   assert.match(html,/www\.discogs\.com\/release\//);
+   assert.doesNotMatch(html,/undefined/);
+   assert.ok(html.includes('lang="'+lang+'"'));
+  }
+ }
 });

@@ -34,14 +34,17 @@
  display:none;max-height:96dvh;overflow:hidden;padding:0;background:var(--paper);
  color:var(--ink);border:1px solid var(--line);perspective:none;
 }
-#photo-dialog.gallery-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+/* Keep a long record title from setting the minimum width of the image stage. */
+#photo-dialog.gallery-viewer[open]{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+}
 #photo-dialog.gallery-viewer .photo-top{
- position:static;opacity:1;pointer-events:auto;
+ position:static;opacity:1;pointer-events:auto;min-width:0;
  padding:.45rem clamp(.8rem,3vw,1.5rem);gap:1rem;
  font-size:.75rem;line-height:1.35;
 }
 #photo-dialog.gallery-viewer .photo-top strong{
- display:block;color:var(--ink);font-size:.8rem;margin-bottom:.17rem;
+ display:block;color:var(--ink);font-size:.8rem;margin-bottom:.17rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 #photo-dialog.gallery-viewer .photo-top .icon-button{
  flex-shrink:0;min-width:44px;min-height:44px;
@@ -144,7 +147,19 @@
 .gallery-viewer .photo-top .read-sleeve {margin-left:auto}
 .gallery-viewer .photo-top>div {min-width:0}
 .gallery-viewer .photo-top>div span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gallery-viewer .gallery-photo-meta {height:min(4rem,12dvh);align-content:start}
+.gallery-viewer .gallery-photo-meta {height:min(4rem,12dvh);align-content:start;overflow-wrap:anywhere}
+@media (max-width:380px){
+ #photo-dialog.gallery-viewer .photo-top {gap:.45rem;padding-inline:.7rem}
+ .gallery-viewer .photo-top .read-sleeve {max-width:34vw;line-height:1.28}
+}
+@media (max-height:480px) and (orientation:landscape){
+ #photo-dialog.gallery-viewer {width:100%;height:100dvh;max-height:none;max-width:none;border:0}
+ #photo-dialog.gallery-viewer .photo-top {padding-block:0}
+ #photo-dialog.gallery-viewer .gallery-viewer-kit {
+  padding-block:4px max(4px,env(safe-area-inset-bottom));grid-template-columns:auto minmax(0,1fr);align-items:center;
+ }
+ #photo-dialog.gallery-viewer .gallery-photo-meta {grid-column:2;max-height:44px;height:auto}
+}
 #detail-dialog .reading-head>div {display:flex}
 #detail-dialog .reading-head button[data-read-lang] {
  width:44px;min-height:44px;font:12px var(--mono);text-decoration:none;color:var(--muted)

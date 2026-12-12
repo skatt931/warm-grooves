@@ -104,3 +104,16 @@
   from {opacity:.25;transform:translateY(-5px)}
 }
 @keyframes read-verse {from{opacity:.35}}
+
+#detail-dialog .printed-history:has(+ .release-credits) {margin-bottom:0}
+#detail-dialog .session-print {margin:24px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+#detail-dialog .session-print p {font:400 14px/1.65 Manrope,sans-serif;color:var(--muted)}
+#detail-dialog .session-print p:first-child {color:var(--ink);font-weight:600}
+#detail-dialog .essay-credit {font-size:14px;color:var(--rust);margin:0 0 16px}
+#detail-dialog .record-story .release-credits {margin-bottom:26px}
+.release-credits p {margin:0 0 16px;font-size:15px;line-height:1.75}
+.release-credits dl {margin:0}
+.release-credits dl>div {display:grid;grid-template-columns:37% 1fr;gap:16px;align-items:baseline;padding:8px 0}
+.release-credits dt {font-size:13px;color:var(--muted)}
+.release-credits dd {margin:0;font-size:14px;line-height:1.55}
+.release-credits>a {display:inline-flex;align-items:center;color:var(--rust);font-size:13px;min-height:44px;margin:6px 0}
