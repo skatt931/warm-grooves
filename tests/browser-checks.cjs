@@ -48,7 +48,7 @@ async (page) => {
   await page.locator(`.grid-record[data-record="${id}"]`).click();
   assert(await page.locator('#detail-title').textContent(),'Release title '+id);
   assert(await page.locator('.tracklist li').count()>0,'Tracks '+id);
-  assert(await page.locator('.summary').textContent(),'English notes '+id);
+  assert(await page.locator('#album-history .printed-history-body,#album-history .summary').textContent(),'English notes '+id);
   assert(await page.locator('.story-note[data-section="artist"]').count()===1,'English artist notes '+id);
   assert(await page.locator('.story-note[data-section="genre"]').count()===1,'English genre notes '+id);
   assert(await page.locator('.unpacking-sleeve img').evaluate(img=>img.complete&&img.naturalWidth>0),'Local artwork '+id);
@@ -71,7 +71,7 @@ async (page) => {
  assert(await page.locator('.mood-group').count()===1,'Mood filter keeps one shelf');
  assert(await page.getByRole('heading',{name:'Winter Radio 3',exact:true}).count()===1,'Winter Radio contains three releases');
  await page.locator('.grid-record[data-record="6290873"]').click();
- assert(await page.locator('.story-note').count()===6,'All six new English research notes open');
+ assert(await page.locator('#album-history details').count()===2,'Two supplementary folds in English');
  assert(await page.locator('.tracklist li').count()===16,'Christmas exact pressing tracklist');
  await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'УКР',exact:true}).click();
@@ -87,9 +87,9 @@ async (page) => {
  await page.getByRole('button',{name:'Back to the collection',exact:true}).click();
  await page.getByRole('button',{name:'УКР',exact:true}).click();
  await page.locator('.front-sleeve').click();
- assert(await page.locator('.story-note').count()===6,'Ukrainian extended notes');
- await page.locator('.story-note summary').first().click();
- assert(await page.locator('.story-note').first().getAttribute('open')!==null,'Expandable history');
+ assert(await page.locator('#album-history details').count()===2,'Two supplementary folds in Ukrainian');
+ await page.locator('.album-booklet summary').first().click();
+ assert(await page.locator('.album-booklet').first().getAttribute('open')!==null,'Expandable history');
  await page.screenshot({path:'output/playwright/detail-desktop.png'});
  await page.keyboard.press('Escape');
  for(const width of [320,390,768,1024,1440]){

@@ -7,11 +7,17 @@ async page=>{
  await page.goto(base+5041027);
  await page.locator('[data-section=album-history]').click();
  const body=page.locator('.printed-history-body');
- for(const term of ['Miloš Pokora','Fantasia','Berlin','Raymond Few','BWV 582']){
+ for(const term of ['Miloš Pokora','Fantasia','Berlin']){
   assert((await body.innerText()).includes(term),'Missing sleeve detail '+term);
  }
+ const session=page.locator('.release-credits .session-print');
+ await page.locator('.release-credits summary').click();
+ for(const term of ['Raymond Few','BWV 582'])assert((await session.innerText()).includes(term),'Missing session detail '+term);
+ await body.locator('[data-read-lang=cs]').click();
+ assert((await session.innerText()).includes('BWV 582')&&await body.getAttribute('lang')==='cs','Czech program and text');
  await body.locator('[data-read-lang=uk]').click();
- for(const term of ['Фантазі','Берлін','Заграднік']){
+ assert((await session.innerText()).includes('Заграднік'),'Ukrainian session credits');
+ for(const term of ['Фантазі','Берлін']){
   assert((await body.innerText()).includes(term),'Missing Ukrainian translation '+term);
  }
  await body.locator('[data-booklet-photo="1"]').click();

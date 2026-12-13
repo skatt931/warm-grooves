@@ -19,15 +19,13 @@ export function arrangeInserts(dialog,lang,turnTo,cleanupLyrics){
  const cleanupDisclosures=animateDetailDisclosures(dialog);
  const article=dialog.querySelector('.record-story');
  const wrap=(nodes,id)=>{const section=document.createElement('section');section.className='album-insert';section.id=id;nodes[0].before(section);nodes.forEach(n=>section.append(n));return section;};
- const historyHeading=article.querySelector('h3');
- const history=wrap([historyHeading,article.querySelector('.summary'),...article.querySelectorAll('.story-note')],'album-history');
+ const history=article.querySelector('#album-history');
  const tracks=wrap([article.querySelector('.track-heading'),article.querySelector('.tracklist')],'album-tracks');
- const sources=article.querySelector('.source-links');sources.classList.add('album-insert');
  const gallery=dialog.querySelector('.release-gallery');gallery.id='album-photos';gallery.classList.add('album-insert','photo-insert');
  article.insertBefore(gallery,tracks);
  const cleanupTracks=wireTrackChoices(tracks,lang,turnTo);
  const navigation=document.createElement('nav');navigation.className='insert-nav';navigation.setAttribute('aria-label',lang==='uk'?'Розділи альбому':'Album sections');
- const sections=[[history,lang==='uk'?'Історія':'Story'],[gallery,lang==='uk'?'Фото':'Photos'],[tracks,lang==='uk'?'Треки':'Tracks']];
+ const sections=[[history,lang==='uk'?'Нотатки':'Notes'],[gallery,lang==='uk'?'Фото':'Photos'],[tracks,lang==='uk'?'Треки':'Tracks']];
  const setCurrent=id=>{for(const b of navigation.children){if(b.dataset.section===id)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');}};
  const top=dialog.querySelector('.detail-top');
  const chrome=document.createElement('div');chrome.className='detail-chrome';
@@ -50,7 +48,7 @@ export function arrangeInserts(dialog,lang,turnTo,cleanupLyrics){
  for(const [section,label]of sections){
   const button=document.createElement('button');
   button.type='button';button.textContent=label;button.dataset.section=section.id;button.setAttribute('aria-controls',section.id);section.tabIndex=-1;
-  const heading=section.querySelector(':scope > h3');
+  const heading=section.querySelector('h3');
   if(heading){heading.id=section.id+'-heading';section.setAttribute('aria-labelledby',heading.id);}
   button.onclick=()=>{
    dropFlight();

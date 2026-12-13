@@ -17,10 +17,9 @@ async page => {
  const booklet=detail.locator('#album-booklet');
  await booklet.locator('summary').click();
  assert(await detail.locator('#album-history .story-note[data-section="making"]').count()===1,'Studio notes live in Story');
- assert(await booklet.locator('.printed-cover h3').isVisible(),'Booklet identifies the printed scan');
+ assert(await detail.locator('.printed-history [data-booklet-photo="2"]').isVisible(),'Booklet identifies the printed scan');
  assert(await booklet.locator('.editorial-cue').isVisible(),'Booklet includes a listening cue');
- await booklet.locator('img').scrollIntoViewIfNeeded();
- await page.waitForFunction(()=>document.querySelector('#album-booklet img')?.naturalWidth>0);
+ assert(!await booklet.locator('img').count(),'The original scan appears only in the gallery');
  const photo=detail.locator('.gallery-image');
  await photo.click();
  await page.locator('#photo-dialog').waitFor();

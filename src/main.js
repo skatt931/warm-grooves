@@ -1,7 +1,6 @@
 import {curatedShelfMarkup,shelfIdFromUrl,syncCuratedShelf,handleCuratedShelfClick} from './curated-shelf.js';
 import {horizontalWheelDirection,crateKeyDirection,recordIdFromHash} from './navigation.js';
-import {bookletMarkup,bookletFor,printedSleeveFor,printedHistoryMarkup,readingHead,printedHistoryBody,creditsMarkup,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
-import './editorial.css';
+import {bookletMarkup,printedSleeveFor,printedHistoryMarkup,readingHead,creditsMarkup,editorialFor,genericMediaSearch,stripGenericMediaSearch} from './booklet.js';
 import {reduced,lightAlbum,wireCrate,departingSleeve,transferRecord,wireTurntable} from './experience.js';
 import './style.css';
 import './mobile-polish.css';
@@ -22,11 +21,12 @@ import {labelPhoto} from './pressing.js';
 import './collection.css';
 import {trackMarkup,wireLyrics} from './lyrics.js';
 import './folds.css';
+import './editorial.css';
 import {laterKey,laterWords,savedRecords,laterMarkup} from './listen-later.js';
 import './listen-later.css';
 const words = {
- en:{crate:'Record crate',shelf:'From my shelf',hold:'Hold to slow the record',arm:'Tonearm position',archive:'Artist archive',archiveDate:'Photo date',archiveUnknown:'Date not documented',photographs:'Photography',photoHint:'The sleeve, the artists, the era',photo:'Photograph',previousPhoto:'Previous photograph',nextPhoto:'Next photograph',enlarge:'View full size',photoCredit:'Release photographs · Discogs contributors',ukNotes:'Original Ukrainian collection notes',brand:'Warm grooves',tag:'A PERSONAL VINYL COLLECTION',collection:'Collection',about:'A little about it',title:'Some things',italic:'sound better',last:'on vinyl.',intro:'A sleeve to hold. A needle to drop.\nA little time to get lost in the music.',browse:'TAKE YOUR TIME. FIND YOUR RECORD.',records:'records',years:'years of music',countries:'countries',featured:'ON THE SLEEVE',hint:'Scroll or swipe to dig through',search:'Search & filter',filters:'Filters',placeholder:'Artist, album, label…',allGenres:'All genres',allMoods:'All mood stations',moodSort:'By mood',allFormats:'All formats',lp:'Albums / LPs',single:'7-inch singles',order:'Collection order',artist:'Artist A–Z / А–Я',year:'Original year · newest',reset:'Clear filters',empty:'No records in this crate.',emptyText:'Try a different artist or give your filters a fresh start.',back:'Back to the collection',original:'ORIGINAL MATERIAL',pressing:'YOUR PRESSING',country:'COUNTRY / MARKET',label:'LABEL & CATALOGUE',format:'FORMAT',condition:'MEDIA / SLEEVE',rating:'MY RATING',story:'Behind the record',tracks:'Tracks & lyrics',sources:'Sources & artwork',discogs:'View this pressing on Discogs',gallery:'Explore the sleeve & labels',notes:'Collection notes',pause:'Pause rotation',spin:'Spin the record',close:'Close',prev:'Previous record',next:'Next record',random:'Surprise me',footer:'Collected with care. Played with love.',made:'ANALOG SOUL. DIGITAL HOME.',install:'Install collection',offline:'Offline · catalogue and photo previews',ready:'Available offline',aboutTitle:'A small collection.\nA whole world of sound.',aboutText:'This is Ihor’s personal record shelf: Ukrainian releases, progressive rock, jazz, old favourites and unexpected finds. Every pressing has its own place, and every sleeve has a story.',aboutMore:'{count} releases, documented in a personal Discogs catalogue. Pressing dates are kept separate from the original recording dates. Artwork and release details belong to their respective artists, labels and contributors. Listening notes are available in Ukrainian and English.',aboutEnd:'Pick a record. Give it a little time.',results:'matching records',grid:'All records',view:'Explore record',unrated:'Not rated',unknown:'Not documented',motion:'Motion',on:'On',off:'Off'},
- uk:{crate:'Скринька платівок',shelf:'З моєї полиці',hold:'Утримуйте, щоб сповільнити платівку',arm:'Положення тонарма',archive:'Архів виконавця',archiveDate:'Дата фото',archiveUnknown:'Дату не зазначено',photographs:'Фотографії',photoHint:'Конверт, виконавці та епоха',photo:'Фотографія',previousPhoto:'Попереднє фото',nextPhoto:'Наступне фото',enlarge:'На весь екран',photoCredit:'Фотографії видання · спільнота Discogs',ukNotes:'Оригінальні нотатки українською',brand:'Теплий звук',tag:'ОСОБИСТА ВІНІЛОВА КОЛЕКЦІЯ',collection:'Колекція',about:'Трохи про неї',title:'Деякі речі',italic:'краще звучать',last:'на вінілі.',intro:'Взяти конверт. Опустити голку.\nНа мить загубитися в музиці.',browse:'НЕ ПОСПІШАЙТЕ. ЗНАЙДІТЬ СВОЮ ПЛАТІВКУ.',records:'платівок',years:'років музики',countries:'країн',featured:'НА КОНВЕРТІ',hint:'Гортайте коліщатком або свайпом',search:'Пошук і фільтри',filters:'Фільтри',placeholder:'Виконавець, альбом, лейбл…',allGenres:'Усі жанри',allMoods:'Усі станції настрою',moodSort:'За настроєм',allFormats:'Усі формати',lp:'Альбоми / LP',single:'7-дюймові сингли',order:'Порядок колекції',artist:'Виконавець А–Я / A–Z',year:'Рік оригіналу · новіші',reset:'Скинути фільтри',empty:'У цьому ящику поки порожньо.',emptyText:'Спробуйте іншого виконавця або скиньте фільтри.',back:'Назад до колекції',original:'ОРИГІНАЛЬНИЙ МАТЕРІАЛ',pressing:'ВАШЕ ВИДАННЯ',country:'КРАЇНА / РИНОК',label:'ЛЕЙБЛ І КАТАЛОЖНИЙ НОМЕР',format:'ФОРМАТ',condition:'ПЛАТІВКА / КОНВЕРТ',rating:'МОЯ ОЦІНКА',story:'Історія платівки',tracks:'Треки й тексти',sources:'Джерела й оформлення',discogs:'Це видання на Discogs',gallery:'Конверт, розворот та етикетки',notes:'Нотатки колекції',pause:'Зупинити обертання',spin:'Обертати платівку',close:'Закрити',prev:'Попередня платівка',next:'Наступна платівка',random:'Здивуйте мене',footer:'Зібрано дбайливо. Зіграно з любов’ю.',made:'АНАЛОГОВА ДУША. ЦИФРОВИЙ ДІМ.',install:'Встановити колекцію',offline:'Офлайн · каталог і мініатюри',ready:'Доступно офлайн',aboutTitle:'Маленька колекція.\nЦілий світ звуку.',aboutText:'Це особиста полиця Ігоря: українські релізи, прогресивний рок, джаз, давні улюбленці й несподівані знахідки. Кожне видання має своє місце, а кожен конверт — свою історію.',aboutMore:'{count} релізів із особистого каталогу Discogs. Дати конкретного видання відокремлено від дат оригінального матеріалу. Обкладинки й дані належать відповідним виконавцям, лейблам та авторам. Нотатки для прослуховування доступні українською та англійською.',aboutEnd:'Оберіть платівку. Приділіть їй трохи часу.',results:'платівок знайдено',grid:'Усі платівки',view:'Відкрити платівку',unrated:'Без оцінки',unknown:'Не зазначено',motion:'Анімація',on:'Увімк.',off:'Вимк.'}
+ en:{crate:'Record crate',shelf:'From my shelf',hold:'Hold to slow the record',arm:'Tonearm position',archive:'Artist archive',archiveDate:'Photo date',archiveUnknown:'Date not documented',photographs:'Photography',photoHint:'The sleeve, the artists, the era',photo:'Photograph',previousPhoto:'Previous photograph',nextPhoto:'Next photograph',enlarge:'View full size',photoCredit:'Release photographs · Discogs contributors',ukNotes:'Original Ukrainian collection notes',brand:'Warm grooves',tag:'A PERSONAL VINYL COLLECTION',collection:'Collection',about:'A little about it',title:'Some things',italic:'sound better',last:'on vinyl.',intro:'A sleeve to hold. A needle to drop.\nA little time to get lost in the music.',browse:'TAKE YOUR TIME. FIND YOUR RECORD.',records:'records',years:'years of music',countries:'countries',featured:'ON THE SLEEVE',hint:'Scroll or swipe to dig through',search:'Search & filter',filters:'Filters',placeholder:'Artist, album, label…',allGenres:'All genres',allMoods:'All mood stations',moodSort:'By mood',allFormats:'All formats',lp:'Albums / LPs',single:'7-inch singles',order:'Collection order',artist:'Artist A–Z / А–Я',year:'Original year · newest',reset:'Clear filters',empty:'No records in this crate.',emptyText:'Try a different artist or give your filters a fresh start.',back:'Back to the collection',original:'ORIGINAL MATERIAL',pressing:'YOUR PRESSING',country:'COUNTRY / MARKET',label:'LABEL & CATALOGUE',format:'FORMAT',condition:'MEDIA / SLEEVE',rating:'MY RATING',story:'Behind the record',tracks:'Tracks & lyrics',sources:'Sources & artwork',discogs:'View this pressing on Discogs',gallery:'Explore the sleeve & labels',notes:'Collection notes',pause:'Pause rotation',spin:'Spin the record',close:'Close',prev:'Previous record',next:'Next record',random:'Surprise me',footer:'Collected with care. Played with love.',made:'ANALOG SOUL. DIGITAL HOME.',install:'Install collection',offline:'Offline · catalogue and photo previews',ready:'Available offline',aboutTitle:'A small collection.\nA whole world of sound.',aboutText:'This is Ihor’s personal record shelf: Ukrainian releases, progressive rock, jazz, old favourites and unexpected finds. Every pressing has its own place, and every sleeve has a story.',aboutMore:'{count} releases, documented in a personal Discogs catalogue. Pressing dates are kept separate from the original recording dates. Artwork and release details belong to their respective artists, labels and contributors. Read liner notes in Czech, Ukrainian and English.',aboutEnd:'Pick a record. Give it a little time.',results:'matching records',grid:'All records',view:'Explore record',unrated:'Not rated',unknown:'Not documented',motion:'Motion',on:'On',off:'Off'},
+ uk:{crate:'Скринька платівок',shelf:'З моєї полиці',hold:'Утримуйте, щоб сповільнити платівку',arm:'Положення тонарма',archive:'Архів виконавця',archiveDate:'Дата фото',archiveUnknown:'Дату не зазначено',photographs:'Фотографії',photoHint:'Конверт, виконавці та епоха',photo:'Фотографія',previousPhoto:'Попереднє фото',nextPhoto:'Наступне фото',enlarge:'На весь екран',photoCredit:'Фотографії видання · спільнота Discogs',ukNotes:'Оригінальні нотатки українською',brand:'Теплий звук',tag:'ОСОБИСТА ВІНІЛОВА КОЛЕКЦІЯ',collection:'Колекція',about:'Трохи про неї',title:'Деякі речі',italic:'краще звучать',last:'на вінілі.',intro:'Взяти конверт. Опустити голку.\nНа мить загубитися в музиці.',browse:'НЕ ПОСПІШАЙТЕ. ЗНАЙДІТЬ СВОЮ ПЛАТІВКУ.',records:'платівок',years:'років музики',countries:'країн',featured:'НА КОНВЕРТІ',hint:'Гортайте коліщатком або свайпом',search:'Пошук і фільтри',filters:'Фільтри',placeholder:'Виконавець, альбом, лейбл…',allGenres:'Усі жанри',allMoods:'Усі станції настрою',moodSort:'За настроєм',allFormats:'Усі формати',lp:'Альбоми / LP',single:'7-дюймові сингли',order:'Порядок колекції',artist:'Виконавець А–Я / A–Z',year:'Рік оригіналу · новіші',reset:'Скинути фільтри',empty:'У цьому ящику поки порожньо.',emptyText:'Спробуйте іншого виконавця або скиньте фільтри.',back:'Назад до колекції',original:'ОРИГІНАЛЬНИЙ МАТЕРІАЛ',pressing:'ВАШЕ ВИДАННЯ',country:'КРАЇНА / РИНОК',label:'ЛЕЙБЛ І КАТАЛОЖНИЙ НОМЕР',format:'ФОРМАТ',condition:'ПЛАТІВКА / КОНВЕРТ',rating:'МОЯ ОЦІНКА',story:'Історія платівки',tracks:'Треки й тексти',sources:'Джерела й оформлення',discogs:'Це видання на Discogs',gallery:'Конверт, розворот та етикетки',notes:'Нотатки колекції',pause:'Зупинити обертання',spin:'Обертати платівку',close:'Закрити',prev:'Попередня платівка',next:'Наступна платівка',random:'Здивуйте мене',footer:'Зібрано дбайливо. Зіграно з любов’ю.',made:'АНАЛОГОВА ДУША. ЦИФРОВИЙ ДІМ.',install:'Встановити колекцію',offline:'Офлайн · каталог і мініатюри',ready:'Доступно офлайн',aboutTitle:'Маленька колекція.\nЦілий світ звуку.',aboutText:'Це особиста полиця Ігоря: українські релізи, прогресивний рок, джаз, давні улюбленці й несподівані знахідки. Кожне видання має своє місце, а кожен конверт — свою історію.',aboutMore:'{count} релізів із особистого каталогу Discogs. Дати конкретного видання відокремлено від дат оригінального матеріалу. Обкладинки й дані належать відповідним виконавцям, лейблам та авторам. Тексти з конвертів можна читати чеською, українською та англійською.',aboutEnd:'Оберіть платівку. Приділіть їй трохи часу.',results:'платівок знайдено',grid:'Усі платівки',view:'Відкрити платівку',unrated:'Без оцінки',unknown:'Не зазначено',motion:'Анімація',on:'Увімк.',off:'Вимк.'}
 };
 const icons={
  bookmark:'<path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/>',
@@ -59,19 +59,22 @@ document.addEventListener('keydown',event=>{
 
 const countriesUk={'Ukraine':'Україна','Germany':'Німеччина','Czechoslovakia':'Чехословаччина','Japan':'Японія','Europe':'Європа','German Democratic Republic (GDR)':'НДР','UK':'Велика Британія','Turkey':'Туреччина','US':'США','USA & Europe':'США та Європа','India':'Індія','Bulgaria':'Болгарія','Yugoslavia':'Югославія','USSR':'СРСР','Czech Republic':'Чехія'};
 const original=r=>lang==='uk'?r.original:r.originalEn??r.original.replaceAll('1930-ті','1930s').replaceAll('1950-ті','1950s').replaceAll('1960-ті','1960s').replaceAll('1980-ті','1980s').replace('11 квітня 1978','11 April 1978').replace('18 березня 1965','18 March 1965').replace('10–11 січня 1990','10–11 January 1990').replace('1969–1972 записи; 1990 компіляція','1969–1972 recordings; 1990 compilation').replace('барокові твори XVIII ст.; оркестровка Stokowski — XX ст.','18th-century compositions; 20th-century Stokowski orchestrations');
-const country=r=>lang==='uk'?(countriesUk[r.country]||r.country):r.country;
+const countriesCs={Ukraine:'Ukrajina',Germany:'Německo',Czechoslovakia:'Československo',Japan:'Japonsko',Europe:'Evropa','German Democratic Republic (GDR)':'NDR',UK:'Velká Británie',Turkey:'Turecko',US:'USA','USA & Europe':'USA a Evropa',India:'Indie',Bulgaria:'Bulharsko',Yugoslavia:'Jugoslávie',USSR:'SSSR','Czech Republic':'Česko'};
 const summary=r=>lang==='uk'?r.summaryUk:(r.summaryEn||r.summaryUk);
-const storyHeadings={
- uk:{artist:'Виконавець і його сцена',history:'Розширена історія',making:'Як створювали запис',genre:'Як звучить жанр',listening:'На що звернути увагу',edition:'Видання та його оформлення'},
- en:{artist:'The artist and their scene',history:'Extended story',making:'Making the record',genre:'How the genre sounds',listening:'What to listen for',edition:'The pressing and its artwork'}
-};
-function storyNotes(r){
- const notes=lang==='uk'?r.sectionsUk:(r.sectionsEn||{});
- return Object.entries(notes).flatMap(([key,body])=>{
-  const clean=stripGenericMediaSearch(body).trim();if(!clean)return [];
-  return [`<details class="story-note" data-section="${e(key)}"><summary>${e(storyHeadings[lang][key]||key)}</summary>${markdown(clean)}</details>`];
- }).join('');
+function storyNotes(record,printed){
+ const notes=(lang==='uk'?record.sectionsUk:record.sectionsEn)??{};
+ const seen=new Set();
+ const paragraph=key=>{
+  const clean=stripGenericMediaSearch(notes[key]||'').trim();
+  if(!clean||seen.has(clean))return '';
+  seen.add(clean);
+  return `<div class="story-note" data-section="${e(key)}">${markdown(clean)}</div>`;
+ };
+ // A complete first-hand essay already tells the record's history.
+ const context=printed?.kind==='translation'?'':paragraph('history');
+ return paragraph('artist')+context+paragraph('making')+paragraph('genre')+paragraph('listening')+paragraph('edition');
 }
+
 const moodName=key=>moods[key]?.[lang]||t('unknown');
 const cover=(r,cls='',lazy=true)=>`<img class="${cls}" src="${asset(r.cover)}" alt="${e(r.artist)} — ${e(r.title)}" ${lazy?'loading="lazy"':'fetchpriority="high"'} draggable="false" width="600" height="600">`;
 function labelStyle(record, side=0){
@@ -541,18 +544,44 @@ function releaseSources(record){
   return [`<a href="${e(safe)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`];
  }).join('');
 }
-function bookletImage(record,printed){
- const visual=printed??bookletFor(record,lang)?.visual;
- if(!visual)return '';
- const inspect=image=>`<button type="button" class="booklet-photo-open" data-booklet-photo="${visual.galleryIndex}" aria-label="${e(printed?.drawing??(lang==='uk'?'Роздивитися конверт':'Inspect the sleeve'))}">${image}</button>`;
- if(!printed&&visual.galleryIndex===0)return inspect(cover(record));
- const photo=galleries[String(record.id)]?.[visual.galleryIndex];
- if(!photo?.src)return '';
- const src=asset(photo.src);
- const thumb=import.meta.env.DEV?'':asset('/thumbs'+photo.src);
- const image=`<img src="${e(src)}" alt="${e(visual.alt||visual.title||visual.scan)}" loading="lazy" decoding="async" width="${Number(photo.width)||600}" height="${Number(photo.height)||600}">`;
- return inspect(thumb?`<picture><source media="(max-width:760px)" srcset="${e(thumb)}">${image}</picture>`:image);
+function pressingFacts(record,code){
+ const copy=code==='cs'?{pressing:'Vydání',country:'Země',format:'Formát',label:'Vydavatel a číslo',condition:'Deska / obal',rating:'Hodnocení'}:words[code];
+ const countries=code==='cs'?countriesCs:code==='uk'?countriesUk:{};
+ const rows=[['pressing',record.date],['country',countries[record.country]||record.country],['format',record.format],['label',record.label],['condition',record.condition],['rating',record.rating]];
+ return `<dl class="pressing-facts">${rows.filter(([,v])=>v&&!String(v).startsWith('—')).map(([label,value])=>
+  `<div><dt>${e(copy[label])}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>`;
 }
+function mountReading(dialog,record,body){
+ const history=dialog.querySelector('#album-history');
+ const photos=galleries[record.id];
+ const printed=printedSleeveFor(record,lang,photos);
+ const companion=bookletMarkup(record,lang,storyNotes(record,printed),printed);
+ const references=`<div class="source-links" lang="${lang}">${releaseSources(record)}</div>`;
+ const render=code=>{
+  const source=code===lang?printed:printedSleeveFor(record,code,photos);
+  const reading=source?printedHistoryMarkup(source):
+   `<div class="summary" lang="${code}">${readingHead(words[code].notes,code)}${code===lang?body:markdown(code==='uk'?record.summaryUk:record.summaryEn)}</div>`;
+  const current=source?.lang??code;
+  const edition=creditsMarkup(record,current,source,pressingFacts(record,current),references);
+  const open=history.querySelector('.edition-facts')?.open;
+  // Leave the companion and its disclosure state in place on language changes.
+  history.querySelector('.edition-facts')?.remove();
+  history.querySelector('.printed-history,.summary')?.remove();
+  history.insertAdjacentHTML('afterbegin',reading+edition);
+  if(open)history.querySelector('.edition-facts').open=true;
+ };
+ render(lang);
+ history.insertAdjacentHTML('beforeend',companion);
+ history.onclick=event=>{
+  const button=event.target.closest('[data-read-lang]');
+  if(!button||button.getAttribute('aria-pressed')==='true')return;
+  const code=button.dataset.readLang;
+  render(code);
+  history.querySelector(`[data-read-lang="${code}"]`).focus({preventScroll:true});
+ };
+ return !!printed;
+}
+
 function deckMarkup(record,still){
  const rpm=record.format.includes('45 RPM')?45:33;
  return `<div class="turntable ${still?'paused':''}" data-rpm="${rpm}">
@@ -574,43 +603,13 @@ function openRecord(id,updateUrl=true,origin=null,trigger=null){const r=records.
   };
  }
  const {intro,body}=releaseIntro(r);
- const dialog=document.querySelector('#detail-dialog');const still=reduced();const fact=(label,value)=>`<div><dt>${t(label)}</dt><dd>${e(value||t('unknown'))}</dd></div>`;
- dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t(laterOpen?'returnLater':'back')}</button><span class="eyebrow"><span>№ ${String(r.number).padStart(2,'0')} / ${records.length}</span>${bookmark(r)}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${intro}</header><div class="detail-layout"><div class="detail-visual">${deckMarkup(r,still)}<section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><h3>${t('story')}</h3><div class="summary">${body}</div>${storyNotes(r)}${trackMarkup(r,lang,t('tracks'))}<details class="edition-facts"><summary>${lang==='uk'?'Дані цього видання':'Pressing details'}</summary><dl class="pressing-facts">${fact('pressing',r.date)}${fact('country',country(r))}${fact('format',r.format)}${fact('label',r.label)}${r.condition&&r.condition!=='—'?fact('condition',r.condition):''}${r.rating&&!r.rating.startsWith('—')?fact('rating',r.rating):''}</dl></details><div class="source-links"><h3>${t('sources')}</h3>${releaseSources(r)}</div></article></div>`;
+ const dialog=document.querySelector('#detail-dialog');const still=reduced();
+ dialog.innerHTML=`<div class="detail-top"><button class="text-button" data-action="collection-home">${icon('left')}${t(laterOpen?'returnLater':'back')}</button><span class="eyebrow"><span>№ ${String(r.number).padStart(2,'0')} / ${records.length}</span>${bookmark(r)}</span></div><header class="detail-intro"><p class="eyebrow">${e(r.artist)}</p><h2 id="detail-title">${e(r.title)}</h2><div class="detail-tags"><span>${e(original(r))}</span><span>${e(r.genres.join(' / '))}</span>${r.mood?`<span>${e(moodName(r.mood))}</span>`:''}</div>${intro}</header><div class="detail-layout"><div class="detail-visual">${deckMarkup(r,still)}<section class="release-gallery" aria-label="${t('photographs')}"><h3>${t('photographs')}</h3><p>${t('photoHint')}</p><div id="gallery-content"></div></section></div><article class="record-story"><section class="album-insert" id="album-history"></section>${trackMarkup(r,lang,t('tracks'))}</article></div>`;
  delete dialog.dataset.closeTarget;dialog.dataset.hash=`#record-${r.id}`;document.body.classList.add('modal-open');dialog.showModal();dialog.scrollTop=0;
  const turnTo=wireTurntable(dialog,{hold:t('hold'),arm:t('arm'),label:side=>labelStyle(r,side),spin:t('spin'),pause:t('pause')});
+ const hasPrint=mountReading(dialog,r,body);
  arrangeInserts(dialog,lang,turnTo,wireLyrics(dialog,r,lang));
- const printed=printedSleeveFor(r,lang,galleries[String(r.id)]);
- const historySection=dialog.querySelector('#album-history');
- renderGallery(()=>{
-  const fold=historySection.querySelector('.printed-history');
-  if(fold)fold.open=true;
-  dialog.querySelector('[aria-controls="album-history"]').click();
- },!!printed);
- historySection.querySelector(':scope > h3').insertAdjacentHTML('afterend',printedHistoryMarkup(printed,lang));
- const reader=historySection.querySelector(printed?'.printed-history-body':'.summary');
- const collectionText=code=>readingHead(words[code].notes,code)+
-  (code===lang?body:markdown(code==='uk'?r.summaryUk:r.summaryEn));
- if(!printed){
-  reader.lang=lang;
-  reader.innerHTML=collectionText(lang);
- }
- const creditsAfter=printed?reader.closest('details'):reader;
- creditsAfter.insertAdjacentHTML('afterend',creditsMarkup(r,lang));
- reader.onclick=event=>{
-  const code=event.target.closest('[data-read-lang]')?.dataset.readLang;
-  if(!code||reader.lang===code)return;
-  reader.lang=code;
-  const credits=historySection.querySelector('.release-credits');
-  if(credits){
-   const open=credits.open;
-   credits.outerHTML=creditsMarkup(r,code);
-   historySection.querySelector('.release-credits').open=open;
-  }
-  reader.innerHTML=printed?printedHistoryBody(printedSleeveFor(r,code,galleries[String(r.id)]),code):collectionText(code);
-  reader.querySelector(`[data-read-lang="${code}"]`).focus({preventScroll:true});
- };
- if(printed)historySection.querySelector('.summary').insertAdjacentHTML('beforebegin',`<h4 class="history-context">${lang==='uk'?'Контекст від фонотеки':'Editorial context'}</h4>`);
- historySection.insertAdjacentHTML('beforeend',bookletMarkup(r,lang,bookletImage(r,printed),printed));
+ renderGallery(()=>dialog.querySelector('[aria-controls="album-history"]').click(),hasPrint);
  if(isVisibleRect(returnRect))transferRecord(dialog,returnRect,dialog.querySelector('.unpacking-sleeve'),dialog.querySelector('.playing-disc'));else softReveal(dialog);if(updateUrl)history.pushState({wgRecord:true,returnHash:location.hash,historyDocument},'',`#record-${r.id}`);
 }
 function renderGallery(readNotes,hasPrint){

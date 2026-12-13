@@ -37,11 +37,13 @@ The development server intentionally does not register a service worker. Use the
 - Turntable rotation can be paused. The footer motion setting and the operating system's reduced-motion preference are respected.
 - Release URLs such as `/#record-773190` can be bookmarked. Browser back/forward works.
 
-When the exact pressing has readable print, a labelled excerpt or faithful summary is visible directly in Story, in Ukrainian and English, with its own fold control. Choose **Read sleeve notes** from Photos or the full-screen viewer. The УКР and ENG controls change the note independently of the rest of the site. Its source opens the matching scan or the label’s reprint. Notes spanning two scans link to both and require both files to be present. The separate booklet keeps photos and optional listening cues; editorial context is explicitly labelled. Disclosures respect both motion settings.
+**Notes** opens directly on the sleeve text when one is available. **УКР**, **ČES** and **ENG** switch the text and pressing credits between Ukrainian, Czech and English while leaving the site language unchanged. **Original** opens the scan for this pressing. **Read sleeve notes** in the gallery returns to the text. An omission marked `[…]` indicates print that cannot be read from the available sources.
 
-The release’s reading order is **Story → Photos → Tracks**. The explicit **Back to the collection** button returns to the top without dropping filters or the selected editorial shelf. Escape and browser Back retain their contextual dismissal and history behavior.
+**Pressing & credits** collects the edition details, session personnel and sources. **While listening** contains optional listening cues, artist background and related links. Releases with only a label or track list have short guides to the printed details. Releases without a verified print source show the collection’s own bilingual notes.
 
-The walnut deck and pivoting S-shaped tonearm are separate 3D renders. Press the start/stop button, drag the arm, hold the vinyl to slow it down, or flip the record. Playback is visual only. Some booklets include a labelled, optional source or listening link. Nothing autoplays or embeds an external player.
+The release’s reading order is **Notes → Photos → Tracks**. The explicit **Back to the collection** button returns to the top without dropping filters or the selected editorial shelf. Escape and browser Back retain their contextual dismissal and history behavior.
+
+The walnut deck and pivoting S-shaped tonearm are separate 3D renders. Press the start/stop button, drag the arm, hold the vinyl to slow it down, or flip the record. Playback is visual only. Some listening notes include a labelled, optional source or listening link. Nothing autoplays or embeds an external player.
 
 ### Editing the turntable
 
@@ -81,7 +83,8 @@ They cover both languages, every release dialog, mood stations, search, filters,
 - `public/tracklist-supplements.json`: four missing single tracklists obtained from their exact Discogs releases.
 - `public/covers/`: local front covers for all 68 editions.
 - `public/gallery.json` and `public/gallery/`: local pressing photos and artwork with source URLs. The number of available photographs varies by edition. The build generates compact previews into `dist/thumbs` without altering originals.
-- `src/editorial-data.js` contains optional bilingual booklets and vetted media links for the pilot releases, separating album-level narrative from the visible pressing detail. `src/curated-shelf.js` defines editorial routes by stable Discogs ID.
+- `src/readings/` contains trilingual sleeve texts keyed by release ID. `src/printed-sleeve-data.js` and `src/online-sleeve-data.js` identify the matching photographs or publisher reprints. Keep source paths and language versions together for each pressing.
+- `src/editorial-data.js` contains optional bilingual listening notes and vetted media links for the pilot releases, separating album-level narrative from the visible pressing detail. `src/curated-shelf.js` defines editorial routes by stable Discogs ID.
 
 To regenerate metadata after editing the source:
 

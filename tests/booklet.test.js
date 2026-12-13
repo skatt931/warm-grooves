@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bookletFor,bookletMarkup} from '../src/booklet.js';
+import {bookletMarkup,printedSleeveFor,printedHistoryMarkup} from '../src/booklet.js';
 
 test('I Robot keeps its bilingual authored booklet', () => {
   assert.equal(bookletMarkup({id:12112689},'en'), '');
@@ -31,10 +31,10 @@ test('editorial pilots have distinct visual references, bilingual hooks and one 
     assert.ok(entry.media.context);
     assert.equal(new URL(entry.media.url).protocol,'https:');
     assert.equal(genericMediaSearch(entry.media.url),false);
-    const markup=bookletMarkup({id},lang,'<img src="local.jpg" alt="">');
+    const markup=bookletMarkup({id},lang);
     assert.equal((markup.match(/data-editorial-media=/g)||[]).length,1);
     assert.doesNotMatch(markup, /iframe|autoplay/);
-    assert.match(markup, /<figcaption>/);
+    assert.doesNotMatch(markup, /<img|<figure|data-booklet-photo/);
     assert.match(markup, /noopener noreferrer/);
   }
   assert.notEqual(editorialFor({id:5581620},'en').media.url,editorialFor({id:943336},'en').media.url);
@@ -77,64 +77,59 @@ test('pressing-specific figures and needle cues reference real bundled records',
  assert.equal(validEditorialMedia({kind:'archive',url:'http://example.test/recording'}),false);
 });
 
-test('every release has a real booklet in both languages and generic inserts use its own tracklist',async()=>{
+test('every printed source stays with its own pressing and reading language',async()=>{
  const {readFile}=await import('node:fs/promises');
- const catalogue=JSON.parse(await readFile(new URL('../public/collection.json',import.meta.url),'utf8'));
- for(const record of catalogue)for(const lang of ['uk','en']){
-  const info=bookletFor(record,lang);
-  const html=bookletMarkup(record,lang);
-  assert.match(html, /data-booklet-kind="(?:catalogue|editorial)"/,record.title);
-  assert.doesNotMatch(html, /Special:MediaSearch|youtube\.com\/results/);
-  assert.ok(info.story.length,record.title);
-  assert.ok(info.cue,record.title);
-  if(info.kind==='catalogue'){
-   assert.equal(info.visual.galleryIndex,0);
-   assert.ok(record.tracks.some(track=>track.title===info.cue.track&&track.position===info.cue.position),record.title);
-   assert.doesNotMatch(html,/data-editorial-media|https?:\/\//);
-  }
- }
- assert.equal(bookletFor({id:-1,title:'Invalid'},'en'),undefined);
-});
-
-test('printed notes show verified bilingual text only with its exact pressing scan', async()=>{
- const {readFile}=await import('node:fs/promises');
- const {printedSleeveFor,printedHistoryMarkup}=await import('../src/booklet.js');
  const {printedSleeves}=await import('../src/printed-sleeve-data.js');
+ const {onlineSleeves}=await import('../src/online-sleeve-data.js');
  const read=file=>readFile(new URL('../public/'+file,import.meta.url),'utf8').then(JSON.parse);
  const [catalogue,gallery]=await Promise.all([read('collection.json'),read('gallery.json')]);
- assert.ok(Object.keys(printedSleeves).length>0);
- for(const [id,item] of Object.entries(printedSleeves)){
-  const record=catalogue.find(r=>String(r.id)===id);
-  assert.ok(record,id);
+ const counts={reference:0,translation:0,partial:0,editorial:0};
+ for(const record of catalogue){
+  const id=record.id;
+  const item=printedSleeves[id]??onlineSleeves[id];
   const images=gallery[id];
-  const photo=images[item.galleryIndex];
-  assert.ok(photo?.kind==='pressing'&&photo.src===item.sourcePath,id);
-  assert.ok(['excerpt','summary','translation'].includes(item.kind),id);
-  for(const lang of ['uk','en']){
-   const printed=printedSleeveFor(record,lang,images);
-   if(item.secondPath){
-    assert.equal(images[printed.secondIndex].src,item.secondPath);
-    assert.equal(printedSleeveFor(record,lang,images.filter(photo=>photo.src!==item.secondPath)),undefined);
-   }
-   assert.deepEqual(printed.text,item.text[lang]);
-   assert.ok(printed.text.every(p=>p.trim().length>20),id);
-   assert.ok(printed.readMode&&printed.credit&&printed.language,id);
-   const html=bookletMarkup(record,lang,'<img alt="scan">',printed);
-   assert.match(html,/data-booklet-source="pressing"/);
-   assert.doesNotMatch(html,/class="printed-history"/);
-   const readable=printedHistoryMarkup(printed,lang);
-   assert.match(readable,/class="printed-history"/);
-   assert.match(readable,/<details class="printed-history" open>/);
-   assert.match(readable,/data-booklet-photo="/);
-   assert.doesNotMatch(html,/Зазирни за лаштунки|Go behind the sessions/);
-   assert.equal(printedSleeveFor(record,lang,[]),undefined);
-   const moved=[photo,...images.filter(p=>p!==photo)];
-   assert.equal(printedSleeveFor(record,lang,moved).galleryIndex,0);
-   assert.match(bookletMarkup(record,lang),/data-booklet-source="editorial"/);
+  const uk=printedSleeveFor(record,'uk',images);
+  if(!item){
+   assert.equal(uk,undefined);
+   counts.editorial++;
+   continue;
   }
-  assert.notDeepEqual(item.text.uk,item.text.en);
-  await readFile(new URL('../public'+item.sourcePath,import.meta.url));
+  assert.ok(uk,id);
+  counts[uk.kind]++;
+  assert.equal(uk.lang,'uk',id);
+  if(item.sourcePath){
+   const photo=images[uk.galleryIndex];
+   assert.ok(photo.kind==='pressing'&&photo.src===item.sourcePath,id);
+   await readFile(new URL('../public'+item.sourcePath,import.meta.url));
+   const moved=[photo,...images.filter(p=>p!==photo)];
+   assert.equal(printedSleeveFor(record,'cs',moved).galleryIndex,0);
+   if(!item.sourceUrl)assert.equal(printedSleeveFor(record,'uk',[]),undefined);
+  }
+  if(item.secondPath){
+   assert.equal(images[uk.secondIndex].src,item.secondPath);
+   assert.equal(printedSleeveFor(record,'uk',images.filter(p=>p.src!==item.secondPath)),undefined);
+  }
+  assert.deepEqual(uk.languages,['uk','cs','en'],id);
+  for(const lang of uk.languages){
+   const printed=printedSleeveFor(record,lang,images);
+   assert.equal(printed.lang,lang,id);
+   assert.ok(printed.credit&&printed.language,id);
+   const html=printedHistoryMarkup(printed);
+   assert.match(html,/<article class="printed-history"/);
+   assert.doesNotMatch(html,/<details|undefined/);
+   assert.ok(html.includes('data-read-lang="'+lang+'" aria-pressed="true"'));
+   assert.match(html,/data-booklet-photo=|data-online-sleeve/);
+   assert.ok(printed.text.length&&printed.text.every(p=>p.trim()),id);
+   if(printed.kind==='partial')assert.match(printed.text.join(' '),/\[…\]/);
+   else assert.doesNotMatch(html,/\[…\]/);
+   assert.equal(html.includes('class="print-gap"'),printed.kind==='partial'||id===24459266);
+   if(lang!=='uk')assert.notDeepEqual(printed.text,uk.text,id);
+  }
  }
+ assert.equal(counts.reference,34);
+ assert.equal(counts.editorial,1);
+ assert.equal(counts.translation,31);
+ assert.equal(counts.partial,2);
 });
 
 test('a verified external photo opens the original without borrowing an unrelated gallery image',async()=>{
@@ -161,13 +156,16 @@ test('label reprints and high-resolution photos are correctly described in the o
 
 test('long-form liner notes retain both languages and recording information',async()=>{
  const {printedSleeves}=await import('../src/printed-sleeve-data.js');
- for(const [id,count] of [[5041027,14],[2916376,12],[943336,14],[4527412,6]]){
-  const sleeve=printedSleeves[id];
+ const {readingFor}=await import('../src/readings/index.js');
+ for(const [id,count] of [[5041027,13],[2916376,12],[943336,14],[4527412,6],[3765228,8],[3615256,8],[2696919,8],[6236802,18],[1880076,9],[444014,8]]){
+  const sleeve=readingFor(id,printedSleeves[id]);
   assert.equal(sleeve.kind,'translation');
-  for(const lang of ['en','uk'])assert.ok(sleeve.text[lang].length>=count,id);
+  for(const lang of ['en','uk','cs']){
+   assert.ok(sleeve.text[lang].length>=count,id);
+   if(id===5041027)assert.match(sleeve.session[lang].join(' '),/BWV 582/);
+   if(id===4527412)assert.match(sleeve.session[lang].join(' '),/Abbey Road/);
+  }
  }
- assert.match(printedSleeves[5041027].session.uk.join(' '),/BWV 582/);
- assert.match(printedSleeves[4527412].session.en.join(' '),/Abbey Road/);
 });
 
 test('pressing credits are localized, attributed, and separate from printed sessions',async()=>{
@@ -183,11 +181,7 @@ test('pressing credits are localized, attributed, and separate from printed sess
    assert.equal(row.length,3);
    assert.ok(row.every(text=>text.trim().length),key);
   }
-  if(key==='5041027'){
-   assert.equal(creditsMarkup(record,'en'),'');
-   continue;
-  }
-  for(const lang of ['uk','en']){
+  for(const lang of ['uk','en','cs']){
    const html=creditsMarkup(record,lang);
    assert.match(html,/www\.discogs\.com\/release\//);
    assert.doesNotMatch(html,/undefined/);

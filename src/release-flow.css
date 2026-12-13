@@ -5,6 +5,7 @@
 #detail-dialog .record-story {min-width:0;padding:0;border:0}
 #detail-dialog #album-history {margin-top:0}
 #detail-dialog #album-photos,#detail-dialog #album-tracks {margin-top:clamp(2rem,4vw,3rem)}
+#detail-dialog #album-tracks {padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
 #detail-dialog .photo-insert {max-width:none}
 /* A focusable landmark is the reading destination, not a boxed control. */
 #detail-dialog .album-insert[tabindex="-1"]:focus {outline:0}

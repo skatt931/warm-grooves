@@ -11,19 +11,21 @@ async page=>{
  await booklet.locator('summary').waitFor();
  assert(await booklet.getAttribute('open')===null,'Insert opens folded');
  await historyTab.click();
- assert(await history.getByText(/винайдення колеса/i).isVisible(),'Ukrainian printed text is visible in History while booklet stays folded');
- assert(await history.evaluate(el=>el.open&&!el.parentElement.closest('details')&&el.getBoundingClientRect().top<innerHeight),'Clicking History leads to the actual printed text');
+ assert(await history.getByText(/винайденням нею колеса/i).isVisible(),'Ukrainian printed text is visible in History while booklet stays folded');
+ assert(await history.evaluate(el=>!el.closest('details')&&el.getBoundingClientRect().top<innerHeight),'Clicking History leads to the actual printed text');
  assert(await booklet.getAttribute('open')===null,'No additional click is required');
- await history.locator('summary').click();
- assert(!await history.locator('.printed-history-body').isVisible(),'The text can be folded independently');
- await history.locator('summary').focus();
+ assert(await page.locator('#album-history details').count()===2,'Only the companion and edition fold');
+ assert(!await page.locator('#album-history [data-section=history]').count(),'Complete notes replace the editorial history');
+ await history.locator('[data-read-lang=cs]').focus();
  await page.keyboard.press('Enter');
- assert(await history.getByText(/винайдення колеса/i).isVisible(),'Keyboard can reopen the exact same inline note');
-
+ assert(await history.getAttribute('lang')==='cs'&&await history.locator('p').count()===8,'Keyboard opens the full Czech text');
+ assert(await page.locator('html').getAttribute('lang')==='uk','Room language stays Ukrainian');
+ assert(await history.locator('[data-read-lang=cs]').evaluate(el=>document.activeElement===el),'Switching preserves focus');
+ await history.locator('[data-read-lang=uk]').click();
  await booklet.locator('summary').focus();
  await page.keyboard.press('Enter');
  assert(await booklet.locator('a').first().isVisible(),'The separate insert still opens and has listening links');
- assert(!(await booklet.textContent()).includes('винайдення колеса'),'Do not duplicate the article inside the insert');
+ assert(!(await booklet.textContent()).includes('винайденням нею колеса'),'Do not duplicate the article inside the insert');
  assert(await page.locator('#detail-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth),'No horizontal overflow');
  const photo=page.locator('.gallery-image img');
  await photo.scrollIntoViewIfNeeded();
@@ -31,9 +33,9 @@ async page=>{
  assert(await page.locator('.gallery-thumbnails button').count()>=7,'Pressing gallery remains intact');
  await page.keyboard.press('Escape');
  await page.locator('#detail-dialog').waitFor({state:'hidden'});
- await page.goto(base+'?fallback=1#record-2397207');
+ await page.goto(base+'?fallback=1#record-38300811');
  await page.locator('#detail-dialog[open] #detail-title').waitFor();
- assert(await page.locator('#detail-title').textContent()==='Скриня','Reached fallback release');
+ assert(await page.locator('#detail-title').textContent()==='Перша Карпатська Симфонія','Reached fallback release');
  assert(await history.count()===0,'No invented print block');
  assert(await page.locator('#album-booklet[data-booklet-source="editorial"]').count()===1,'Unverified releases keep the editorial fallback');
  for(const lang of ['uk','en']){
@@ -42,7 +44,7 @@ async page=>{
   await historyTab.click();
   assert(await booklet.getAttribute('open')===null,'Booklet never hides the original text');
   assert((await history.locator('.printed-history-type').first().textContent()).includes(lang==='uk'?'чеська':'Czech'),'Verified Czech printed note is localized');
-  assert(await history.getByText(lang==='uk'?/Лестера Янґа/:/Lester Young/).isVisible(),'Article text is shown, not just a photo or label');
+  assert(await history.getByText(/Your Mother’s Son-in-law/i).isVisible(),'Article text is shown, not just a photo or label');
   const scan=history.locator('[data-booklet-photo]');
   assert(await scan.getAttribute('data-booklet-photo')==='1','Printed note opens its exact gallery image');
   await scan.click();
@@ -63,7 +65,7 @@ async page=>{
  assert((await history.locator('a[data-online-sleeve]').textContent()).includes('у видавця'),'Publisher reprint is not mislabeled as a photo');
  await page.goto(base+'?opus=1#record-1727151');
  await historyTab.click();
- assert(await history.getByText(/Тупело до Мемфіса/).isVisible(),'Expanded printed Opus prose is visible');
+ assert(await history.getByText(/Тупело/).isVisible(),'Expanded printed Opus prose is visible');
  assert(await history.locator('[data-booklet-photo]').getAttribute('data-booklet-photo')==='1','Local scan attached to exact Elvis pressing');
  assert((await history.getByRole('link',{name:'Фото з вищою роздільністю'}).getAttribute('href')).includes('9113-0625'),'Cleaner scan of the same version is linked');
  console.log('PASS: original text within open bilingual History, booklet remains optional, exact sources and honest fallback.');

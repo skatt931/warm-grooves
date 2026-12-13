@@ -1,3 +1,5 @@
+import {readingFor} from './readings/index.js';
+import {rolesCs,detailsCs} from './readings/edition-cs.js';
 import {escapeHtml as e,safeUrl} from './catalogue.js';
 import {dossiers} from './editorial-data.js';
 import {pressingDetails} from './pressing-details.js';
@@ -78,62 +80,49 @@ export function editorialFor(record,lang) {
  };
 }
 
-const catalogueWords={
- uk:{label:'Вкладка з фонотеки',fallback:'Редакційна нотатка · не з конверта',studio:'02 / Про цей запис',front:'Лицьова обкладинка',cover:'Обкладинка цього видання',edition:'Видання у фонотеці',opener:'Почни з першої доріжки: так починається саме це видання.',sideB:'Переверни платівку:',next:'Якщо хочеться продовжити:'},
- en:{label:'Collection insert',fallback:'Editorial note · not from the sleeve',studio:'02 / About the record',front:'Front cover',cover:'Cover of this edition',edition:'Collection pressing',opener:'Start with the opening track to hear how this edition begins.',sideB:'Flip the record for:',next:'To keep listening:'}
+const textUi={
+ uk:{band:'На смузі',notes:'З конверта',credits:'З видання',tracklist:'На обкладинці',label:'З етикетки',insert:'З вкладки',
+  editorial:'Про платівку',language:'Мова нотаток',scan:'Оригінал',second:'Друге фото',large:'Фото з вищою роздільністю',publisher:'Читати чеський оригінал у видавця',
+  partial:'Пропуски в доступному тексті позначено […].',edition:'Видання й учасники',
+  languages:{ru:'російська',bg:'болгарська',nl:'нідерландська',ja:'японська',cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
+ cs:{band:'Na pásce',notes:'Z obalu',credits:'Údaje z vydání',tracklist:'Na obalu',label:'Z etikety',insert:'Z přílohy',
+  editorial:'O desce',language:'Jazyk textu',scan:'Originál',second:'Druhá fotografie',large:'Fotografie ve vyšším rozlišení',publisher:'Český originál u vydavatele',
+  partial:'Chybějící pasáže jsou označeny […].',edition:'Vydání a účinkující',
+  languages:{ru:'ruština',bg:'bulharština',nl:'nizozemština',ja:'japonština',cs:'čeština',sk:'slovenština',en:'angličtina',uk:'ukrajinština',de:'němčina',fr:'francouzština',tr:'turečtina',pl:'polština',it:'italština'}},
+ en:{band:'Sleeve strip',notes:'Liner notes',credits:'On the sleeve',tracklist:'On the cover',label:'On the label',insert:'From the insert',
+  editorial:'About the record',language:'Reading language',scan:'Original',second:'Second scan',large:'Higher-resolution photo',publisher:'Read the original at the label',
+  partial:'Gaps in the available text are marked […].',edition:'Pressing & credits',
+  languages:{ru:'Russian',bg:'Bulgarian',nl:'Dutch',ja:'Japanese',cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
 };
-const cleanCatalogueText=value=>typeof value==='string'?stripGenericMediaSearch(value).split(/\n\s*\n/).map(paragraph=>paragraph
- .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s*[-*]\s+/gm,'').replace(/\*\*/g,'').trim()).find(Boolean):undefined;
-
-const printedWords={
- uk:{label:'З конверта цього видання',surfaces:{label:'З етикетки платівки',insert:'З вкладки цього видання'},contentTypes:{credits:'Вихідні дані з оригіналу',tracklist:'Як надруковано треклист'},excerpt:'Переклад уривка',summary:'Стислий переказ оригіналу',scan:'Фото з оригінальним текстом',drawing:'Роздивитися оригінальний текст',languages:{ru:'російська',bg:'болгарська',nl:'нідерландська',ja:'японська',cs:'чеська',sk:'словацька',en:'англійська',uk:'українська',de:'німецька',fr:'французька',tr:'турецька',pl:'польська',it:'італійська'}},
- en:{label:'From this pressing',surfaces:{label:'From the record label',insert:'From the original insert'},contentTypes:{credits:'Credits on the original',tracklist:'How the tracks are printed'},excerpt:'Translated excerpt',summary:'Summary of the original text',scan:'Scan of the original text',drawing:'Inspect the original text',languages:{ru:'Russian',bg:'Bulgarian',nl:'Dutch',ja:'Japanese',cs:'Czech',sk:'Slovak',en:'English',uk:'Ukrainian',de:'German',fr:'French',tr:'Turkish',pl:'Polish',it:'Italian'}}
+const sourceCs={
+ 380174:'D. Uchov · vnitřní strana obalu',773190:'Úvodní text a údaje z rozkládacího obalu',
+ 2012409:'Miloš Skalka · 1987',3925223:'Česká příloha Supraphonu',4492798:'Původní text vydavatelství Capitol',
+ 4527412:'Životopisy a údaje o nahrávce',5515083:'Životopisná data Edgara Allana Poea',6236802:'Andrej Gavrilov · Melodija',
+ 7460489:'Supraphon 1113 3226 · 1983',32903040:'Páska na obalu edice Target',34906838:'Japonská páska obi · Project Re:Vinyl'
 };
+const languageNames={uk:['УКР','Українська'],cs:['ČES','Čeština'],en:['ENG','English']};
 export function printedSleeveFor(record,lang,pressing=[]){
- const source=printedSleeves[record?.id]??onlineSleeves[record?.id];
- if(!source)return undefined;
- const galleryIndex=typeof source.sourcePath==='string'?pressing.findIndex(photo=>photo.src===source.sourcePath):-1;
+ const raw=printedSleeves[record?.id]??onlineSleeves[record?.id];
+ if(!raw)return;
+ const source=readingFor(record.id,raw);
+ const galleryIndex=source.sourcePath?pressing.findIndex(photo=>photo.src===source.sourcePath):-1;
  const secondIndex=source.secondPath?pressing.findIndex(photo=>photo.src===source.secondPath):-1;
- if(source.secondPath&&secondIndex<0)return undefined;
+ if(source.secondPath&&secondIndex<0)return;
  const external=galleryIndex<0?urlOf(source.sourceUrl)?.href:undefined;
- if(galleryIndex<0&&!external)return undefined;
- const words=printedWords[lang]??printedWords.en;
- const original=source.sourceLanguage===lang;
- const readMode=source.kind==='translation'
-  ? (original?'Original liner notes':lang==='uk'?'Переклад супровідного тексту':'Liner notes in translation')
-  : words.contentTypes[source.contentType]??(original?(source.kind==='excerpt'?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):(lang==='uk'?'Стислий переказ':'Condensed notes')):words[source.kind]);
+ if(galleryIndex<0&&!external)return;
+ const languages=Object.keys(languageNames).filter(code=>source.text[code]?.length);
+ const code=languages.includes(lang)?lang:languages[0]??lang;
+ const words=textUi[code];
+ const credit=source.author??source.credit?.[code]??sourceCs[record.id]??'Zadní strana obalu';
  return {
-  galleryIndex,secondIndex,external,larger:urlOf(source.sourceImageUrl)?.href,label:words.surfaces[source.surface]??words.label,
-  scan:source.sourceFormat==='publisher'?(lang==='uk'?'Оригінальний текст у видавця':'Original text at the label'):words.scan,
-  drawing:source.sourceFormat==='publisher'?(lang==='uk'?'Читати чеський оригінал у видавця':'Read the original at the label'):words.drawing,
-  credit:pick(source.credit,lang),session:source.session?.[lang],
-  language:words.languages[source.sourceLanguage],readMode,text:pick(source.text,lang),
-  excerpt:source.excerpt?{text:pick(source.excerpt,lang),label:original?(lang==='uk'?'Уривок оригіналу':'Excerpt in the original language'):words.excerpt}:undefined
+  galleryIndex,secondIndex,external,larger:urlOf(source.sourceImageUrl)?.href,
+  label:words[source.surface]??words[source.contentType]??words.notes,
+  drawing:source.sourceFormat==='publisher'?words.publisher:words.scan,
+  credit,session:source.session?.[code],lang:code,languages,notice:source.transcriptionNote?.[code],
+  language:words.languages[source.sourceLanguage],kind:source.kind,text:source.text[code]??[]
  };
 }
 
-export function bookletFor(record,lang) {
- const authored=editorialFor(record,lang);
- if(authored)return {...authored,kind:'editorial'};
- if(!(Number.isSafeInteger(record?.id)&&record.id>0&&typeof record.title==='string'&&record.title.trim()))return undefined;
- const uk=lang==='uk';
- const words=catalogueWords[uk?'uk':'en'];
- const sections=(uk?record.sectionsUk:record.sectionsEn)??{};
- const summary=cleanCatalogueText(uk?record.summaryUk:record.summaryEn);
- const context=['history','making','genre','artist'].map(key=>cleanCatalogueText(sections[key])).find(paragraph=>paragraph&&paragraph!==summary);
- const tracks=(Array.isArray(record.tracks)?record.tracks:[]).filter(track=>typeof track?.title==='string'&&track.title.trim()&&(!track.position||/^(?:[A-Z]+[0-9]+|[0-9]+(?:[-.][0-9]+)*|[A-Z])$/i.test(track.position.trim())));
- const opening=tracks[0];
- const flip=tracks.find(track=>/^B1?$/i.test(track.position?.trim()||''));
- const second=flip&&flip!==opening?flip:tracks[1];
- const cue=opening?{track:opening.title,position:opening.position,note:words.opener,
-  next:second?{track:second.title,position:second.position,label:second===flip?words.sideB:words.next}:undefined}:undefined;
- const metadata=[record.date,record.label,record.format].filter(value=>typeof value==='string'&&value.trim()&&value!=='—');
- return {
-  kind:'catalogue',title:record.title,year:/\b\d{4}\b/.exec(record.date||'')?.[0],
-  visual:{galleryIndex:0,title:(ui[lang]??ui.en).look,alt:words.front,credit:words.cover,description:metadata.length?words.edition+': '+metadata.join(' · '):''},
-  story:[summary,context].filter(Boolean),cue,sources:[]
- };
-}
 
 export function editorialAuditLinks() {
  return Object.keys(dossiers).flatMap(id=>{
@@ -148,73 +137,70 @@ export function editorialAuditLinks() {
 
 const anchor=(url,label,decoration='')=>`<a ${decoration}href="${e(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`;
 
-/** The printed material stays in History and starts open; readers can fold it. */
-export function printedHistoryMarkup(printed,lang){
- if(!printed)return '';
- return `<details class="printed-history" open>
-  <summary id="printed-history-title">${e(printed.label)}</summary>
-  <div class="printed-history-body" lang="${lang}">${printedHistoryBody(printed,lang)}</div>
- </details>`;
-}
-
-export function readingHead(label,lang){
- const option=(code,name)=>`<button type="button" lang="${code}" data-read-lang="${code}" aria-pressed="${lang===code}">${name}</button>`;
- return `<div class="reading-head">
-   <p class="printed-history-type">${e(label)}</p>
-   <div role="group" aria-label="${lang==='uk'?'Мова нотаток':'Reading language'}">${option('uk','УКР')}${option('en','ENG')}</div>
+export function readingHead(label,lang,languages=['uk','en']){
+ const option=code=>{
+  const [short,name]=languageNames[code];
+  return `<button type="button" lang="${code}" title="${name}" aria-label="${name}" data-read-lang="${code}" aria-pressed="${lang===code}">${short}</button>`;
+ };
+ return `<div class="reading-head"><h3 id="album-history-heading">${e(label)}</h3>
+   ${languages.length>1?`<div role="group" aria-label="${textUi[lang].language}">${languages.map(option).join('')}</div>`:''}
   </div>`;
 }
 
-export function printedHistoryBody(printed,lang){
- const language=printed.language?` · ${printed.language}`:'';
- const link=printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):
-  `<button type="button" class="printed-history-source" data-booklet-photo="${printed.galleryIndex}">${e(printed.drawing)}</button>`;
- const second=printed.secondIndex>=0?` · <button type="button" class="printed-history-source" data-booklet-photo="${printed.secondIndex}">${lang==='uk'?'Друге фото':'Second scan'}</button>`:'';
- return `${readingHead(printed.readMode+language,lang)}
-  ${printed.session?`<h4 class="essay-credit">${e(printed.credit)}</h4>`:''}
-  ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
-  ${printed.session?`<div class="session-print">${printed.session.map(p=>`<p>${e(p)}</p>`).join('')}</div>`:''}
-  ${printed.excerpt?`<p class="printed-history-type">${e(printed.excerpt.label)}</p><blockquote>${e(printed.excerpt.text)}</blockquote>`:''}
-  <p class="printed-history-credit">${printed.session?'':e(printed.credit)+' · '}${link}${second}${printed.larger?` · ${anchor(printed.larger,lang==='uk'?'Фото з вищою роздільністю':'Higher-resolution photo')}`:''}</p>`;
+export function printedHistoryMarkup(printed){
+ if(!printed)return '';
+ const {lang,kind,credit,language,external,drawing,galleryIndex,secondIndex,larger}=printed;
+ const words=textUi[lang];
+ const scan=(index,label)=>`<button type="button" class="printed-history-source" data-booklet-photo="${index}">${e(label)}</button>`;
+ const links=[external?anchor(external,drawing,'data-online-sleeve '):scan(galleryIndex,drawing)];
+ if(secondIndex>=0)links.push(scan(secondIndex,words.second));
+ if(larger)links.push(anchor(larger,words.large));
+ const notice=kind==='partial'?words.partial:printed.notice;
+ return `<article class="printed-history" data-reading="${kind}" lang="${lang}">
+   <div class="printed-history-body" lang="${lang}">
+    ${readingHead(printed.label,lang,printed.languages)}
+    <div class="print-caption">
+     <span class="printed-history-type">${e(credit)} · ${e(language)}</span>
+     <span class="print-links">${links.join(' · ')}</span>
+    </div>
+    ${notice?`<p class="print-gap">${e(notice)}</p>`:''}
+    ${printed.text.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}
+   </div>
+  </article>`;
 }
 
-/** coverMarkup is trusted HTML from the existing local gallery renderer. */
-export function bookletMarkup(record,lang,coverMarkup='',printed) {
- const d=bookletFor(record,lang);
- if(!d)return '';
- const words=ui[lang]||ui.en;
- const base=d.kind==='catalogue'?(catalogueWords[lang]||catalogueWords.en):words;
- const m=d.media,c=d.cue;
- const cueText=cue=>[cue.position,cue.track].filter(Boolean).map(e).join(' · ');
- return `<details class="album-booklet" id="album-booklet" data-booklet-kind="${d.kind}" data-booklet-source="${printed?'pressing':'editorial'}" aria-labelledby="booklet-title">
-  <summary>${lang==='uk'?'Буклет':'Album booklet'}</summary>
-  <div class="booklet-head"><span class="booklet-kicker">${e(printed?.label??(catalogueWords[lang]??catalogueWords.en).fallback)}${d.year?` · ${e(d.year)}`:''}</span>
-   <strong id="booklet-title">${e(printed?record.title:d.title)}</strong></div>
-  <div class="booklet-pages">
-   ${printed?`<div class="booklet-cover-page printed-cover"><h3>${e(printed.scan)}</h3>
-    <figure>${printed.external?anchor(printed.external,printed.drawing,'data-online-sleeve '):coverMarkup}<figcaption>${e(printed.credit)}</figcaption></figure>
-   </div>`:`<div class="booklet-cover-page"><h3>${e(d.visual.title)}</h3>
-    ${coverMarkup?`<figure>${coverMarkup}<figcaption>${e(d.visual.credit)}</figcaption></figure>`:`<small>${e(d.visual.credit)}</small>`}
-    ${d.visual.description?`<p>${e(d.visual.description)}</p>`:''}
-   </div>
-   ${d.story.length?`<div><h3>${e(base.studio)}</h3>${d.story.map(paragraph=>`<p>${e(paragraph)}</p>`).join('')}</div>`:''}`}
-   ${c?`<div><h3>${e(printed?(lang==='uk'?'Підказка до прослуховування · від фонотеки':'Listening cue · editorial'):words.listen)}</h3><span class="editorial-cue">${cueText(c)}</span><p>${e(c.note)}</p>${c.next?`<p>${e(c.next.label)} <strong>${cueText(c.next)}</strong></p>`:''}
-   ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
-   ${d.sources.length?`<div class="booklet-links editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join('')}</div>`:''}</div>`:''}
+// One companion keeps the collection's listening cues apart from the author's text.
+export function bookletMarkup(record,lang,notes='',printed){
+ const d=editorialFor(record,lang);
+ if(!d&&!notes)return '';
+ const m=d?.media,c=d?.cue,uk=lang==='uk';
+ const cue=c?`<div class="listening-cue"><strong class="editorial-cue">${e(c.position)} · ${e(c.track)}</strong><p>${e(c.note)}</p>
+  ${m?`<div class="editorial-media">${anchor(m.url,m.title,`data-editorial-media="${e(m.kind)}" `)}<small>${e(pick(mediaLabels[m.kind],lang))} · ${e(m.context)}</small></div>`:''}
+ </div>`:'';
+ return `<details class="album-booklet" id="album-booklet" lang="${lang}" data-booklet-source="${printed?'pressing':'editorial'}">
+  <summary>${uk?'Під час прослуховування':'While listening'}</summary>
+  <div class="listening-text">
+   ${cue}
+   ${d?`<h4 id="booklet-title">${e(d.title)}</h4>${d.story.map(p=>`<p>${e(p)}</p>`).join('')}`:''}
+   ${notes}
+   ${d?.sources.length?`<div class="editorial-sources">${d.sources.map(item=>anchor(item.url,item.label)).join(' · ')}</div>`:''}
   </div>
  </details>`;
 }
 
-export function creditsMarkup(record,lang){
+export function creditsMarkup(record,lang,printed,facts='',sources=''){
  const rows=credits[record.id]??[];
- const note=pressingDetails[record.id];
- if((!note&&!rows.length)||printedSleeves[record.id]?.session)return '';
- const ukrainian=lang==='uk';
- const title=rows.length?(ukrainian?'Учасники й автори видання':'Personnel & credits'):(ukrainian?'Про це видання':'Pressing details');
- return `<details class="release-credits" lang="${lang}">
-  <summary>${title}</summary>
-  ${note?`<p>${e(note[ukrainian?1:0])}</p>`:''}
-  ${rows.length?`<dl>${rows.map(([en,uk,names])=>`<div><dt>${e(ukrainian?uk:en)}</dt><dd>${e(names)}</dd></div>`).join('')}</dl>`:''}
-  ${anchor(record.url,ukrainian?'Дані цього видання на Discogs':'Edition on Discogs')}
+ const note=lang==='cs'?detailsCs[record.id]:pressingDetails[record.id]?.[lang==='uk'?1:0];
+ const role=(en,uk)=>lang==='cs'?rolesCs[en]:lang==='uk'?uk:en;
+ // Printed session lists already credit the artists and engineers.
+ const session=printed?.session;
+ const showRows=!session&&rows.length&&!(record.id===773190&&printed?.kind==='translation');
+ return `<details class="release-credits edition-facts" lang="${lang}">
+  <summary>${textUi[lang].edition}</summary>
+  ${facts}
+  ${session?`<div class="session-print">${session.map(p=>`<p>${e(p)}</p>`).join('')}</div>`:''}
+  ${note?`<p>${e(note)}</p>`:''}
+  ${showRows?`<dl>${rows.map(([en,uk,names])=>`<div><dt>${e(role(en,uk))}</dt><dd>${e(names)}</dd></div>`).join('')}</dl>`:''}
+  ${sources||anchor(record.url,'Discogs')}
  </details>`;
 }

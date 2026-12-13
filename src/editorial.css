@@ -1,25 +1,49 @@
-.editorial-cue { display:block; margin:.48rem 0 .28rem; font-size:.76rem; font-weight:650; color:#4c4839 }
-.editorial-media { margin-top:.8rem; padding:.75rem 0 .6rem; border-top:1px solid #8e927e; line-height:1.42; overflow-wrap:anywhere }
-.editorial-media>a { display:inline-block; font-weight:650 }
-.editorial-media small { display:block; margin-top:.33rem; font-size:.74rem; color:#4c4839 }
-.editorial-sources { margin-top:.38rem; font-size:.78rem }
-.booklet-photo-open {display:block;text-align:start;padding:0;cursor:zoom-in}
-.booklet-photo-open:focus-visible {outline:2px solid #304d40;outline-offset:3px}
-#detail-dialog .booklet-pages .printed-cover img {height:auto;max-height:14rem;object-fit:contain;object-position:left center}
-
-#detail-dialog .printed-history-body {padding:0 0 .65rem}
-
-#detail-dialog .printed-history p {
- max-width:67ch;font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.72;margin:.55rem 0;
+/* One reading surface, followed by two ruled edges for optional material. */
+#detail-dialog #album-history {
+ max-width:67ch;margin-inline:auto;overflow-wrap:anywhere;
 }
-#detail-dialog .printed-history :is(.printed-history-type,.printed-history-credit) {
- color:var(--muted);font-size:.77rem;line-height:1.55;
+#detail-dialog .reading-head h3 {margin:0;text-wrap:balance}
+#detail-dialog .reading-head {margin:0 0 .4rem;flex-wrap:wrap}
+#detail-dialog .reading-head>div {display:flex;flex:none}
+#detail-dialog .reading-head button[data-read-lang] {
+ width:44px;min-height:44px;position:relative;font:12px var(--mono);letter-spacing:.03em;
+ color:var(--muted);transition:color .18s;
 }
-#detail-dialog .printed-history blockquote {
- margin:.4rem 0 .85rem;padding-inline-start:.85rem;border-inline-start:1px solid var(--rust);
- font-size:.98rem;line-height:1.55;
+#detail-dialog .reading-head button:is(:hover,[aria-pressed=true]) {color:var(--rust)}
+.reading-head button[aria-pressed=true]::after {
+ content:"";position:absolute;inset:auto 11px 6px;height:1px;background:currentColor;
 }
-#detail-dialog .printed-history :is(a,button) {
- padding:.25rem 0;min-height:32px;color:var(--rust);text-decoration:underline;text-underline-offset:.2em;
+#detail-dialog .print-caption {
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+ gap:0 1rem;margin:0 0 1.15rem;border-bottom:1px solid var(--line);padding-bottom:.65rem;
+ font-size:13px;line-height:1.55;color:var(--muted);
 }
-#detail-dialog .history-context {font:inherit;font-weight:650;font-size:.88rem;margin:0 0 .65rem}
+.print-links {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45rem}
+#detail-dialog .print-links :is(button,a) {
+ display:inline-flex;align-items:center;color:var(--rust);padding:0;min-height:36px;font:inherit;
+ text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor,transparent 65%);text-underline-offset:.25em;
+}
+#detail-dialog .printed-history-body>p {
+ margin:0 0 1.1em;font-size:clamp(16px,1.42vw,18px);line-height:1.76;color:var(--ink);
+ text-wrap:pretty;hyphens:auto;
+}
+#detail-dialog .printed-history-body>.print-gap {
+ color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:1.25rem;
+}
+#detail-dialog #album-history .edition-facts {margin:1.5rem 0 0;border-top:1px solid var(--line)}
+#detail-dialog #album-history>.album-booklet {margin:0}
+#detail-dialog .listening-text {padding:.3rem 0 1.1rem}
+#detail-dialog .listening-text h4 {font-size:1.08rem;margin:1.3rem 0 .5rem;font-weight:600}
+#detail-dialog .listening-text p {margin:0 0 1.1rem;line-height:1.72;font-size:15px}
+#detail-dialog .listening-text a {color:var(--rust);text-underline-offset:.2em}
+.editorial-cue {display:block;margin:0 0 .5rem;font-size:.95rem;font-weight:600;color:var(--rust)}
+.editorial-media {margin:1rem 0;border-bottom:1px solid var(--line);padding-bottom:1rem}
+.editorial-media small {display:block;margin-top:.4rem;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.editorial-sources {margin-top:.6rem;font-size:.82rem;line-height:1.7}
+#detail-dialog .edition-facts .source-links {padding:1rem 0;margin:0;display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+#detail-dialog .edition-facts .source-links a {display:inline-flex;align-items:center;min-height:34px;margin:0}
+@media (max-width:480px) {
+ #detail-dialog .print-caption {font-size:12px;gap:0 .8rem}
+ #detail-dialog .reading-head {margin-bottom:0}
+ #detail-dialog .reading-head h3 {font-size:1.04rem}
+}

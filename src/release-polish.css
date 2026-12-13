@@ -75,17 +75,6 @@
 }
 #detail-dialog .track-position,#detail-dialog .duration {font:12px var(--mono);color:var(--muted)}
 .insert-nav button:focus-visible,.track-side-tabs button:focus-visible {outline:1px solid var(--rust);outline-offset:3px}
-#detail-dialog .booklet-pages {
- border-top:1px solid color-mix(in srgb,var(--line),transparent 30%);gap:.9rem 1.2rem;padding:.9rem 0 0;
-}
-#detail-dialog .booklet-pages>div {padding:0;min-width:0}
-#detail-dialog .booklet-pages h3 {font-size:.88rem;line-height:1.4;font-weight:650;margin:0 0 .45rem}
-#detail-dialog .booklet-pages p {color:var(--ink);font-size:.87rem;line-height:1.65}
-#detail-dialog .booklet-pages :is(small,figcaption,.editorial-cue) {color:var(--muted)}
-#detail-dialog .booklet-pages a {color:var(--rust)}
-#detail-dialog .editorial-media {margin-top:.65rem;border-color:var(--line)}
-#detail-dialog .booklet-photo-open:focus-visible {outline-color:var(--rust)}
-
 #detail-dialog .pressing-gallery .photo-credit {font-size:.78rem!important;color:var(--muted)}
 #detail-dialog .gallery-navigation .round-button {width:44px;height:44px}
 #detail-dialog [data-photo-count] {font:13px var(--mono)}

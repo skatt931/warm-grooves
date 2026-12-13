@@ -49,10 +49,10 @@ async page=>{
  assert(await page.locator('#later p').isVisible(),'Empty list shows how to save a record');
  await page.keyboard.press('Escape');
  assert(await page.locator('.front-sleeve').isVisible(),'Escape restores the collection');
- await page.goto(base+'?editorial#record-2397207');
+ await page.goto(base+'?editorial#record-38300811');
  await page.locator('[data-section=album-history]').click();
  await page.locator('.summary [data-read-lang=en]').click();
- assert((await page.locator('.summary').innerText()).includes('Viktor Morozov')&&!await body.count(),'Collection notes switch without presenting a sleeve transcription');
+ assert((await page.locator('.summary').innerText()).includes('KARNA')&&!await body.count(),'Collection notes switch without presenting a sleeve transcription');
  await page.evaluate(()=>localStorage.removeItem('vinyl-listen-later'));
  console.log('PASS saved listening order, cross-view bookmarks, mobile navigation, original labels and reading language');
 }

@@ -16,7 +16,7 @@ async page=>{
   await detail.locator('#detail-title').waitFor();
   const booklet=detail.locator('#album-booklet');
   await booklet.locator('summary').click();
-  assert((await booklet.locator('#booklet-title').textContent())===title,'Localized title: '+id);
+  assert((await detail.locator('#detail-title').textContent())===title,'Localized title: '+id);
   assert(await booklet.getAttribute('data-booklet-source')==='pressing','Verified original takes precedence: '+id);
   const trigger=booklet.locator('[data-editorial-media]');
   assert(await trigger.count()===1,'One main media action: '+id);
@@ -24,11 +24,10 @@ async page=>{
   assert((await trigger.getAttribute('href')).startsWith('https://'),'Verified link: '+id);
   assert(await booklet.locator('iframe,audio,video').count()===0,'No embed or autoplay: '+id);
   const art=booklet.locator('figure img');
-  assert(await art.count()===1,'Local pressing figure exists: '+id);
+  assert(await art.count()===0,'No duplicate pressing photo: '+id);
   if(index>0){
    const file=id+'-'+(index+1)+'.';
-   assert((await art.getAttribute('src')).includes(file),'Booklet uses the exact scan: '+id);
-   const button=booklet.locator('[data-booklet-photo]');
+   const button=detail.locator('.printed-history [data-booklet-photo="'+index+'"]');
    await button.click();
    const viewer=page.locator('#photo-dialog');
    await viewer.waitFor();

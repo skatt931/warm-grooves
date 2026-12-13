@@ -8,14 +8,12 @@ async page=>{
   const detail=page.locator('#detail-dialog');
   await detail.locator('[data-section=album-history]').click();
   const printed=detail.locator('.printed-history');
-  const summary=printed.locator('summary'),body=printed.locator('.printed-history-body');
-  assert(await body.isVisible(),'The note is initially open in History');
-  await summary.click();
-  await page.waitForFunction(()=>!document.querySelector('.printed-history').open);
-  assert(!await body.isVisible(),'Same note can be folded');
-  await summary.focus();await page.keyboard.press('Enter');
-  await page.waitForFunction(()=>document.querySelector('.printed-history').open&&!document.querySelector('.printed-history').hasAttribute('data-folding'));
-  assert(await body.isVisible(),'Keyboard unfolds note');
+  const body=printed.locator('.printed-history-body');
+  const original=await body.innerText();
+  await body.locator('[data-read-lang=cs]').click();
+  assert(await body.isVisible()&&await body.getAttribute('lang')==='cs','Original is available inline');
+  await body.locator('[data-read-lang=uk]').click();
+  assert(await body.innerText()===original,'Restores the same article');
   await detail.locator('[data-section=album-photos]').click();
   const archive=detail.locator('.artist-archive');
   const berlin=archive.getByRole('button',{name:/Берлін-Шенефельд після прильоту з Праги/});
@@ -37,5 +35,5 @@ async page=>{
  await portrait.scrollIntoViewIfNeeded();
  await portrait.locator('img').evaluate(img=>img.decode());
  assert(await portrait.isVisible(),'The newly populated archive shows a licensed Ukrainian artist photograph');
- console.log('PASS: independently foldable source notes, real new archive images, Ukrainian provenance and licenses, two screen sizes.');
+ console.log('PASS: inline sleeve translations, real new archive images, Ukrainian provenance and licenses, two screen sizes.');
 }

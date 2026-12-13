@@ -36,7 +36,6 @@
 #detail-dialog .record-story details[open] summary,
 #detail-dialog .record-story summary:hover {color:var(--rust)}
 #detail-dialog .record-story summary:focus-visible {outline-offset:1px}
-#detail-dialog .record-story .printed-history {margin-bottom:26px}
 #detail-dialog .printed-history-body {padding:0 0 16px}
 #detail-dialog .printed-history-body p:first-child {margin-top:0}
 #detail-dialog .summary {margin-bottom:24px}
@@ -47,10 +46,6 @@
 #detail-dialog .edition-facts .pressing-facts {margin:0 0 24px}
 #detail-dialog .edition-facts .pressing-facts>div {border-top:0}
 #detail-dialog .album-insert .story-note p {margin:0 0 1.15rem;line-height:1.75}
-#detail-dialog .booklet-head {display:grid;gap:6px;margin:.3rem 0 1rem}
-#detail-dialog .booklet-kicker {color:var(--muted);font-size:.77rem;line-height:1.55}
-#detail-dialog #booklet-title {font-size:1.22rem;font-weight:500;letter-spacing:-.025em}
-#detail-dialog .booklet-pages {padding-bottom:1.1rem}
 #detail-dialog :is(.tracklist,.track-remnant) li:not([hidden]) {
   display:block;
   padding:0;
@@ -105,15 +100,16 @@
 }
 @keyframes read-verse {from{opacity:.35}}
 
-#detail-dialog .printed-history:has(+ .release-credits) {margin-bottom:0}
 #detail-dialog .session-print {margin:24px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
 #detail-dialog .session-print p {font:400 14px/1.65 Manrope,sans-serif;color:var(--muted)}
 #detail-dialog .session-print p:first-child {color:var(--ink);font-weight:600}
-#detail-dialog .essay-credit {font-size:14px;color:var(--rust);margin:0 0 16px}
 #detail-dialog .record-story .release-credits {margin-bottom:26px}
 .release-credits p {margin:0 0 16px;font-size:15px;line-height:1.75}
 .release-credits dl {margin:0}
-.release-credits dl>div {display:grid;grid-template-columns:37% 1fr;gap:16px;align-items:baseline;padding:8px 0}
+#detail-dialog .release-credits dl {display:block}
+#detail-dialog .release-credits dl>div {display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:14px;align-items:baseline;padding:7px 0}
+#detail-dialog .release-credits .pressing-facts dt {letter-spacing:normal;font-size:12px}
+#detail-dialog .release-credits .pressing-facts dd {margin:0}
 .release-credits dt {font-size:13px;color:var(--muted)}
 .release-credits dd {margin:0;font-size:14px;line-height:1.55}
 .release-credits>a {display:inline-flex;align-items:center;color:var(--rust);font-size:13px;min-height:44px;margin:6px 0}

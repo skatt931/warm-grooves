@@ -7,7 +7,7 @@ async (page,base='http://127.0.0.1:4173') => {
  await page.addInitScript(()=>localStorage.setItem('vinyl-language','uk'));
  await page.goto(base+'/#record-773190');
  const record=page.locator(detail);
- for(const selector of ['.album-booklet','.story-note','.edition-facts']){
+ for(const selector of ['.album-booklet','.edition-facts']){
   const disclosure=record.locator(selector).first(),summary=disclosure.locator('summary');
   await summary.waitFor();
   await summary.evaluate(el=>el.focus({preventScroll:true}));

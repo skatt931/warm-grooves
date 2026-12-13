@@ -160,9 +160,3 @@
  }
  #photo-dialog.gallery-viewer .gallery-photo-meta {grid-column:2;max-height:44px;height:auto}
 }
-#detail-dialog .reading-head>div {display:flex}
-#detail-dialog .reading-head button[data-read-lang] {
- width:44px;min-height:44px;font:12px var(--mono);text-decoration:none;color:var(--muted)
-}
-#detail-dialog .reading-head button:is(:hover,[aria-pressed=true]) {color:var(--rust)}
-#detail-dialog .reading-head .printed-history-type {margin:0;color:var(--muted);font-size:.77rem;line-height:1.55}
